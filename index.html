@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ملفات المواقع</title>
+<script>/* v3.2.4: المظهر بيتحدد قبل أول رسم — مفيش وميض أبيض قبل الليلي */
+try{var _tm=localStorage.getItem('sf_theme');if(_tm!=='light'&&_tm!=='dark')_tm=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',_tm);var _mc=document.querySelector('meta[name="theme-color"]');if(_mc)_mc.setAttribute('content',_tm==='dark'?'#0b0f17':'#ffffff')}catch(e){}</script>
+<style>
+:root{--bg:#fff;--surf:#fff;--surf2:#f3f5fb;--line:#e5e8f1;--tx:#111827;--mute:#5b6478;--acc:#4f46e5;--acc-tx:#4f46e5;--acc-ink:#fff;--acc-soft:#eceeff;--warn:#b45309;--warn-bg:#fff4dc;--bad:#dc2626;--bad-ink:#fff;--ok:#047857;--ok-bg:#dcf8ee;--sh:0 1px 2px #1118270d,0 8px 24px #11182710;color-scheme:light;--scrim:#0009;--toast-bg:#111827;--toast-tx:#fff;--toast-line:transparent;--sh-nav:0 10px 32px #0003;--sh-float:0 6px 20px #0003;--sh-toast:0 10px 30px #0004;--hd-line:#eceef6;--sec-line:#d9deee;--site-line:#e5e8f1;--media:#000;--map:#e8eef2;--on-tint:#fff;--mark1:#4f46e5;--mark2:#7c3aed;--mark-sh:#4f46e540;--pin-bg:#fff8e1;--pin-line:#f5c451;--pin-tag-bg:#ffecb3;--pin-tag-tx:#a16207;--pin-tag-ic:#f59e0b;--em-bg:#fff1f2;--em-tx:#be123c;--em-line:#fecdd3;--emb:#e11d48;--g0:#2563eb;--gs0:#e7efff;--g1:#e11d48;--gs1:#ffe8ee;--g2:#d97706;--gs2:#fff1d6;--g3:#059669;--gs3:#dcf8ee;--t0:#2563eb;--ts0:#e7efff;--t1:#ea580c;--ts1:#ffedd5;--t2:#059669;--ts2:#dcf8ee;--t3:#7c3aed;--ts3:#f0e8ff;--tneg:#be123c;--tsneg:#ffe4e8}
+/* v3.2.4: الثيم الليلي — نفس المتغيرات بقيم غامقة، مفيش أي لون ثابت في أي مكان تاني */
+[data-theme="dark"]{--bg:#0b0f17;--surf:#141a24;--surf2:#1b2330;--line:#27303f;--tx:#e9eef7;--mute:#98a4b8;--acc:#5f66f0;--acc-tx:#a7abff;--acc-ink:#fff;--acc-soft:#1e2440;--warn:#f3b45a;--warn-bg:#33260f;--bad:#f2706f;--bad-ink:#1a0b0b;--ok:#3ecf9a;--ok-bg:#0e2a22;--sh:0 1px 2px #0006,0 8px 24px #00000059;color-scheme:dark;--scrim:#000000b8;--toast-bg:#2b3548;--toast-tx:#eef2fa;--toast-line:#3f4b66;--sh-nav:0 10px 32px #00000080;--sh-float:0 6px 20px #00000080;--sh-toast:0 10px 30px #00000080;--hd-line:#1f2734;--sec-line:#2b3546;--site-line:#27303f;--media:#000;--map:#1b2330;--on-tint:#0b0f17;--mark1:#4b4be0;--mark2:#7c3aed;--mark-sh:#4f46e555;--pin-bg:#2a2411;--pin-line:#6b5320;--pin-tag-bg:#3a2f12;--pin-tag-tx:#f0c86a;--pin-tag-ic:#f0b429;--em-bg:#2b1218;--em-tx:#ff9aa8;--em-line:#4a1d27;--emb:#d81b3f;--g0:#7aa2ff;--gs0:#16203a;--g1:#ff8098;--gs1:#331420;--g2:#f0b45a;--gs2:#33260f;--g3:#4ade80;--gs3:#0f2c22;--t0:#7aa2ff;--ts0:#16203a;--t1:#ff9a6b;--ts1:#33200f;--t2:#4ade80;--ts2:#0f2c22;--t3:#b18cff;--ts3:#241a3d;--tneg:#ff9aa8;--tsneg:#331420}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.7 "IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.ic{display:inline-flex;width:22px;height:22px;flex:none}.ic svg{width:100%;height:100%;display:block}
+header{position:sticky;top:0;z-index:8;background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.hd{display:flex;align-items:center;gap:12px}
+.hd .ttl{min-width:0}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--acc);color:var(--acc-ink);flex:none}
+h1{margin:0;font-size:18px;line-height:1.25;font-weight:700}
+header p{margin:0;color:var(--mute);font-size:12.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:980px;margin:auto;padding:16px}
+h2{font-size:22px;margin:10px 0 12px;font-weight:700;line-height:1.3}
+h3{font-size:17px;margin:0 0 8px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);border-radius:14px;min-height:46px;padding:8px 16px;font-weight:600;cursor:pointer;transition:transform .08s,opacity .15s}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.sec{background:var(--surf);color:var(--tx);border-color:var(--line)}
+button.bad{background:transparent;color:var(--bad);border-color:var(--line)}
+button:disabled{opacity:.45}
+.hd button.menu{flex:0 0 44px;width:44px;min-height:44px;padding:0;border-radius:50%}
+input,select,textarea{display:block;width:100%;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+textarea{min-height:130px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;color:var(--tx)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:var(--sh);overflow-wrap:anywhere}
+.muted{color:var(--mute);font-size:14px}
+.cnt{margin:4px 2px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row>button{flex:1 1 130px}
+.searchbox{position:relative;margin:4px 0 10px}
+.searchbox .ic{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.searchbox input{margin:0;height:52px;border-radius:18px;padding-inline-start:46px;box-shadow:var(--sh)}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:4px 16px 8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.catchip{flex:none;min-height:38px;padding:4px 16px;border-radius:99px;background:var(--surf);color:var(--tx);border:1px solid var(--line);font-weight:500;font-size:14px;white-space:nowrap}
+.catchip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.grp{display:block;background:var(--surf);color:var(--tx);border-color:var(--line);text-align:start;min-height:76px;font-weight:600;border-radius:18px;box-shadow:var(--sh)}
+.grp.on{background:var(--acc-soft);color:var(--acc-tx);border-color:var(--acc)}
+.grp small{display:block;font-weight:400;color:var(--mute)}
+.grp.on small{color:inherit;opacity:.85}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sites:empty{display:none}
+.sites.pinned{margin-bottom:12px}
+.site{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:start;background:var(--surf);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0;font-weight:400;box-shadow:var(--sh);min-height:0}
+.site strong{display:block;font-size:17px;font-weight:700;line-height:1.35;margin:2px 0}
+.site .muted{display:block}
+.site.pin{border-color:var(--acc);background:var(--acc-soft)}
+.card .site{box-shadow:none;background:var(--surf2);margin:8px 0}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);border-radius:99px;padding:1px 10px}
+.tag .ic{width:13px;height:13px}
+.site.pin .tag{background:var(--surf)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-block;font-size:12px;font-weight:500;border-radius:99px;padding:1px 10px;background:var(--surf2);border:1px solid var(--line);color:var(--tx)}
+.chip.ok{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+.chip.warn{color:var(--warn);background:var(--warn-bg);border-color:transparent}
+nav{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;max-width:520px;margin:auto;display:flex;gap:4px;background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:var(--sh-nav);z-index:5}
+nav button{flex:1;flex-direction:column;gap:2px;min-height:56px;background:transparent;color:var(--mute);border:0;font-size:12px;font-weight:600;border-radius:18px;padding:6px}
+nav button.on{background:var(--acc-soft);color:var(--acc-tx)}
+#rf{position:fixed;left:14px;bottom:calc(92px + env(safe-area-inset-bottom));width:48px;height:48px;min-height:0;padding:0;border-radius:50%;z-index:6;background:var(--surf);color:var(--tx);border:1px solid var(--line);box-shadow:var(--sh-float)}
+#rf span:not(.ic){display:none}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.file{background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:8px;font-size:12px;overflow-wrap:anywhere}
+.file img,.file video{width:100%;height:96px;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px;background:var(--media)}
+.file audio{width:100%}
+.file button{min-height:34px;padding:2px 10px;font-size:12px;margin-top:4px;border-radius:10px}
+.docico{display:grid;place-items:center;height:96px;color:var(--mute)}.docico .ic{width:34px;height:34px}
+.toast{position:fixed;inset:auto 16px calc(92px + env(safe-area-inset-bottom)) 16px;max-width:520px;margin:auto;background:var(--toast-bg);color:var(--toast-tx);border:1px solid var(--toast-line);border-radius:16px;padding:12px 16px;z-index:30;white-space:pre-wrap;box-shadow:var(--sh-toast)}
+.ov{position:fixed;inset:0;background:var(--scrim);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:20px;width:100%;max-width:640px;max-height:92%;overflow:auto}
+.status{white-space:pre-wrap;color:var(--mute);font-size:14px;min-height:20px}
+.bar{height:8px;border-radius:5px;background:var(--surf2);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
+.warn-box{background:var(--warn-bg);border:1px solid var(--warn);border-radius:18px;padding:12px 14px;font-size:14px;color:var(--tx)}
+bdi{unicode-bidi:isolate}
+.dov{position:fixed;inset:0;background:var(--scrim);z-index:25}
+.drawer{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(320px,86vw);background:var(--surf);border-inline-end:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) 16px 16px;overflow:auto;animation:slin .2s ease-out}
+@keyframes slin{from{transform:translateX(100%)}to{transform:none}}
+.drawer .grp{width:100%;margin:6px 0;box-shadow:none}
+.back{margin-bottom:6px;min-height:42px;padding:6px 14px;border-radius:99px}
+.back .ic{width:18px;height:18px}
+@media (min-width:700px){main{padding:24px}.cats{margin:0 0 6px;padding-inline:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.mark{background:linear-gradient(135deg,var(--mark1),var(--mark2));box-shadow:0 4px 12px var(--mark-sh)}
+header{border-bottom-color:var(--hd-line)}
+.grp{--g:var(--acc-tx);--gs:var(--acc-soft);background:var(--gs);color:var(--g);border:1.5px solid transparent;box-shadow:none}
+.grp small{color:var(--g);opacity:.8}
+.grp[data-g="0"]{--g:var(--g0);--gs:var(--gs0)}
+.grp[data-g="1"]{--g:var(--g1);--gs:var(--gs1)}
+.grp[data-g="2"]{--g:var(--g2);--gs:var(--gs2)}
+.grp[data-g="3"]{--g:var(--g3);--gs:var(--gs3)}
+.grp.on{background:var(--g);color:var(--on-tint);border-color:var(--g);box-shadow:0 6px 16px color-mix(in srgb,var(--g) 35%,transparent)}
+.grp.on small{color:var(--on-tint);opacity:.92}
+.tag{--t:var(--acc-tx);--ts:var(--acc-soft);color:var(--t);background:var(--ts)}
+.tag[data-c="0"]{--t:var(--t0);--ts:var(--ts0)}
+.tag[data-c="1"]{--t:var(--t1);--ts:var(--ts1)}
+.tag[data-c="2"]{--t:var(--t2);--ts:var(--ts2)}
+.tag[data-c="3"]{--t:var(--t3);--ts:var(--ts3)}
+.sites.pinned{grid-template-columns:1fr;gap:8px}
+.site.pin{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 14px;border-radius:16px;background:var(--pin-bg);border:1.5px solid var(--pin-line);box-shadow:none}
+.site.pin strong{font-size:15px;margin:0}
+.site.pin .tag{background:var(--pin-tag-bg);color:var(--pin-tag-tx)}
+.site.pin .tag svg{fill:var(--pin-tag-ic);stroke:var(--pin-tag-ic)}
+.site.pin .chips{margin:0}
+.catchip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:0 4px 12px var(--mark-sh)}
+.searchbox input:focus{border-color:var(--acc)}
+button.sec{border-color:var(--sec-line)}
+nav button.on{background:var(--acc-soft);color:var(--acc-tx)}
+.site{border-color:var(--site-line)}
+.site:active{background:var(--surf2)}
+
+.mtgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}
+.mtbtn{background:var(--surf);color:var(--tx);border:1.5px solid var(--sec-line);min-height:58px;padding:6px 2px;font-size:13px;line-height:1.3;border-radius:14px;font-weight:600}
+.mtbtn.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);box-shadow:0 4px 12px var(--mark-sh)}
+.mtem{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--em-bg);color:var(--em-tx);border:1.5px solid var(--em-line);font-weight:700}
+.orgcard{display:flex;align-items:center;gap:10px;margin:6px 0 12px;padding:10px 14px;border-radius:16px;background:var(--em-bg);border:1.5px solid var(--em-line);color:var(--em-tx)}
+.orgcard span{font-size:13px;font-weight:500}.orgcard strong{font-size:17px}
+
+.emb{width:100%;min-height:56px;font-size:17px;background:var(--emb);border-color:var(--emb);color:#fff;box-shadow:0 6px 16px #e11d4838}
+.tag[data-c="-1"]{--t:var(--tneg);--ts:var(--tsneg)}
+.cmt{background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.65}
+.cmt.mgr{background:var(--warn-bg);border-color:transparent}
+.cmt .who{font-size:11px;opacity:.72;margin-bottom:2px}
+.cmtbox textarea{margin:6px 0}
+.noteTxt{white-space:pre-wrap}
+.noteTa{min-height:74px;margin-bottom:6px}
+
+/* v2.7.21: صف شرائط لكل مستوى في شجرة الأقسام */
+.secrows{margin:2px 0 8px}
+.crow{display:flex;align-items:center;gap:8px;margin:0 -16px 6px;padding:2px 16px 6px}
+.crowchips{display:flex;flex-wrap:nowrap;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0}
+.crowchips::-webkit-scrollbar{display:none}
+.punchrow{background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.punchrow .ptop{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.punchrow .pchips{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.punchrow b{font-size:15px}
+.pfoto{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pfoto img{width:66px;height:66px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--media)}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px}
+.pbtns button{min-height:64px;font-size:16px;gap:8px}
+.pbtns button.out{background:var(--surf);color:var(--tx);border:1px solid var(--line)}
+.crow .catchip{min-height:34px;padding:3px 13px;font-size:13px}
+.crow .catchip.addchip{min-height:32px;padding:6px 14px;font-size:12.5px;background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);gap:6px;border-radius:12px;box-shadow:0 2px 8px var(--mark-sh);font-weight:600;flex:none}
+.crow .catchip.addchip .ic{width:15px;height:15px}
+/* v3.2.6: الأقسام المضافة أكبر شوية من زرار الإضافة، والفروع أكبر من الزرار وأصغر من الأقسام */
+.catchip.lv1{min-height:42px;padding:6px 20px;font-size:15.5px;font-weight:700}
+.catchip.lv2{min-height:38px;padding:5px 17px;font-size:14.5px;font-weight:600}
+.crow .nodeed{flex:none;width:34px;min-height:34px;padding:0;justify-content:center;border-radius:99px;background:var(--surf);border:1px solid var(--line);color:var(--mute);box-shadow:none}
+.crow .nodeed .ic{width:17px;height:17px}
+@media (min-width:700px){.crow{margin:0 0 6px;padding-inline:0}}
+.tseg{display:flex;gap:6px;margin:2px 0 6px}
+.tseg .tbtn{flex:1;min-height:46px;border-radius:14px;background:var(--surf);color:var(--tx);border:1px solid var(--line);font-weight:600;font-size:14px;box-shadow:none}
+.tseg .tbtn.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.85}
+select option{background:var(--surf);color:var(--tx)}
+/* v3.2.3: تأكيد الحذف جوه التطبيق — سؤال وزرين، من غير أي لينك */
+.askov{z-index:40}
+.askov .box{padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+.askq{margin:2px 0;font-size:17px;line-height:1.65;font-weight:600}
+.askov .row{margin-top:16px;flex-wrap:nowrap}
+.askov .row button{min-height:56px;font-size:16px;flex:1 1 0}
+.askov .row .bad{background:var(--bad);color:var(--bad-ink);border-color:var(--bad)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>const SITES=[];const APP_VERSION='3.2.6';
+/* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
+   الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
+const DRIVE_URL='https://script.google.com/macros/s/AKfycbxvNFVvE6JyzDSxzGlzv1Cl0NnCG3LynWyHlAa3pgwebZ-PI-EYG_UAvFHGLSZOv1p7/exec'; /* ← رابط السكريبت الجديد: الصقه بين العلامتين (يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec) */
+const ONESIGNAL_APP_ID=''; /* ← إشعارات التطبيق: الصق OneSignal App ID بتاع العميل هنا (فاضي = الإشعارات مقفولة) */
+const FACTORY=true; /* نسخة مصنع للتجربة: منطقة واحدة + بيانات جاهزة */
+const LOCK=null;
+const lockOf=()=>typeof LOCK==='number'?LOCK:(typeof S!=='undefined'&&typeof S.orgLock==='number'?S.orgLock:null); /* قفل النسخة على منظمة واحدة: 0 بني سويف، 1 الواسطي، 2 الفشن — نسخة الجذر (المدير) تفضل null */
+const ORGS=['المصنع'];</script>
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const MN=['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];const mnames=a=>a.map(m=>MN[m]||m).join('، ');
+const GN=['يناير، أبريل، يوليو، أكتوبر','فبراير، مايو، أغسطس، نوفمبر','مارس، يونيو، سبتمبر، ديسمبر','حياة كريمة'];const PROJ=4,SECG={proj:4,maps:5,other:6,cng:7,stores:8,emerg:9},SECN={orgs:'',proj:'المشاريع الصناعية',maps:'الخرائط',other:'أخرى',cng:'محطات تموين السيارات',stores:'المخازن',emerg:'الطوارئ'},GN5=[...GN,'المشاريع الصناعية','الخرائط','أخرى','محطات تموين السيارات','المخازن','الطوارئ'];
+const CATS=['منظمات قطاعات','مصانع','حياة كريمة','محطات'];
+const ICONS={"menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "send": "<path d=\"m22 2-7 20-4-9-9-4Z\"/><path d=\"M22 2 11 13\"/>", "sliders": "<path d=\"M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4\"/>", "refresh": "<path d=\"M3 12a9 9 0 0 1 15-6.7L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15 6.7L3 16\"/><path d=\"M8 16H3v5\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "video": "<path d=\"m22 8-6 4 6 4V8Z\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "arrow": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "star": "<path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/>", "more": "<circle cx=\"12\" cy=\"5\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"19\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "finger": "<path d=\"M7 5.6A8 8 0 0 1 20 12v3.5\"/><path d=\"M4 12a8 8 0 0 1 1.6-4.8\"/><path d=\"M8 12a4 4 0 0 1 8 0v6\"/><path d=\"M12 12v7\"/><path d=\"M5 19c.9-1.4 1-3 1-5\"/>"};
+function ico(n){const e=document.createElement('span');e.className='ic';e.setAttribute('aria-hidden','true');e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>';return e}
+const MAINT=['','ربع سنوية','نصف سنوية','سنوية','ربع سنوية (٢)','طوارئ'];const mlab=n=>MAINT[n]||String(n);
+const SECM=['يناير وشهوره','فبراير وشهوره','مارس وشهوره','حياة كريمة'];const secM=v=>{const s=site(v.siteId);const c=secOfSite(s);if(c)return c.name;const g=s?s.group:-1;return SECM[g]||GN5[g]||''};
+const secOf=v=>{const s=site(v.siteId);const c=secOfSite(s);const g=s?s.group:-1,o=ORGS[(s&&s.org)||0];if(c)return c.name+' - '+o;return g===9?'الطوارئ':g>=4?GN5[g]+' - '+o:o};
+/* ---------- v2.7.14: أقسام مخصصة (المدير يضيف/يعدّل/يحذف) ---------- */
+const secById=id=>(S.secs||[]).find(x=>x&&x.id===id)||null;
+const secOfSite=s=>{const c=s&&s.sec?secById(s.sec):null;return c||null};
+const secNameOf=s=>{const c=secOfSite(s);return c?c.name:(GN5[(s&&s.group)||0]||'')};
+const secKeyOf=s=>{const c=secOfSite(s);return c?'c:'+c.id:'g:'+((s&&s.group)||0)};
+/* v2.7.21: الأقسام شجرة — كل قسم له parent، واللي مالوش parent يبقى قسم رئيسي (نفس شكل البيانات القديمة) */
+const secParentOf=c=>{const p=c&&c.parent?String(c.parent):'';return p&&(S.secs||[]).some(x=>x&&x.id===p)?p:''};
+const secKids=(pid,org)=>(S.secs||[]).filter(c=>c&&c.org===org&&secParentOf(c)===(pid||''));
+const secPath=id=>{const out=[];let cur=id?secById(id):null,guard=0;while(cur&&guard++<24){out.unshift(cur);cur=secParentOf(cur)?secById(secParentOf(cur)):null}return out};
+const secTree=org=>{const out=[];const walk=(pid,d)=>{for(const c of secKids(pid,org)){out.push([c,d]);if(d<20)walk(c.id,d+1)}};walk('',0);return out};
+const secSubIds=id=>{const set=new Set();if(!id||!secById(id))return set;set.add(id);let fr=[id],guard=0;while(fr.length&&guard++<24){const nx=[];for(const p of fr)for(const c of (S.secs||[]))if(c&&secParentOf(c)===p&&!set.has(c.id)){set.add(c.id);nx.push(c.id)}fr=nx}return set};
+const secPathLabel=id=>secPath(id).map(x=>x.name).join(' › ');
+const secHead=()=>S.view==='techs'?'الفنيين · '+ORGS[S.org]:S.view==='punch'?'بصمة · '+ORGS[S.org]:String(S.sec).startsWith('c:')?(((secById(String(S.sec).slice(2))||{}).name)||'قسم')+' · '+ORGS[S.org]:(S.sec==='orgs'?(FACTORY?'كل المواقع':'منظمات '+ORGS[S.org]):SECN[S.sec]+(S.sec==='proj'?'':' · '+ORGS[S.org]));
+let secsOff=false,secsBusy=false,secsTreeOff=false;
+async function syncSecs(){
+  if(!S.cfg||!navigator.onLine||secsBusy)return;secsBusy=true;
+  try{const r=await gcall({action:'secs-get'},30000);
+    if(r&&r.ok&&Array.isArray(r.sections)){secsOff=false;
+      if((r.rev||0)!==(S.secsRev||0)){const __inc=r.sections||[];const __lost=(S.secs||[]).some(x=>x&&x.parent)&&__inc.every(x=>!x||!x.parent);S.secsRev=r.rev||0;if(__lost){/* v3.2.5: السيرفر رجّع شجرة من غير فروع — منسيبش شجرة الجهاز، بنرفعها تاني */await dbPut('kv',S.secsRev,'secsRev');try{await secsSave()}catch(e){}}else{S.secs=__inc;await dbPut('kv',S.secs,'secs');await dbPut('kv',S.secsRev,'secsRev');if(S.view==='home')render()}}}
+    else if(r&&/unknown action/i.test(r.error||''))secsOff=true;
+  }catch(e){}finally{secsBusy=false}}
+async function secsSave(){
+  const sent=S.secs||[];
+  const r=await gcall({action:'secs-put',sections:sent,rev:S.secsRev||0},30000);
+  if(!r||!r.ok){if(r&&/unknown action/i.test(r.error||''))secsOff=true;throw new Error((r&&r.error)||'فشل حفظ الأقسام')}
+  secsOff=false;S.secsRev=r.rev||S.secsRev;
+  if(Array.isArray(r.sections)){
+    /* v2.7.21: لو السكريبت رجّع الأقسام من غير parent يبقى بيرمي الفروع — بنسيب الشجرة محليًا ونحذّر */
+    const lost=sent.some(s=>s&&s.parent)&&r.sections.every(s=>!s||!s.parent);
+    if(lost){if(!secsTreeOff){secsTreeOff=true;toast('السكريبت رجّع الأقسام من غير فروع. الفروع محفوظة على الجهاز بس لحد ما السكريبت يتحدّث.')}}
+    else{secsTreeOff=false;S.secs=r.sections}
+  }
+  await dbPut('kv',S.secs,'secs');await dbPut('kv',S.secsRev,'secsRev')}
+/* v2.8.0: حذف قسم/فرع ممنوع لو تحته فروع أو مواقع، وقائمة ⋮ */
+async function secDelete(c){
+  const kids=secKids(c.id,c.org).length;
+  const sub=secSubIds(c.id);
+  const n=S.sites.filter(x=>sub.has(String(x.sec||''))&&!x.archived).length;
+  const depth=secPath(c.id).length-1;
+  const noun=depth<=0?'قسم أساسي':depth===1?'قسم':'فرع';
+  if(kids||n){toast(`مش هينفع حذف الـ${noun} «${c.name}» لأنه تحته ${kids?kids+' فرع':''}${kids&&n?' و':''}${n?n+' موقع':''}. انقلهم أو امسحهم الأول.`);return false}
+  if(!await ask('حذف الـ'+noun+' «'+c.name+'»؟','حذف'))return false;
+  const before=JSON.stringify(S.secs||[]);
+  S.secs=(S.secs||[]).filter(x=>x.id!==c.id);
+  try{await secsSave()}catch(e){S.secs=JSON.parse(before);toast(secsOff?'الأقسام محتاجة تحديث صغير في السكريبت':('تعذر الحذف: '+((e&&e.message)||'')));return false}
+  if(String(S.sec).startsWith('c:')&&sub.has(String(S.sec).slice(2))){S.sec='orgs';S.group=0}
+  toast('تم حذف الـ'+noun);render();return true}
+function nodeMenu(c){
+  if(S.role!=='manager')return;
+  const depth=secPath(c.id).length-1;
+  const noun=depth<=0?'قسم أساسي':depth===1?'قسم':'فرع';
+  modal(c.name,[h('p',{class:'muted'},noun+' · '+secPathLabel(c.id))],close=>[
+    h('button',{onclick:()=>{close();secDialog(c)}},'تعديل الاسم'),
+    h('button',{class:'bad',onclick:async()=>{if(await secDelete(c))close()}},'حذف'),
+    h('button',{class:'sec',onclick:close},'إلغاء')])}
+function secDialog(c,parentId){
+  if(S.role!=='manager')return;
+  const org=typeof lockOf()==='number'?lockOf():S.org;
+  const pid=parentId&&secById(parentId)?parentId:(c?secParentOf(c):'');
+  const par=pid?secById(pid):null;
+  const isChild=!c&&!!par;
+  const depth=c?secPath(c.id).length-1:(par?secPath(par.id).length:0);
+  const noun=depth<=0?'قسم أساسي':depth===1?'قسم':'فرع';
+  const nm=h('input',{id:'secn',value:c?c.name:'',placeholder:'اسم '+noun,maxlength:40});
+  const save=async close=>{
+    const v=nm.value.trim().replace(/\s+/g,' ');
+    if(!v){toast('اكتب اسم القسم');return}
+    if(/[\/\\]/.test(v)){toast('الاسم فيه علامة غير مسموحة');return}
+    const low=x=>String(x||'').replace(/\s+/g,' ').toLowerCase();
+    if((S.secs||[]).some(x=>x.org===org&&(!c||x.id!==c.id)&&low(x.name)===low(v))){toast('فيه قسم بنفس الاسم في المنطقة دي');return}
+    const before=JSON.stringify(S.secs||[]);
+    if(c){const t=(S.secs||[]).find(x=>x.id===c.id);if(t)t.name=v}
+    else S.secs=[...(S.secs||[]),{id:'C'+uid().slice(0,8),name:v,org:org,group:4,parent:pid||null}];
+    try{await secsSave()}catch(e){S.secs=JSON.parse(before);toast(secsOff?'الأقسام محتاجة تحديث صغير في السكريبت':('تعذر الحفظ: '+e.message));return}
+    close();toast(c?'تم تعديل القسم':('تمت إضافة '+noun));render()};
+  const del=async close=>{if(await secDelete(c))close()};
+  modal(c?'تعديل الاسم':noun+' جديد',[h('label',{for:'secn'},'اسم '+noun),nm],
+    close=>[h('button',{onclick:()=>save(close)},'حفظ'),
+      c?h('button',{class:'bad',onclick:()=>del(close)},'حذف'):null,
+      h('button',{class:'sec',onclick:close},'إلغاء')])}
+
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+const fmtSize=n=>n>=1e9?(n/1e9).toFixed(2)+' جيجا':n>=1e6?(n/1e6).toFixed(1)+' ميجا':Math.max(1,Math.round(n/1e3))+' كيلو';
+const fmtDate=t=>new Date(t).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});
+const safeName=n=>String(n).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,80)||'file';
+const kindOf=t=>t.startsWith('image/')?'image':t.startsWith('video/')?'video':t.startsWith('audio/')?'audio':'doc';
+let toastT;function toast(t){document.querySelector('.toast')?.remove();const e=h('div',{class:'toast',role:'status'},t);document.body.append(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),5000)}
+/* v3.2.4: المظهر — تلقائي (بيتبع التليفون) أو فاتح أو ليلي، والاختيار بيفضل على الجهاز */
+const THEME_KEY='sf_theme';
+function themePref(){try{const v=localStorage.getItem(THEME_KEY);return v==='light'||v==='dark'?v:'auto'}catch(e){return 'auto'}}
+function themeNow(){const p=themePref();if(p!=='auto')return p;try{return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){return 'light'}}
+function paintTheme(){const t=themeNow();document.documentElement.setAttribute('data-theme',t);
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0f17':'#ffffff');return t}
+function setTheme(v){try{if(v==='auto')localStorage.removeItem(THEME_KEY);else localStorage.setItem(THEME_KEY,v)}catch(e){}
+  paintTheme();try{render()}catch(e){}}
+function themeCtl(){
+  const p=themePref();const cur=themeNow();
+  const opt=(v,label)=>h('button',{class:'tbtn'+(p===v?' on':''),'aria-pressed':String(p===v),onclick:()=>setTheme(v)},label);
+  return h('div',{class:'tseg',role:'group','aria-label':'المظهر'},opt('auto','تلقائي'),opt('light','فاتح'),opt('dark','ليلي'));
+}
+function themeCard(){
+  const p=themePref(),cur=themeNow();
+  return h('div',{class:'card'},h('h3',{},'المظهر'),themeCtl(),
+    h('p',{class:'muted',style:'margin:2px 0 0'},p==='auto'?('بيتبع إعداد التليفون دلوقتي: '+(cur==='dark'?'ليلي':'فاتح')):('المختار: '+(p==='dark'?'ليلي':'فاتح'))));
+}
+/* v3.2.3: تأكيد جوه التطبيق بدل confirm بتاع المتصفح (اللي بيحط لينك الصفحة فوق الرسالة).
+   السؤال بس + زرين «حذف» و«إلغاء»، والرجوع أو الضغط بره = إلغاء. بيرجع Promise<boolean>. */
+function ask(q,label){
+  return new Promise(done=>{
+    let open=true,entry=false;
+    const box=h('div',{class:'ov askov'},h('div',{class:'box',role:'alertdialog','aria-modal':'true','aria-label':q},
+      h('p',{class:'askq'},q),
+      h('div',{class:'row'},
+        h('button',{class:'bad',onclick:()=>finish(true)},label||'حذف'),
+        h('button',{class:'sec',onclick:()=>finish(false)},'إلغاء'))));
+    const finish=v=>{if(!open)return;open=false;removeEventListener('popstate',onPop);box.remove();if(entry){entry=false;try{history.back()}catch(e){}}done(!!v)};
+    const onPop=()=>{entry=false;finish(false)};
+    box.addEventListener('click',e=>{if(e.target===box)finish(false)});
+    document.body.append(box);
+    try{history.pushState({ask:1},'');entry=true}catch(e){}
+    addEventListener('popstate',onPop);
+  });
+}
+function modal(title,nodes,actions,onClose){const ov=h('div',{class:'ov'});const close=()=>{ov.remove();if(onClose){try{onClose()}catch(e){}}};ov.append(h('div',{class:'box',role:'dialog','aria-label':title},h('h3',{},title),nodes,h('div',{class:'row'},actions(close))));ov.addEventListener('click',e=>{if(e.target===ov)close()});document.body.append(ov);return close}
+const mapLink=c=>`https://www.google.com/maps?q=${c.lat},${c.lng}`;
+
+/* ---------- IndexedDB ---------- */
+let _db;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('sitefiles-factory-v1',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('kv');d.createObjectStore('sites',{keyPath:'id'});d.createObjectStore('geo',{keyPath:'siteId'});d.createObjectStore('visits',{keyPath:'id'});d.createObjectStore('blobs',{keyPath:'id'}).createIndex('visitId','visitId')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function tx(store,mode,fn){return new Promise((res,rej)=>{const t=_db.transaction(store,mode);let out;const q=fn(t.objectStore(store));if(q&&'onsuccess'in q)q.onsuccess=()=>out=q.result;t.oncomplete=()=>res(out);t.onerror=t.onabort=()=>rej(t.error)})}
+const dbGet=(s,k)=>tx(s,'readonly',o=>o.get(k));
+const dbPut=(s,v,k)=>tx(s,'readwrite',o=>k===undefined?o.put(v):o.put(v,k));
+const dbDel=(s,k)=>tx(s,'readwrite',o=>o.delete(k));
+const dbAll=s=>tx(s,'readonly',o=>o.getAll());
+const dbFiles=vid=>tx('blobs','readonly',o=>o.index('visitId').getAll(vid));
+
+/* ---------- state ---------- */
+const S={role:null,name:'',cfg:null,mkey:null,orgLock:null,sec:'orgs',sitesRev:0,pendingSites:[],lib:{},pumping:false,upv:null,compress:true,view:'home',tab:'home',group:0,org:0,q:'',cat:'',siteId:null,visitId:null,sites:[],custom:[],visits:[],geo:{},urls:[],busy:false,secs:[],secsRev:0,punch:[],pcfg:null,punchUrl:'',punchDays:null};
+async function loadAll(){
+  S.cfg=DRIVE_URL?{url:DRIVE_URL,token:''}:(await dbGet('kv','cfg')||null);S.orgLock=(await dbGet('kv','orgLock'));if(typeof S.orgLock!=='number')S.orgLock=null;const _lk=lockOf();if(typeof _lk==='number'&&ORGS[_lk])S.org=_lk;else{const o=await dbGet('kv','org');S.org=typeof o==='number'&&ORGS[o]?o:0}S.role=await dbGet('kv','role')||null;S.name=await dbGet('kv','name')||'';S.compress=(await dbGet('kv','compress'))!==false;try{_spd=((await dbGet('kv','spd'))||{}).bps||0}catch(e){}
+  S.mkey=await dbGet('kv','mkey')||null;S.sitesRev=(await dbGet('kv','sitesRev'))||0;S.secs=(await dbGet('kv','secs'))||[];S.secsRev=(await dbGet('kv','secsRev'))||0;S.pendingSites=(await dbGet('kv','pendingSites'))||[];S.lib=(await dbGet('kv','lib'))||{};
+  S.punch=(await dbGet('kv','punch'))||[];S.pcfg=(await dbGet('kv','pcfg'))||null;
+  S.punchBy=await dbGet('kv','pname')||'';S.punchCode=await dbGet('kv','pcode')||'';
+  S.devid=await dbGet('kv','devid')||'';if(!S.devid){S.devid='D'+uid().slice(0,12);await dbPut('kv',S.devid,'devid')}
+  S.custom=await dbAll('sites');S.visits=await dbAll('visits');S.geo={};for(const g of await dbAll('geo'))S.geo[g.siteId]=g;
+  const tomb=new Set(await dbGet('kv','tomb')||[]);
+  const ov=new Map(S.custom.map(c=>[c.id,c]));
+  const base=SITES.filter(s=>!tomb.has(s.id)).map(s=>({id:s.id,category:s.c,label:s.l,code:s.k,months:s.m,group:s.g,org:typeof s.o==='number'?s.o:0,pin:!!s.p,review:!!s.r}));
+  S.sites=base.map(b=>ov.has(b.id)?{...b,...ov.get(b.id)}:b).concat(S.custom.filter(c=>!base.some(b=>b.id===c.id)));S.sites.forEach(x=>{if(typeof x.org!=='number')x.org=0});
+  /* v2.8.2: موقع الموقع الجغرافي بيتزامن مع بيانات الموقع، فالمدير يسجله مرة وكل الأجهزة تشوفه */
+  for(const x of S.sites)if(x.geo&&x.geo.lat!=null&&(!S.geo[x.id]||(x.geo.at||0)>(S.geo[x.id].at||0)))S.geo[x.id]={siteId:x.id,...x.geo};
+}
+const site=id=>S.sites.find(s=>s.id===id);
+const draftOf=id=>S.visits.find(v=>v.dir==='out'&&v.siteId===id&&v.status==='draft');
+function doneMaint(id){const y=new Date().getFullYear();const set=new Set();for(const v of S.visits)if(v.siteId===id&&v.maint&&v.maint!==5&&new Date(v.at).getFullYear()===y&&((v.dir==='out'&&v.status==='sent')||v.dir==='in'))set.add(v.maint);return[...set].sort()}
+async function saveVisit(v){v.updatedAt=Date.now();await dbPut('visits',v);const i=S.visits.findIndex(x=>x.id===v.id);if(i<0)S.visits.push(v);else S.visits[i]=v}
+async function ensureDraft(s){let v=draftOf(s.id);if(!v){v={id:uid(),dir:'out',siteId:s.id,siteLabel:s.label,siteCode:s.code,category:s.category,org:s.org,tech:S.name||'فني',at:Date.now(),maint:(s.group===9?5:0),note:'',attachGeo:true,status:'draft',fileCount:0,bytes:0};await saveVisit(v)}return v}
+
+/* ---------- ZIP (store only) ---------- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+async function crcBlob(b){let c=0xFFFFFFFF;for(let o=0;o<b.size;o+=1<<20){const u=new Uint8Array(await b.slice(o,o+(1<<20)).arrayBuffer());for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8)}return(c^0xFFFFFFFF)>>>0}
+async function makeZip(entries,onProg){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date();
+  const dt={t:(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),d:((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()};
+  let i=0;
+  for(const e of entries){
+    const nm=enc.encode(e.name),size=e.blob.size;if(size>0xFFFFFFF0)throw new Error('ملف أكبر من 4 جيجا');
+    const crc=await crcBlob(e.blob);
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(10,dt.t,true);lh.setUint16(12,dt.d,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,nm.length,true);
+    parts.push(lh.buffer,nm,e.blob);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,dt.t,true);ch.setUint16(14,dt.d,true);ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(ch.buffer,nm);off+=30+nm.length+size;i++;if(onProg)onProg(i/entries.length)}
+  let cds=0;for(const p of cd)cds+=p.byteLength;
+  const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,cds,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cd,end.buffer],{type:'application/zip'})}
+async function readZip(file){
+  const tail=await file.slice(Math.max(0,file.size-65557)).arrayBuffer(),dv=new DataView(tail);let p=-1;
+  for(let i=tail.byteLength-22;i>=0;i--)if(dv.getUint32(i,true)===0x06054b50){p=i;break}
+  if(p<0)throw new Error('الملف ليس ZIP صالحًا');
+  const n=dv.getUint16(p+10,true),cds=dv.getUint32(p+12,true),cdo=dv.getUint32(p+16,true);
+  const cb=new DataView(await file.slice(cdo,cdo+cds).arrayBuffer()),dec=new TextDecoder(),out=[];let o=0;
+  for(let i=0;i<n;i++){
+    if(cb.getUint32(o,true)!==0x02014b50)throw new Error('ملف ZIP تالف');
+    const method=cb.getUint16(o+10,true),size=cb.getUint32(o+24,true),nl=cb.getUint16(o+28,true),el=cb.getUint16(o+30,true),cl=cb.getUint16(o+32,true),lo=cb.getUint32(o+42,true);
+    if(method!==0)throw new Error('هذا الملف ليس من التطبيق (ضغط غير مدعوم)');
+    const name=dec.decode(new Uint8Array(cb.buffer,o+46,nl));
+    const lh=new DataView(await file.slice(lo,lo+30).arrayBuffer()),ds=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);
+    out.push({name,blob:file.slice(ds,ds+size)});o+=46+nl+el+cl}
+  return out}
+
+/* ---------- packaging ---------- */
+async function visitPackage(v,files,kind){
+  const geo=v.dir==='out'&&v.attachGeo!==false?S.geo[v.siteId]:null;
+  const meta={...v,coords:v.coords||(geo?{lat:geo.lat,lng:geo.lng,acc:geo.acc,at:geo.at}:null),files:files.map(f=>({id:f.id,name:f.name,type:f.type,size:f.size,kind:f.kind,at:f.at,path:`files/${f.id.slice(0,8)}_${safeName(f.name)}`}))};
+  return meta}
+async function buildZip(visits,kind,onProg){
+  const entries=[],metas=[];
+  for(const v of visits){const files=await dbFiles(v.id);const m=await visitPackage(v,files,kind);metas.push(m);files.forEach((f,i)=>entries.push({name:m.files[i].path,blob:f.blob}))}
+  const manifest={app:'sitefiles',v:1,kind,exportedAt:Date.now(),by:S.name,visits:metas};
+  if(kind==='backup'){manifest.sites=S.custom;manifest.geo=Object.values(S.geo)}
+  entries.unshift({name:'manifest.json',blob:new Blob([JSON.stringify(manifest)],{type:'application/json'})});
+  return makeZip(entries,onProg)}
+async function importZip(file){
+  const ents=await readZip(file);const map=new Map(ents.map(e=>[e.name,e.blob]));
+  const mb=map.get('manifest.json');if(!mb)throw new Error('الملف ليس تقرير من هذا التطبيق');
+  const m=JSON.parse(await mb.text());if(m.app!=='sitefiles')throw new Error('الملف ليس من هذا التطبيق');
+  let added=0,dup=0;
+  for(const v of m.visits||[]){
+    const rep=m.kind==='report';const nid=rep?'in-'+v.id:v.id;
+    if(S.visits.some(x=>x.id===nid)){dup++;continue}
+    const files=v.files||[];const rec={...v};delete rec.files;rec.id=nid;rec.fileCount=files.length;
+    if(rep){rec.origId=v.id;rec.dir='in';rec.confirmed=false;rec.receivedAt=Date.now();rec.status='received'}
+    for(const f of files){const b=map.get(f.path);if(!b)continue;await dbPut('blobs',{id:rep?'in-'+f.id:f.id,visitId:nid,name:f.name,type:f.type,size:f.size,kind:f.kind,at:f.at,blob:new Blob([b],{type:f.type})})}
+    await saveVisit(rec);added++}
+  if(m.kind==='backup'){
+    for(const s of m.sites||[])if(!S.custom.some(c=>c.id===s.id))await dbPut('sites',s);
+    for(const g of m.geo||[])if(!S.geo[g.siteId])await dbPut('geo',g);
+    if(S.role==='manager'&&S.mkey)for(const s of m.sites||[])await queueSite({...s,updatedAt:Date.now()})}
+  return{added,dup,kind:m.kind}}
+function download(blob,name){const u=URL.createObjectURL(blob);const a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function summaryText(v){
+  const geo=v.coords||(v.attachGeo!==false?(S.geo[v.siteId]||(site(v.siteId)||{}).geo):null);
+  return[`تقرير زيارة`,`المنظمة: ${site(v.siteId)?.em||ORGS[v.org??site(v.siteId)?.org??0]}`,`الموقع: ${v.siteLabel} (${v.siteCode})`,`الفني: ${v.tech||'-'}`,`التاريخ: ${fmtDate(v.at)}`,v.maint?`الصيانة: ${mlab(v.maint)}`:'',v.note?'ملاحظات الفني: '+v.note:'',geo?`الموقع الجغرافي: ${Number(geo.lat).toFixed(6)}, ${Number(geo.lng).toFixed(6)}\n${mapLink(geo)}`:''].filter(Boolean).join('\n')}
+
+/* ---------- files ---------- */
+async function compressImage(file){
+  if(!S.compress||!file.type.startsWith('image/')||file.type==='image/gif')return file;
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const sc=Math.min(1,1920/Math.max(bmp.width,bmp.height));
+    if(sc===1&&file.size<1.5e6){bmp.close&&bmp.close();return file}
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+    if(b&&b.size<file.size)return new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'})}catch(e){}
+  return file}
+
+/* ---------- v2.7.3: ضغط فيديو الكاميرا على الجهاز قبل الرفع ---------- */
+/* v2.7.7: جودة عالية للكل — 1080p / 5 ميجابت / 24 إطار / صوت 128 كيلوبت */
+const COMP_MAX_SEC=300, COMP_MIN_BYTES=2500000, COMP_LONG=1920, COMP_BPS=5000000, COMP_ABPS=128000, COMP_FPS=24;
+function outDims(sw,sh){const sc=Math.min(1,COMP_LONG/Math.max(sw||COMP_LONG,sh||COMP_LONG));return [Math.max(2,Math.round((sw||COMP_LONG)*sc/2)*2),Math.max(2,Math.round((sh||COMP_LONG)*sc/2)*2)]}
+function outBps(W,H){return Math.min(COMP_BPS,Math.max(800000,Math.round(W*H*COMP_FPS*0.1)))} /* 1080p24 = 5 ميجابت بالظبط، وأقل للدقات الأصغر */
+const DEF_UP_BPS=80000;                 /* تقدير سرعة الرفع لحد ما تتقاس الحقيقية */
+function estBytes(sec,bps){return Math.max(0,Math.round((sec||0)*((bps||COMP_BPS)+COMP_ABPS)/8))}
+function fmtSpan(sec){sec=Math.max(0,Math.round(sec));if(sec<60)return sec+' ث';
+  if(sec<3600){const m=Math.round(sec/60);return m===1?'دقيقة':m===2?'دقيقتين':m<=10?m+' دقايق':m+' دقيقة'}
+  const h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);
+  const hs=h===1?'ساعة':h===2?'ساعتين':h+' ساعة';
+  const ms=!m?'':m===1?' ودقيقة':m===2?' ودقيقتين':m<=10?' و'+m+' دقايق':' و'+m+' دقيقة';
+  return hs+ms}
+let _spd=0; /* آخر سرعة رفع مقاسة، بايت/ثانية */
+function noteSpd(bytes,ms){try{if(bytes>400000&&ms>600){const b=bytes/(ms/1000);_spd=_spd?_spd*0.6+b*0.4:b;dbPut('kv',{bps:Math.round(_spd),t:Date.now()},'spd')}}catch(e){}}
+function upBps(){return _spd>0?_spd:DEF_UP_BPS}
+function upText(size){return fmtSpan((size||0)/Math.max(20000,upBps()))}
+const COMP_BIG=120*1024*1024; /* فوق كده ننبه الفني إن الفيديو كبير */
+const compJobs=new Map(); let filesRefresh=null; const resumeSaid=new Set();
+function compSupported(){
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return null;
+  /* v2.7.7: VP8 الأول للضغط — انكودر h264 جوه كروم مابيوصلش للجودة المطلوبة */
+  const L=['video/webm;codecs=vp8,opus','video/webm;codecs=h264,opus','video/webm'];
+  return L.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||null;
+}
+function vMeta(file){return new Promise(res=>{const u=URL.createObjectURL(file),v=document.createElement('video');let tm=null;
+  const fin=o=>{if(tm)clearTimeout(tm);tm=null;res(Object.assign({u,dur:0,w:0,h:0},o))};
+  tm=setTimeout(()=>fin({}),8000);v.preload='metadata';v.muted=true;v.src=u;
+  v.onloadedmetadata=()=>fin({dur:isFinite(v.duration)?v.duration:0,w:v.videoWidth,h:v.videoHeight});
+  v.onerror=()=>fin({});})}
+function compText(j){const p=Math.round((j.pct||0)*100);let t='بيتم تجهيز الفيديو… '+p+'%';
+  if(j.t0&&j.pct>0.04){const el=(Date.now()-j.t0)/1000;const rem=el*(1-j.pct)/Math.max(0.01,j.pct);if(rem>5)t+=' · باقي حوالي '+fmtSpan(rem)}
+  return t}
+function compEst(f){
+  const d=f.vdur||0;if(!d)return null;
+  const b=estBytes(d,f.vbps);
+  return h('div',{class:'muted'},'متوقع بعد الضغط: '+fmtSize(b)+' · الرفع حوالي '+upText(b));
+}
+function compLine(f){
+  const j=compJobs.get(f.id);
+  if(j&&!j.done)return h('div',{},h('div',{class:'muted','data-comp':f.id},compText(j)),compEst(f),
+    estBytes(f.vdur||0)>COMP_BIG?h('div',{class:'muted',style:'color:var(--warn)'},'فيديو كبير: الرفع ممكن ياخد وقت طويل — الأفضل تقطعه لأجزاء أقصر.'):null);
+  if(f.compressed)return h('div',{},h('div',{class:'muted','data-comp':f.id},'اتضغط: '+fmtSize(f.origSize||0)+' ← '+fmtSize(f.size)),h('div',{class:'muted'},'الرفع حوالي '+upText(f.size)));
+  if(f.compFail)return h('div',{},h('div',{class:'muted','data-comp':f.id},'الضغط مش متاح على الجهاز ده — هيترفع زي ما هو'),h('div',{class:'muted'},'الرفع حوالي '+upText(f.size)));
+  if(f.compSkip)return h('div',{},h('div',{class:'muted','data-comp':f.id},'فيديو طويل (أكتر من '+Math.round(COMP_MAX_SEC/60)+' دقايق) — هيرفع زي ما هو'),h('div',{class:'muted'},'الرفع حوالي '+upText(f.size)));
+  if(f.pending)return h('div',{},h('div',{class:'muted','data-comp':f.id},(Date.now()-(f.at||0)<15000)?'بيتم تجهيز الفيديو…':'هيرفع زي ما هو'),compEst(f));
+  return null}
+
+function paintComp(id){const j=compJobs.get(id);if(!j)return;const el=document.querySelector('[data-comp="'+id+'"]');
+  if(el)el.textContent=compText(j)}
+async function compressVideo(file,dur,onProg){
+  const mt=compSupported(); if(!mt)throw new Error('unsupported');
+  const url=URL.createObjectURL(file);
+  const v=document.createElement('video');v.src=url;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+  v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+  document.body.append(v);
+  let wl=null;try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
+  return await new Promise((resolve,reject)=>{
+    let canvas,ctx,stream,rec,actx=null,audio=false,chunks=[],frames=0,done=false,iv=null,pg=null,guard=null,lastT=-1,nextT=0;
+    const stopAll=()=>{try{clearInterval(iv)}catch(e){}try{clearInterval(pg)}catch(e){}try{clearTimeout(guard)}catch(e){}
+      try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{actx&&actx.close()}catch(e){}
+      try{v.removeAttribute('src');v.load&&v.load();v.remove()}catch(e){}try{wl&&wl.release&&wl.release()}catch(e){}
+      setTimeout(()=>URL.revokeObjectURL(url),5000)};
+    const fail=e=>{if(done)return;done=true;stopAll();reject(e||new Error('fail'))};
+    const finish=()=>{if(done)return;done=true;try{clearInterval(iv)}catch(e){}try{clearInterval(pg)}catch(e){}
+      try{rec&&rec.state!=='inactive'?rec.stop():fail(new Error('norec'))}catch(e){fail(e)}};
+    v.onerror=()=>fail(new Error('decode'));
+    v.onloadedmetadata=async()=>{
+      try{
+        const sw=v.videoWidth,sh=v.videoHeight; if(!sw||!sh)return fail(new Error('decode'));
+        const [W,H]=outDims(sw,sh);
+        canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+        ctx=canvas.getContext('2d',{alpha:false});
+        stream=canvas.captureStream(0);
+        try{actx=new (window.AudioContext||window.webkitAudioContext)();await actx.resume();
+          const src=actx.createMediaElementSource(v);const dest=actx.createMediaStreamDestination();
+          src.connect(dest);audio=true;const at=dest.stream.getAudioTracks()[0];if(at)stream.addTrack(at);
+        }catch(e){audio=false}
+        rec=new MediaRecorder(stream,Object.assign({mimeType:mt},{videoBitsPerSecond:outBps(W,H),audioBitsPerSecond:COMP_ABPS}));
+        rec.ondataavailable=e=>{e.data&&e.data.size&&chunks.push(e.data)};
+        rec.onerror=e=>fail((e&&e.error)||new Error('rec'));
+        rec.onstop=()=>{const blob=new Blob(chunks,{type:(rec.mimeType||mt).split(';')[0]||'video/webm'});
+          stopAll(); if(!blob.size)return reject(new Error('empty'));
+          resolve({blob,w:W,h:H,mime:rec.mimeType||mt,audio:audio,frames:frames})};
+        rec.start(1000);
+        const vt=stream.getVideoTracks()[0];
+        /* v2.7.7: 24 إطار بالثانية بالظبط — بنعدّي الإطار لو عدّى وقته في زمن الفيديو */
+        const drawFrame=()=>{if(done)return;const t=v.currentTime;if(t===lastT)return;
+          if(t+0.002<nextT)return;nextT+=1/COMP_FPS;if(nextT<t)nextT=t+1/COMP_FPS;lastT=t;
+          try{ctx.drawImage(v,0,0,W,H);frames++;vt&&vt.requestFrame&&vt.requestFrame()}catch(e){}};
+        iv=setInterval(drawFrame,25);
+        if(v.requestVideoFrameCallback){const loop=()=>{if(done)return;drawFrame();try{v.requestVideoFrameCallback(loop)}catch(e){}};try{v.requestVideoFrameCallback(loop)}catch(e){}}
+        pg=setInterval(()=>{const d=dur||v.duration||1;onProg&&onProg(Math.max(0,Math.min(0.99,v.currentTime/d)))},400);
+        v.onended=()=>setTimeout(finish,400);
+        guard=setTimeout(finish,Math.max(30000,(dur||v.duration||60)*3000+30000));
+        try{await v.play()}catch(e){try{await v.play()}catch(e2){return fail(new Error('play'))}}
+      }catch(e){fail(e)}
+    };
+    v.load();
+  })}
+async function startCompress(rec,file){
+  let m={};try{m=await vMeta(file)}catch(e){}
+  const dur=m.dur||0;
+  if(dur>COMP_MAX_SEC){rec.compSkip=1;rec.pending=0;await dbPut('blobs',rec);filesRefresh&&filesRefresh();return}
+  if(dur){rec.vdur=dur;if(m.w&&m.h){const d2=outDims(m.w,m.h);rec.vbps=outBps(d2[0],d2[1])}try{await dbPut('blobs',rec)}catch(e){}filesRefresh&&filesRefresh()}
+  const job={rec:rec,pct:0,done:false,dur:dur,t0:Date.now()};
+  compJobs.set(rec.id,job);
+  job.p=(async()=>{
+    try{
+      const r=await compressVideo(file,dur,p=>{job.pct=p;paintComp(rec.id)});
+      const out=Object.assign({},rec,{blob:r.blob,size:r.blob.size,type:(r.mime||rec.type||'').split(';')[0]||rec.type,
+        name:String(rec.name||'video').replace(/\.\w+$/,'')+'.webm',
+        compressed:1,origSize:file.size,pending:0,compFail:0,compSkip:0,vw:r.w,vh:r.h,
+        vkbps:Math.round(r.blob.size*8/Math.max(1,dur)/1000)});
+      await dbPut('blobs',out);
+      const v=S.visits.find(x=>x.id===rec.visitId);
+      if(v){const fs=await dbFiles(v.id);v.fileCount=fs.length;v.bytes=fs.reduce((a,x)=>a+x.size,0);await saveVisit(v)}
+    }catch(e){
+      try{await dbPut('blobs',Object.assign({},rec,{pending:0,compFail:1}))}catch(e2){}
+    }finally{
+      job.done=true;compJobs.delete(rec.id);
+      if(filesRefresh)filesRefresh();
+      const el=document.getElementById('fcount');if(el){const v=S.visits.find(x=>x.id===rec.visitId);
+        if(v)dbFiles(v.id).then(fs=>{el.textContent=fs.length?fs.length+' ملف · '+fmtSize(fs.reduce((a,f)=>a+f.size,0)):'لا توجد ملفات في الزيارة الحالية.'})}
+    }
+  })();
+  return job.p;
+}
+async function waitCompress(v){
+  const jobs=[...compJobs.values()].filter(j=>j.rec.visitId===v.id&&!j.done);
+  if(!jobs.length)return;
+  stage('بنجهز الفيديو');
+  for(const j of jobs){
+    const limit=Math.max(60000,Math.min(900000,(j.dur||60)*2000+60000));
+    try{await Promise.race([j.p,wait(limit)])}catch(e){}
+  }
+}
+
+/* ---------- v2.7.6: تعليقات المدير على التقرير (بدون سيرفر جديد) ---------- */
+let CMT={},CMTSEEN={},cmtOff=false,cmtBusy=false,sentRefresh=null;
+/* v2.7.13: الملاحظات بقت مربوطة بالموقع نفسه، مش بمجلد التقرير */
+const cmtSiteKey=id=>id?'S:'+id:'';
+let CMTFETCH={};
+function cmtTouch(id){const k=cmtSiteKey(id);if(!k||cmtOff||!S.cfg||!navigator.onLine||CMTFETCH[k])return;CMTFETCH[k]=1;
+  gcall({action:'cmt-get',keys:[k]},30000).then(r=>{if(r&&r.ok&&r.comments){CMT[k]=r.comments[k]||[];dbPut('kv',CMT,'cmt');if(S.view==='site'&&S.siteId===id)render()}}).catch(()=>{})}
+const cmtOf=k=>CMT[k]||[];
+function cmtUnread(k){if(!k)return 0;const s=CMTSEEN[k]||0;return cmtOf(k).filter(c=>c.role==='manager'&&(c.at||0)>s).length}
+function cmtUnreadTotal(siteId){return cmtUnread(cmtSiteKey(siteId))}
+function cmtSeen(k){if(!k||!cmtUnread(k))return;CMTSEEN[k]=Date.now();dbPut('kv',CMTSEEN,'cmtseen')}
+async function cmtSync(){
+  if(cmtOff||!S.cfg||!navigator.onLine||cmtBusy)return;
+  const keys=new Set(Object.keys(CMT));
+  for(const v of S.visits){if(site(v.siteId))keys.add(cmtSiteKey(v.siteId))}
+  if(S.view==='site'&&S.siteId)keys.add(cmtSiteKey(S.siteId));
+  const arr=[...keys].slice(0,150);
+  if(!arr.length)return;
+  cmtBusy=true;
+  try{
+    /* أي تعليق لسه ما اتبعتش من الجهاز ده: نعيد إرسالها الأول */
+    for(const k of Object.keys(CMT)){
+      for(const c of cmtOf(k)){
+        if(!c.pending)continue;
+        try{const r=await gcall({action:'cmt-put',key:k,text:c.text,by:c.by,role:c.role},60000);
+          if(r&&r.ok){if(r.comments){CMT[k]=r.comments}else{c.pending=0}await dbPut('kv',CMT,'cmt')}}catch(e){}
+        break}
+    }
+    const r=await gcall({action:'cmt-get',keys:arr},60000);
+    if(r&&r.ok&&r.comments){
+      for(const k of Object.keys(r.comments)){
+        const srv=r.comments[k]||[];
+        const pend=cmtOf(k).filter(c=>c.pending);
+        CMT[k]=srv.concat(pend);
+      }
+      await dbPut('kv',CMT,'cmt');
+      if(S.view==='visit'||S.view==='sent'||S.view==='home')render();
+    }else{cmtOff=true} /* السكريبت لسه مفيهوش التعليقات */
+  }catch(e){
+    /* رد مش JSON يعني السكريبت قديم أو واقع: نطفي التعليقات بدل ما نعرض زراير مش شغالة */
+    if(e&&e.name==='SyntaxError')cmtOff=true;
+  }
+  finally{cmtBusy=false}
+}
+async function cmtSend(key,text,role){
+  const t=String(text||'').trim();if(!key||!t)return false;
+  const by=String(S.name||(role==='manager'?'المدير':'فني')).slice(0,40);
+  const local={id:'l'+Date.now(),by,role:role==='manager'?'manager':'tech',text:t.slice(0,600),at:Date.now(),pending:1};
+  CMT[key]=cmtOf(key).concat([local]);await dbPut('kv',CMT,'cmt');
+  try{
+    const r=await gcall({action:'cmt-put',key,text:local.text,by,role:local.role,site:String(key).startsWith('S:')?String(key).slice(2):''},60000);
+    if(!r||!r.ok)throw new Error((r&&r.error)||'fail');
+    if(r.comments){CMT[key]=r.comments[key]||[]}else{cmtOff=true}
+    await dbPut('kv',CMT,'cmt');
+    if(cmtOff){toast('التعليقات محتاجة تحديث صغير في السكريبت');return false}
+    return true;
+  }catch(e){
+    if(!navigator.onLine)toast('التعليق محفوظ على الجهاز، هيتبعت أول ما النت يرجع');
+    else toast('التعليق محفوظ على الجهاز، هيتبعت مع التحديث الجاي');
+    return false;
+  }
+}
+/* v2.7.10: الفني يشوف ملاحظات المدير كنص بس — بدون صندوق كتابة ولا أي تفاصيل */
+function cmtReadOnly(key,title){
+  const list=cmtOf(key).slice().sort((a,b)=>(a.at||0)-(b.at||0)).filter(c=>c.role==='manager'&&String(c.text||'').trim());
+  if(!list.length)return null;
+  return h('div',{class:'card'},h('h3',{},title||'ملاحظات المدير'),...list.map(c=>h('p',{class:'noteTxt'},c.text)))}
+function cmtBlock(key,role,title){
+  if(!key||cmtOff)return null;
+  const mgr=role==='manager';
+  const box=h('div',{class:'cmtbox'});
+  const ta=h('textarea',{rows:2,placeholder:mgr?'اكتب ملاحظة للفني…':'اكتب ردك للمدير…'});
+  const btn=h('button',{class:'sec',onclick:async()=>{
+    const t=ta.value.trim();if(!t)return;
+    btn.disabled=true;await cmtSend(key,t,role);ta.value='';btn.disabled=false;draw();}} ,mgr?'إرسال الملاحظة':'إرسال الرد');
+  const draw=()=>{
+    const list=cmtOf(key).slice().sort((a,b)=>(a.at||0)-(b.at||0));
+    box.replaceChildren(
+      ...(list.length?list.map(c=>h('div',{class:'cmt'+(c.role==='manager'?' mgr':'')},
+        h('div',{class:'who'},`${c.by||(c.role==='manager'?'المدير':'فني')} · ${fmtDate(c.at)}${c.pending?' · هيتبعت':''}`),
+        h('div',{},c.text))):[h('p',{class:'muted'},mgr?'مفيش ملاحظات لسه.':'مفيش ملاحظات من المدير.')]),
+      ta,h('div',{class:'row'},btn))};
+  draw();
+  return h('div',{class:'card'},h('h3',{},title||(mgr?'تعليقات على التقرير':'التعليقات')),box)
+}
+async function addFiles(s,list,meta){
+  const v=await ensureDraft(s);let n=0;
+  for(const f0 of list){const f=await compressImage(f0);const type=f.type||'application/octet-stream';
+    const rec={id:uid(),visitId:v.id,name:f.name||('file-'+Date.now()),type,size:f.size,kind:kindOf(type),at:Date.now(),blob:f,...(meta||{})};
+    if(rec.kind==='video'&&!meta&&f.size>=COMP_MIN_BYTES&&compSupported())rec.pending=1;
+    await dbPut('blobs',rec);n++;
+    if(rec.pending)startCompress(rec,f).catch(()=>{})}
+  const fs=await dbFiles(v.id);v.fileCount=fs.length;v.bytes=fs.reduce((a,x)=>a+x.size,0);await saveVisit(v);return n}
+
+/* ---------- Google Drive uploader (Apps Script receiver) ---------- */
+const CH=6*1024*1024; /* 24 x 256KiB: مسار السكريبت الاحتياطي (كان 3 ميجا) */
+/* ---- v2.7.17: الملف بيتقسم قطع 3 ميجا، كل قطعة طلب لوحدها، والتجميع على السكريبت ---- */
+const PIECE=3*1024*1024; /* مضاعف 3 بايت عشان التجميع يبقى نص base64 واحد */
+const PIECE_MAX=40*1000*1000; /* أكبر ملف بيتجمع في ملف واحد؛ اللي أكبر منه بيوصل أجزاء ويفضل موجود */
+const pieceCount=size=>Math.max(1,Math.ceil(size/PIECE));
+const CHD=8*1024*1024; /* رفع مباشر لـ Google: 32 x 256KiB */
+const PAR=2; /* عدد الملفات اللي بتترفع مع بعض */
+/* ---- v2.7.15: المسار الاحتياطي — الملف كله في طلب واحد للسكريبت (DriveApp على الجانب التاني).
+   بيشتغل على أي حساب، حتى اللي ناقصه صلاحية UrlFetchApp. مفيش استكمال بعد انقطاع. ---- */
+const BLOB_MAX_APP=25*1000*1000;
+const BLOB_MAX_TXT='25 ميجا';
+const NFK='sitefiles-nofetch';
+const noFetchOn=()=>{try{return localStorage.getItem(NFK)==='1'}catch(e){return false}};
+const setNoFetch=v=>{try{if(v)localStorage.setItem(NFK,'1');else localStorage.removeItem(NFK)}catch(e){}};
+/* ---- v2.5.2: ذاكرة الرفع المباشر على الجهاز (بتتجدد كل 12 ساعة أو مع كل نسخة جديدة) ---- */
+const DK='sf_direct';
+function dGet(){try{const j=JSON.parse(localStorage.getItem(DK)||'null');if(j&&j.v===APP_VERSION&&Date.now()-j.t<43200000)return j}catch(e){}return null}
+function dSet(ok,why){try{localStorage.setItem(DK,JSON.stringify({v:APP_VERSION,ok:!!ok,why:why||'',t:Date.now()}))}catch(e){}}
+const directBad=()=>{const d=dGet();return !!(d&&d.ok===false)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function directStatusEl(){
+  const d=dGet();let srv='';try{srv=localStorage.getItem('sf_srv')||''}catch(e){}
+  const line=(!d?'الرفع المباشر: لسه ما اتجرّبش على الجهاز ده':d.ok?'الرفع المباشر: شغال':'الرفع المباشر: معطل ('+(d.why||'؟')+') — بيرفع بالطريقة القديمة')+' · السكريبت: '+(srv?'نسخة '+srv:'نسخة قديمة أو لسه ما اتجرّبش');
+  return h('p',{class:'muted'},line,' ',h('button',{class:'sec',onclick:()=>{try{localStorage.removeItem(DK)}catch(e){}toast('اتمسحت. الرفع الجاي هيجرّب المباشر تاني');render()}},'إعادة التجربة'))}
+
+function parseCfgLink(str){try{const m=String(str).match(/#cfg=([^&\s]+)/);const raw=m?m[1]:String(str).trim();const j=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(raw)))));if(j&&/^https:\/\//.test(j.u))return{url:j.u,token:j.t||''}}catch(e){}return null}
+const makeCfgLink=c=>location.href.split('#')[0]+'#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,t:c.token})))));
+const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e2){return false}}};
+async function gcall(body,ms=120000){
+  if(!S.cfg)throw new Error('التطبيق مش مربوط على الجهاز ده. اتصل باللي ظبّط التطبيق.');
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(S.cfg.url,{method:'POST',body:JSON.stringify({...body,token:S.cfg.token,...(S.mkey?{mkey:S.mkey}:{})}),signal:ac.signal,redirect:'follow'});
+    const j=await r.json();if(!j.ok&&j.error==='auth')throw Object.assign(new Error('رمز الربط غير صحيح'),{fatal:true});return j}
+  finally{clearTimeout(t)}}
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+/* v2.7.15: نص جوجل الخام ("ليس لديك إذن لاستدعاء fetch...") مبقى بيطلع للفني */
+const SCOPERX=/external_request|permission to call|ليس لديك إذن|insufficient|ACCESS_TOKEN_SCOPE/i;
+const SCOPE_MSG='الحساب ناقصه صلاحية رفع مباشر (script.external_request). الملفات لحد ٢٥ ميجا بترفع لوحدها بالمسار الاحتياطي؛ ولو الملف أكبر: افتح السكريبت ← Project Settings ← شيل سطر oauthScopes من appsscript.json ← احفظ ← Deploy ← New version.';
+function niceErr(m){const s=String((m&&m.message)||m||'');return SCOPERX.test(s)?SCOPE_MSG:s}
+
+/* ---------- مزامنة قائمة المواقع مع Drive (المدير يكتب، الكل يقرأ) ---------- */
+async function mergeCatalog(serverSites){
+  let changed=false;const tombs=new Set(await dbGet('kv','tomb')||[]);
+  for(const r of serverSites||[]){
+    if(r.deleted){tombs.add(r.id);if(S.custom.some(c=>c.id===r.id)){await dbDel('sites',r.id);changed=true}continue}
+    /* v2.7.21: موقع اتمسح على الجهاز مايرجعش من السيرفر، وبنعيد طلب الحذف لحد ما يتسجل هناك */
+    if(tombs.has(r.id)){if(S.role==='manager'&&!S.pendingSites.some(x=>x.id===r.id)){S.pendingSites=[...S.pendingSites,{id:r.id,deleted:true,updatedAt:Date.now()}];await dbPut('kv',S.pendingSites,'pendingSites')}continue}
+    tombs.delete(r.id);
+    const loc=S.custom.find(c=>c.id===r.id);
+    const clean={id:r.id,label:r.label,code:r.code,category:r.category,group:r.group,org:r.org,months:r.months||[],review:!!r.review,archived:!!r.archived,sec:r.sec||(loc&&loc.sec)||'',tech:r.tech||(loc&&loc.tech)||'',updatedAt:r.updatedAt||0};
+    if(!loc||JSON.stringify({...loc,updatedAt:0})!==JSON.stringify({...clean,updatedAt:0})){await dbPut('sites',clean);changed=true}}
+  await dbPut('kv',[...tombs],'tomb');
+  if(changed)await loadAll()}
+async function pushSites(){
+  if(S.role!=='manager'||!S.mkey||!S.pendingSites.length)return;
+  const r=await gcall({action:'sites-put',sites:S.pendingSites});
+  if(!r.ok)throw new Error(r.error||'فشل رفع قائمة المواقع');
+  S.pendingSites=[];await dbPut('kv',[],'pendingSites');
+  S.sitesRev=r.rev||S.sitesRev;await dbPut('kv',S.sitesRev,'sitesRev');
+  await mergeCatalog(r.sites)}
+async function syncSites(){
+  if(!S.cfg||!navigator.onLine)return;
+  try{
+    if(S.role==='manager'&&S.mkey)await gcall({action:'verify'},30000); /* مفتاح بايظ/متجدد => gcall يرمي fatal */
+    await pushSites();
+    const r=await gcall({action:'sites-get'},60000);
+    if(r.ok&&(r.rev||0)!==S.sitesRev){S.sitesRev=r.rev||0;await dbPut('kv',S.sitesRev,'sitesRev');await mergeCatalog(r.sites);if(S.view==='home'||S.view==='site')render()}
+    /* ترحيل أول مرة: مواقع المدير المحلية تترفع للسيرفر (أجهزة الفنيين مش بترفع أبدًا) */
+    if(S.role==='manager'&&S.mkey&&!(await dbGet('kv','catMigrated'))){
+      if(S.custom.length){const r2=await gcall({action:'sites-put',sites:S.custom.map(c=>({...c,updatedAt:0}))});if(r2.ok){S.sitesRev=r2.rev||S.sitesRev;await dbPut('kv',S.sitesRev,'sitesRev');await mergeCatalog(r2.sites)}}
+      await dbPut('kv',1,'catMigrated')}}
+  catch(e){if(e.fatal){await dropKey();render();setTimeout(()=>keyGate('مفتاح المدير اللي على الجهاز مش مقبول أو اتجدد. الصقه تاني هنا.'),400)}}}
+async function queueSite(rec){
+  S.pendingSites=[...S.pendingSites.filter(r=>r.id!==rec.id),rec];await dbPut('kv',S.pendingSites,'pendingSites');
+  if(navigator.onLine){try{await pushSites()}catch(e){if(!e.fatal)toast('هيتزامن أول ما النت يرجع');else throw e}}}
+async function saveSite(rec){rec.updatedAt=Date.now();await dbPut('sites',rec);await loadAll();if(S.role==='manager'&&S.mkey)await queueSite(rec)}
+async function deleteSite(rec){
+  await dbDel('sites',rec.id);
+  /* v2.7.21: الشيل بيتسجل على الجهاز على طول، ويتطالب بيه السيرفر كل مرة لحد ما يستقبله —
+     قبل كده لو المفتاح مش موجود وقت الحذف، الموقع كان بيرجع تاني مع أول مزامنة */
+  const tombs=new Set(await dbGet('kv','tomb')||[]);tombs.add(rec.id);await dbPut('kv',[...tombs],'tomb');
+  S.custom=S.custom.filter(c=>c.id!==rec.id);
+  await loadAll();
+  if(S.role==='manager')await queueSite({id:rec.id,deleted:true,updatedAt:Date.now()})}
+
+/* ---------- مكتبة الموقع (مرفقات المدير) ---------- */
+async function warmSent(){if(S.role!=='manager'||!S.cfg||!navigator.onLine)return;try{const r=await gcall({action:'list'},60000);if(r.ok)await dbPut('kv',r.items||[],'sentcache')}catch(e){}}
+async function libRefresh(){
+  if(!S.cfg||!navigator.onLine)return;
+  try{const r=await gcall({action:'lib-list'},60000);if(r.ok){S.lib={};for(const f of r.items||[])(S.lib[f.site]=S.lib[f.site]||[]).push(f);await dbPut('kv',S.lib,'lib');if(S.view==='site')render()}}catch(e){}}
+async function libUploadLegacy(r,f,key){
+  const st={folder:r.folder,key,name:safeName(f.name),type:f.type||'application/octet-stream',maxBlob:BLOB_MAX_APP};
+  if(noFetchOn())return uploadBlob({blob:f,size:f.size,name:safeName(f.name),type:f.type},st);
+  const ir=await gcall({action:'file-init',folder:r.folder,name:safeName(f.name),type:f.type||'application/octet-stream',size:f.size,key});
+  if(!ir.ok){
+    if(ir.mode==='blob'||ir.error==='nofetch'){setNoFetch(true);st.maxBlob=ir.blobMax||BLOB_MAX_APP;return uploadBlob({blob:f,size:f.size,name:safeName(f.name),type:f.type},st)}
+    throw new Error(ir.error||'فشل بدء رفع ملف')}
+  let off=ir.next||0;
+  if(!ir.done){while(off<f.size){
+    const end=Math.min(off+CH,f.size);
+    const cr=await gcall({action:'chunk',key:ir.key,offset:off,data:await b64(f.slice(off,end)),size:f.size},180000);
+    if(cr.error)throw new Error(cr.error);
+    if(cr.done)off=f.size;else if(typeof cr.next==='number')off=cr.next;else if(cr.ok)off=end;else throw new Error('فشل رفع جزء من الملف')}}}
+async function libUpload(s,list){
+  const r=await gcall({action:'lib-init',site:s.id,label:s.label});if(!r.ok)throw new Error(r.error||'فشل تجهيز المجلد');
+  const keyed=list.map(f=>({f,key:'lib:'+s.id+':'+uid()}));let sess={};
+  if(!S.legacy&&!directBad()&&!noFetchOn()){
+    const sr=await gcall({action:'sessions',folder:r.folder,origin:location.origin,files:keyed.map(({f,key})=>({key,name:safeName(f.name),type:f.type||'application/octet-stream',size:f.size}))},180000);
+    if(sr.ok){sess=sr.sessions||{};setNoFetch(sr.fetch===false)}else if(/unknown action/i.test(sr.error||''))S.legacy=true}
+  let n=0,i=0;
+  const worker=async()=>{while(i<keyed.length){const{f,key}=keyed[i++];const se=sess[key];
+    if(se&&se.done){/* ملف فاضي اتعمل */}
+    else if(se&&se.url)await uploadFile(null,{blob:f,size:f.size,name:safeName(f.name),type:f.type||'application/octet-stream'},{size:f.size,off:se.next||0,key,url:se.url,folder:r.folder});
+    else await libUploadLegacy(r,f,key);
+    await gcall({action:'lib-done',folder:r.folder,name:safeName(f.name)});
+    n++;toast(`تم رفع ${n} من ${list.length} للمكتبة`)}};
+  const rs=await Promise.allSettled(Array.from({length:Math.min(PAR,keyed.length)},worker));
+  await libRefresh();
+  const bad=rs.find(x=>x.status==='rejected');if(bad)throw bad.reason}
+function renderLibCard(s){
+  const box=h('div',{class:'files'});
+  const draw=()=>{const fs=(S.lib[s.id]||[]).sort((a,b)=>(b.at||0)-(a.at||0));
+    box.replaceChildren(...(fs.length?fs.map(f=>h('div',{class:'file'},
+      h('div',{style:'font-size:28px;text-align:center'},f.type&&f.type.startsWith('image/')?'🖼️':f.type&&f.type.startsWith('video/')?'🎥':f.type&&f.type.startsWith('audio/')?'🎙️':'📄'),
+      h('div',{},f.name),h('div',{class:'muted'},fmtSize(f.size||0)),
+      h('a',{href:f.url,target:'_blank',rel:'noopener'},h('button',{class:'sec'},'فتح')),
+      h('a',{href:'https://drive.google.com/uc?export=download&id='+f.id,target:'_blank',rel:'noopener'},h('button',{class:'sec'},'تحميل')),S.role==='manager'?h('button',{class:'bad',onclick:async()=>{if(!await ask('حذف نهائي للملف ده من المكتبة؟ مش هيتسترجع.','حذف'))return;try{const r=await gcall({action:'lib-del',id:f.id,site:s.id},60000);if(!r.ok)throw new Error(r.error||'فشل الحذف');S.lib[s.id]=(S.lib[s.id]||[]).filter(x=>x.id!==f.id);await dbPut('kv',S.lib,'lib');toast('تم حذف الملف');draw()}catch(e){toast('تعذر الحذف: '+(e.fatal?'مفتاح المدير غير صالح':niceErr(e.message)))}}},'حذف'):null)):[h('p',{class:'muted'},navigator.onLine?'مفيش مرفقات للموقع ده لسه.':'المكتبة محتاجة إنترنت أول مرة عشان تظهر.')]))};
+  const upBtn=S.role==='manager'?h('button',{class:'sec',onclick:()=>{const i=h('input',{type:'file',multiple:true,style:'display:none'});i.onchange=async()=>{if(!i.files.length)return;toast('جاري رفع المرفقات...');try{await libUpload(s,[...i.files]);toast('تم الرفع للمكتبة')}catch(e){toast('تعذر الرفع: '+(e.fatal?'مفتاح المدير غير صالح':niceErr(e.message)))}draw()};document.body.append(i);i.click();setTimeout(()=>i.remove(),60000)}},'رفع مرفقات للموقع'):null;
+  draw();
+  return h('div',{class:'card'},h('h3',{},'مكتبة الموقع'),upBtn?h('div',{class:'row'},upBtn):null,box)}
+function pctOf(v){const fs=Object.values(v.up?.files||{});if(!v.bytes)return v.status==='sent'?100:0;return Math.min(100,Math.round(fs.reduce((a,s)=>a+(s.done?s.size:Math.max(s.off||0,s.live||0)),0)/v.bytes*100))}
+function modeTag(v){const fs=Object.values(v.up?.files||{});if(fs.some(s=>s.blob))return' · مسار احتياطي';const bad=fs.find(s=>s.direct===false);if(bad)return' · مسار احتياطي (أبطأ)'+(bad.why?': '+bad.why:'');if(fs.some(s=>s.okDirect))return' · مباشر';if(fs.some(s=>s.url))return' · مباشر';return''}
+function stage(t){S.stage=t||null;S.stageAt=Date.now();if(t&&!S.stageTick)S.stageTick=setInterval(updateBanner,1000);else if(!t&&S.stageTick){clearInterval(S.stageTick);S.stageTick=null}updateBanner()}
+function updateBanner(){
+  const el=document.getElementById('upbar');if(!el)return;
+  const q=S.visits.filter(v=>v.dir==='out'&&v.status==='queued');
+  if(!q.length){el.hidden=true;return}
+  const cur=q.find(v=>v.id===S.upv);el.hidden=false;
+  el.firstChild.textContent=S.pumping&&cur?(S.stage?`${S.stage}${pctOf(cur)?' · '+pctOf(cur)+'%':''}... ${Math.round((Date.now()-S.stageAt)/1000)} ث`:`جاري إرسال التقرير... ${pctOf(cur)}%${modeTag(cur)}${q.length>1?` (و${q.length-1} بالانتظار)`:''}`):navigator.onLine?`${q.length} تقرير بانتظار الرفع${(pctOf(q[0])>0&&pctOf(q[0])<100)?' · هيكمل من '+pctOf(q[0])+'%':''}${q[0].lastErr?' · آخر خطأ: '+q[0].lastErr:''}`:`${q.length} تقرير بانتظار الإنترنت، هيترفعوا تلقائيًا`}
+async function uploadVisitLegacy(v){
+  v.up=v.up||{files:{}};
+  const files=await dbFiles(v.id);
+  if(!v.up.folder){const r=await gcall({action:'init',reportId:v.id,secm:secM(v),section:secOf(v),sectionPath:(()=>{const c=secOfSite(site(v.siteId));return c?secPath(c.id).map(x=>x.name):[]})(),org:ORGS[v.org??site(v.siteId)?.org??0],site:v.siteLabel,code:v.siteCode,tech:v.tech,at:v.at});if(!r.ok)throw new Error(r.error||'فشل إنشاء المجلد');v.up.folder=r.folder;await saveVisit(v)}
+  if(!v.up.text){
+    const m=await visitPackage(v,files,'report');
+    let r=await gcall({action:'text',folder:v.up.folder,name:'تقرير.txt',content:summaryText(v),mime:'text/plain'});if(!r.ok)throw new Error(r.error||'فشل حفظ التقرير');
+    r=await gcall({action:'text',folder:v.up.folder,name:'report.json',content:JSON.stringify({...m,up:undefined}),mime:'application/json'});if(!r.ok)throw new Error(r.error||'فشل حفظ التقرير');
+    v.up.text=true;await saveVisit(v)}
+  for(const f of files){
+    const st=v.up.files[f.id]||(v.up.files[f.id]={size:f.size,off:0});if(st.done)continue;
+    /* v2.7.15: الحساب ناقصه صلاحية UrlFetchApp => الملف كله مرة واحدة */
+    if(noFetchOn()){st.blob=true;st.maxBlob=BLOB_MAX_APP;st.folder=v.up.folder;st.name=safeName(f.name);st.type=f.type;st.key=st.key||v.id+':'+f.id}
+    if(st.blob){await uploadBlob({blob:f.blob,size:f.size,name:safeName(f.name),type:f.type},st,v);st.done=true;await saveVisit(v);updateBanner();continue}
+    if(!st.key){const r=await gcall({action:'file-init',folder:v.up.folder,name:safeName(f.name),type:f.type,size:f.size,key:v.id+':'+f.id});
+      if(r.mode==='blob'||r.error==='nofetch'){setNoFetch(true);st.blob=true;st.maxBlob=r.blobMax||BLOB_MAX_APP;st.folder=v.up.folder;st.name=safeName(f.name);st.type=f.type;st.key=st.key||v.id+':'+f.id;await uploadBlob({blob:f.blob,size:f.size,name:safeName(f.name),type:f.type},st,v);st.done=true;await saveVisit(v);updateBanner();continue}
+      if(r.restart){delete v.up.files[f.id];await saveVisit(v);throw new Error('جلسة رفع قديمة اتلغت — الملف هيتبدأ من الأول في المحاولة الجاية')}
+      if(!r.ok)throw new Error(r.error||'فشل بدء رفع الملف');
+      st.key=r.key;st.off=r.next||0;if(r.done){st.done=true;await saveVisit(v);updateBanner();continue}await saveVisit(v)}
+    while(st.off<f.size){
+      const end=Math.min(st.off+CH,f.size);
+      const r=await gcall({action:'chunk',key:st.key,offset:st.off,data:await b64(f.blob.slice(st.off,end)),size:f.size},180000);
+      /* أي لغز في الجلسة = ابدأ الملف من الأول، والتقرير كله يفضل منتظر (الملفات المحلية مش بتمسح غير بعد النجاح الكامل) */
+      if(r.restart||r.error==='no session'){delete v.up.files[f.id];await saveVisit(v);throw new Error('جلسة الرفع اتلغت — الملف هيتبدأ من الأول في المحاولة الجاية')}
+      if(r.error)throw new Error(r.error); /* خطأ Drive حقيقي: وقّف ولا تتظاهر بالتقدم */
+      if(r.done)st.off=f.size;else if(typeof r.next==='number')st.off=r.next;else if(r.ok)st.off=end;else throw new Error('فشل رفع جزء من الملف');
+      await saveVisit(v);updateBanner()}
+    st.done=true;await saveVisit(v)}
+  if(!v.up.logged){const r=await gcall({action:'done',folder:v.up.folder,org:ORGS[v.org??site(v.siteId)?.org??0],site:v.siteLabel,code:v.siteCode,tech:v.tech,at:v.at,count:files.length,bytes:v.bytes||0,maint:v.maint||0,reportId:v.id});if(!r.ok)throw new Error(r.error||'فشل تسجيل التقرير');v.up.logged=true;await saveVisit(v)}
+  v.status='sent';v.sentAt=Date.now();v.lastErr='';v.purged=true;await saveVisit(v);
+  for(const f of files)await dbDel('blobs',f.id)} /* الملفات بتتمسح من الهاتف بعد ما توصل لدرايف المدير */
+/* ---- المسار السريع: السكريبت بيجهّز جلسات الرفع بس، والملفات بتروح مباشرة لـ Google ---- */
+function putChunk(url,blob,start,end,total,onp){return new Promise((res,rej)=>{
+  const _t0=Date.now();
+  const x=new XMLHttpRequest();x.open('PUT',url);x.timeout=300000;x.setRequestHeader('Content-Range',`bytes ${start}-${end-1}/${total}`);
+  x.upload.onprogress=e=>{if(onp)onp(e.loaded)};
+  x.onload=()=>{if(x.status===200||x.status===201){let id='';try{id=JSON.parse(x.responseText).id||''}catch(e){}noteSpd(end-start,Date.now()-_t0);res({done:true,fileId:id})}
+    else if(x.status===308){const r=x.getResponseHeader('Range');noteSpd(end-start,Date.now()-_t0);res({done:false,next:r?parseInt(r.split('-')[1],10)+1:end})}
+    else rej(Object.assign(new Error('HTTP '+x.status),{status:x.status}))};
+  x.onerror=()=>rej(new Error('network'));x.ontimeout=()=>rej(new Error('timeout'));x.send(blob)})}
+let _tp=0;const throttleBanner=()=>{const n=Date.now();if(n-_tp>300){_tp=n;updateBanner()}};
+/* ---- v2.5.2: فحص خفيف للجلسة (من غير ما يبعت ملف) عشان نعرف المباشر شغال ولا محجوب ---- */
+function probeDirect(url,size){return new Promise(res=>{
+  const x=new XMLHttpRequest();x.open('PUT',url);x.timeout=20000;x.setRequestHeader('Content-Range','bytes */'+size);
+  x.onload=()=>res({ok:x.status===200||x.status===201||x.status===308,gone:x.status===404||x.status===410,status:x.status});
+  x.onerror=()=>res({ok:false,status:0});x.ontimeout=()=>res({ok:false,status:0,timeout:true});x.send()})}
+/* v2.7.15: المسار الاحتياطي. الملف كله base64 في طلب واحد، والسكريبت بيحفظه بـ DriveApp
+   (محتاج صلاحية Drive بس). key بيمنع تكرار الملف لو الشبكة قطعت بعد الحفظ والتطبيق بعت تاني. */
+/* v2.7.16: نفس طلب put بس بـ XHR عشان شريط التقدم يتحرك مع الرفع بدل ما يقف على صفر.
+   من غير Content-Type مخصوص عشان الطلب يفضل بسيط (بدون preflight) زي باقي نداءات gcall. */
+function putXhr(body,onp){
+  return new Promise((res,rej)=>{
+    const x=new XMLHttpRequest();x.open('POST',S.cfg.url);x.timeout=300000;
+    x.upload.onprogress=e=>{if(onp&&e.lengthComputable)onp(e.loaded,e.total)};
+    x.onload=()=>{let j=null;try{j=JSON.parse(x.responseText)}catch(e){}
+      if(!j){rej(new Error('رد غير مفهوم من السكريبت (HTTP '+x.status+')'));return}
+      res(j)};
+    x.onerror=()=>rej(new Error('انقطع الاتصال أثناء الرفع'));
+    x.ontimeout=()=>rej(new Error('الرفع خد وقت أطول من المسموح. جرّب تاني والنت أقوى'));
+    x.send(JSON.stringify(body))})}
+/* ---- v2.7.17: رفع الملف الكبير على أجزاء، والتجميع على السكريبت ----
+   ليه: الحساب ده مفيهوش صلاحية الرفع المتقطع، فالملف كله في طلب واحد كان بيرجع من
+   الصفر مع أي انقطاع. دلوقتي كل قطعة 3 ميجا بتتحفظ لوحدها، والقطع اللي وصلت معروفة
+   من السكريبت (part-status) مش من ذاكرة التطبيق — فلو التطبيق اتقفل أو الشبكة قطعت،
+   الرفع بيكمل من أول قطعة ناقصة. آخر خطوة: assemble بيجمعهم في ملف واحد بالاسم الحقيقي. */
+function pieceBody(st,i,data,total){
+  return {action:'part',key:st.key,index:i,folder:st.folder,name:st.name||'file',type:st.type||'application/octet-stream',size:total,data:data,token:S.cfg.token,...(S.mkey?{mkey:S.mkey}:{})};
+}
+/* v2.7.18: الملف أكبر من سقف التجميع، أو التجميع فشل — القطع بتفضل في Drive باسم واضح
+   جوه مجلد التقرير ومعاها ملاحظة، والتقرير بيتسجل عادي. مش بنرفض ملف ومش بنضيّع حاجة. */
+async function keepParts(v,f,st,count){
+  const total=f.size;
+  stage('جاري تجهيز أجزاء الملف على درايف');
+  try{
+    const r=await gcall({action:'keepParts',key:st.key,folder:st.folder,name:st.name||f.name,type:st.type||f.type||'application/octet-stream',size:total,count:count},300000);
+    if(!r||!r.ok)throw new Error(/unknown action/i.test(String((r&&r.error)||''))?'السكريبت على الحساب قديم ومبيعرفش يتعامل مع الأجزاء. حدّثه (2.5.5) وجرّب تاني.':((r&&r.error)||'فشل تجهيز أجزاء الملف'));
+    st.off=total;
+    const n=Array.isArray(r.parts)&&r.parts.length?r.parts.length:count;
+    if(v){v.partsCount=n;await saveVisit(v)}
+    toast('الفيديو وصل على '+n+' أجزاء — التفاصيل في ملاحظة جوه مجلد التقرير');
+  }finally{stage(null)}
+}
+async function uploadPieces(v,f,st){
+  const total=f.size,count=pieceCount(total),key=st.key;
+  if(!st.folder||!key)throw new Error('مجلد الرفع مش متحدد. جرّب تبعته تاني.');
+  let have=[];
+  let sup=true;
+  try{const r=await gcall({action:'part-status',key:key,folder:st.folder},60000);
+    if(r&&r.ok&&Array.isArray(r.have))have=r.have;
+    else if(r&&/unknown action/i.test(String(r.error||'')))sup=false}catch(e){if(e.fatal)throw e}
+  /* السكريبت لسه قديم (2.5.3 أو أقل): نرجع للطلب الواحد بدل ما نقع */
+  if(!sup)return uploadWhole(f,st,v);
+  const done=new Set(have);
+  const doneBytes=()=>{let n=0;for(const i of done)n+=Math.min(PIECE,total-i*PIECE);return Math.min(total,n)};
+  st.off=doneBytes();updateBanner();
+  stage('جاري رفع '+(st.name||f.name)+' ('+fmtSize(total)+')');
+  try{
+    for(let i=0;i<count;i++){
+      if(done.has(i))continue;
+      const s0=i*PIECE,e0=Math.min(s0+PIECE,total),before=doneBytes();
+      const data=await b64(f.blob.slice(s0,e0));
+      let ok=false,lastE=null;
+      for(let t=0;t<3&&!ok;t++){
+        try{
+          const r=await putXhr(pieceBody(st,i,data,total),loaded=>{st.off=Math.min(total,before+Math.round(loaded*0.95));updateBanner()});
+          if(r&&r.ok&&r.done){ok=true;done.add(i);st.off=doneBytes();updateBanner()}
+          else if(r&&r.error==='too big')throw new Error('الملف كبير على نسخة السكريبت اللي على الحساب. حدّث السكريبت (2.5.5) وجرّب تاني.');
+          else lastE=new Error((r&&r.error)||'فشل رفع جزء من الملف');
+        }catch(e){
+          if(e.fatal||/too big/.test(String((e&&e.message)||'')))throw e;
+          lastE=e;if(t<2)await wait(1200*(t+1));
+        }
+      }
+      if(!ok)throw lastE||new Error('انقطع الاتصال أثناء الرفع');
+      if(v){v.up=v.up||{files:{}};await saveVisit(v)}
+    }
+    /* أكبر من سقف التجميع: مش بنرفض الملف — القطع بتتنقل باسم واضح جوه مجلد التقرير */
+    if(total>PIECE_MAX)return keepParts(v,f,st,count);
+    stage('جاري تجميع الملف على درايف');
+    let joined=false;
+    try{
+      for(let t=0;t<3&&!joined;t++){
+        const r=await gcall({action:'assemble',key:key,folder:st.folder,name:st.name||f.name,type:st.type||f.type||'application/octet-stream',size:total,count:count},300000);
+        if(r&&r.ok&&r.done){joined=true;break}
+        if(r&&r.error==='missing'&&Array.isArray(r.missing)&&r.missing.length){
+          /* السكريبت شاف قطع ناقصة (اتقفلت قبل ما تتسجل عندنا): نبعتها ونحاول تاني */
+          for(const i of r.missing){
+            const s0=i*PIECE,e0=Math.min(s0+PIECE,total);
+            const rr=await putXhr(pieceBody(st,i,await b64(f.blob.slice(s0,e0)),total));
+            if(!(rr&&rr.ok&&rr.done))throw new Error((rr&&rr.error)||'فشل رفع جزء من الملف');
+            done.add(i);st.off=doneBytes();updateBanner();
+          }
+          continue;
+        }
+        if(r&&r.error==='too big')break;
+        await wait(1500*(t+1));
+      }
+    }catch(e){if(e&&e.fatal)throw e}
+    if(joined){st.off=total;return}
+    /* التجميع فشل (ذاكرة السكريبت مثلًا): القطع تفضل موجودة والتقرير بيتسجل */
+    return keepParts(v,f,st,count);
+  }finally{stage(null)}
+}
+async function uploadBlob(f,st,v){
+  const max=st.maxBlob||BLOB_MAX_APP;
+  if(f.size>PIECE)return uploadPieces(v,f,st); /* v2.7.17: أي ملف أكبر من 3 ميجا بيمشي على الأجزاء */
+  if(f.size>max)throw new Error('الملف '+fmtSize(f.size)+' أكبر من الحد ('+BLOB_MAX_TXT+'). امسحه من التقرير وابعته تاني، أو صوّر فيديو أقصر.');
+  return uploadWhole(f,st,v);
+}
+/* المسار القديم: الملف كله في طلب واحد — بيستخدم كمان لو السكريبت لسه 2.5.3 (مفيهوش أجزاء) */
+async function uploadWhole(f,st,v){
+  const data=await b64(f.blob);
+  stage('جاري رفع '+(st.name||f.name)+' ('+fmtSize(f.size)+')');
+  let r;
+  try{
+    r=await putXhr({action:'put',folder:st.folder,name:st.name||f.name,type:st.type||f.type||'application/octet-stream',size:f.size,key:st.key,data:data,token:S.cfg.token,...(S.mkey?{mkey:S.mkey}:{})},
+      (loaded)=>{st.off=Math.min(f.size,Math.round(loaded*0.75));updateBanner()});
+  } finally { stage(null) }
+  if(r.ok&&r.done){st.off=f.size;return}
+  if(r.mode==='blob'||r.error==='nofetch')throw new Error('external_request');
+  if(r.error==='too big')throw new Error('الملف أكبر من الحد ('+BLOB_MAX_TXT+'). امسحه من التقرير وابعته تاني، أو صوّر فيديو أقصر.');
+  if(r.error==='bad data')throw new Error('الملف وصل ناقص للسيرفر. جرّب تبعته تاني.');
+  throw new Error(r.error||'فشل رفع الملف');
+}
+/* v = الزيارة (أو null للمكتبة)، f = {blob,size,name,type}، st = حالة الملف {off,key,url,folder,...} */
+async function uploadFile(v,f,st){
+  if(st.blob){await uploadBlob(f,st,v);st.done=true;return} /* v2.7.15: المسار الاحتياطي */
+  const save=async()=>{if(v)await saveVisit(v)};
+  const folder=st.folder||(v&&v.up&&v.up.folder)||'';
+  if(st.url&&st.direct!==false&&!st.okDirect&&directBad()){st.direct=false;st.why='معطل على الجهاز'}
+  while(st.off<f.size){
+    let tries=0;
+    for(;;){
+      try{
+        if(st.url&&st.direct!==false){
+          const base=st.off,end=Math.min(base+CHD,f.size);
+          const r=await putChunk(st.url,f.blob.slice(base,end),base,end,f.size,l=>{st.live=base+l;throttleBanner()});
+          if(!st.okDirect){st.okDirect=true;dSet(true)}st.fails=0;
+          if(r.done)st.off=f.size;else st.off=Math.max(r.next,base)}
+        else{
+          /* المسار القديم المجرَّب: file-init ثم chunk (بمفتاح مستقل :L عشان ما يتلخبطش مع جلسة المباشر) */
+          if(!st.lkey){
+            if(st.direct===false&&st.off>0&&st.key&&!st.url){st.lkey=st.key}
+            else{
+              const ir=await gcall({action:'file-init',folder,name:f.name,type:f.type||'application/octet-stream',size:f.size,key:st.key+':L'});
+              if(ir.restart){const er=new Error('جلسة قديمة اتلغت — الملف هيتبدأ من الأول في المحاولة الجاية');er.restart=true;throw er}
+              if(!ir.ok)throw new Error(ir.error||'فشل بدء رفع الملف');
+              if(ir.done){st.off=f.size;break}
+              st.lkey=ir.key||(st.key+':L');st.off=ir.next||0}}
+          const e2=Math.min(st.off+CH,f.size);
+          const r=await gcall({action:'chunk',key:st.lkey,offset:st.off,data:await b64(f.blob.slice(st.off,e2)),size:f.size},180000);
+          if(r.restart||r.error==='no session'){const er=new Error('جلسة الرفع اتلغت — الملف هيتبدأ من الأول في المحاولة الجاية');er.restart=true;throw er}
+          if(r.error)throw new Error(r.error);
+          if(r.done)st.off=f.size;else if(typeof r.next==='number')st.off=r.next;else if(r.ok)st.off=e2;else throw new Error('فشل رفع جزء من الملف')}
+        break}
+      catch(e){
+        if(e.fatal||e.restart)throw e;
+        if(e.status===404||e.status===410){const er=new Error('جلسة الرفع انتهت — الملف هيتبدأ من الأول في المحاولة الجاية');er.restart=true;throw er}
+        if(st.url&&st.direct!==false&&!st.okDirect){
+          /* أول محاولة مباشرة فشلت: نفرّق بين عطل مؤقت وحجب حقيقي، من غير ما نبطّأ الملف على الفاضي */
+          if(e.status&&e.status<500&&e.status!==429&&e.status!==408){st.direct=false;st.why='HTTP '+e.status;continue}
+          st.fails=(st.fails||0)+1;
+          if(st.fails<2){await wait(1500);continue}
+          const p=await probeDirect(st.url,f.size);
+          if(p.gone){const er=new Error('جلسة الرفع انتهت — الملف هيتبدأ من الأول في المحاولة الجاية');er.restart=true;throw er}
+          if(p.ok){if(st.fails<4){await wait(1500*st.fails);continue}throw e}
+          let up=false;try{const r=await gcall({action:'file-status',key:st.key},30000);up=!!r}catch(_){}
+          if(!up)throw e; /* النت واقع فعلًا: سيبه في الانتظار من غير ما نغيّر المسار */
+          st.direct=false;st.why=p.timeout?'مهلة الاتصال':(p.status?'HTTP '+p.status:'محجوب من المتصفح (CORS)');dSet(false,st.why);continue}
+        if(++tries>5)throw e;
+        await wait(1000*tries);
+        try{const r=await gcall({action:'file-status',key:st.lkey||st.key},60000);if(r.ok&&typeof r.next==='number'&&r.next>=0)st.off=r.next}catch(_){}}}
+    st.live=st.off;await save();updateBanner()}
+  st.done=true}
+async function uploadVisit(v){
+  await waitCompress(v); /* v2.7.3: لو فيه فيديو لسه بيتضغط، نستناه قبل التجهيز */
+  if(S.legacy||(v.up&&v.up.folder&&!v.up.v2))return uploadVisitLegacy(v);
+  v.up=v.up||{files:{}};
+  const files=await dbFiles(v.id);const org=site(v.siteId)?.em||ORGS[v.org??site(v.siteId)?.org??0];
+  if(!v.up.folder){
+    const m=await visitPackage(v,files,'report');
+    stage('جاري تجهيز مجلد التقرير على درايف');let r;try{r=await gcall({action:'begin',reportId:v.id,org,secm:secM(v),section:secOf(v),sectionPath:(()=>{const c=secOfSite(site(v.siteId));return c?secPath(c.id).map(x=>x.name):[]})(),maintName:v.maint?mlab(v.maint):'بدون تحديد',site:v.siteLabel,code:v.siteCode,tech:v.tech,at:v.at,origin:location.origin,nosess:directBad(),text:summaryText(v),json:JSON.stringify({...m,up:undefined}),files:files.map(f=>({key:v.id+':'+f.id,name:safeName(f.name),type:f.type,size:f.size}))},180000)}finally{stage(null)}
+    if(!r.ok){if(/unknown action/i.test(r.error||''))S.legacy=true;return uploadVisitLegacy(v)} /* أي مشكلة في التجهيز السريع: كمّل بالطريقة القديمة */
+    v.up.folder=r.folder;v.up.text=true;v.up.v2=true;if(r.ver)try{localStorage.setItem('sf_srv',r.ver)}catch(e){}
+    setNoFetch(r.fetch===false);
+    for(const f of files){const s=(r.sessions||{})[v.id+':'+f.id]||{};v.up.files[f.id]={size:f.size,off:s.next||0,key:v.id+':'+f.id,url:s.url||null,done:!!s.done,folder:r.folder,name:safeName(f.name),type:f.type,blob:r.fetch===false,maxBlob:r.blobMax||BLOB_MAX_APP}}
+    await saveVisit(v)}
+  const todo=files.filter(f=>!(v.up.files[f.id]&&v.up.files[f.id].done));let i=0;
+  const worker=async()=>{while(i<todo.length){const f=todo[i++];try{await uploadFile(v,{blob:f.blob,size:f.size,name:safeName(f.name),type:f.type},v.up.files[f.id])}catch(e){if(e.restart){delete v.up.files[f.id];v.up.v2=false;await saveVisit(v)}throw e}await saveVisit(v);updateBanner()}};
+  const rs=await Promise.allSettled(Array.from({length:Math.min(PAR,todo.length)},worker));
+  const bad=rs.find(x=>x.status==='rejected');if(bad)throw bad.reason;
+  if(!v.up.logged){stage('جاري تسجيل التقرير على درايف');let r;try{r=await gcall({action:'done',folder:v.up.folder,org,site:v.siteLabel,code:v.siteCode,tech:v.tech,at:v.at,count:files.length,bytes:v.bytes||0,maint:v.maint||0,reportId:v.id})}finally{stage(null)};if(!r.ok)throw new Error(r.error||'فشل تسجيل التقرير');v.up.logged=true;await saveVisit(v)}
+  v.status='sent';v.sentAt=Date.now();v.lastErr='';v.purged=true;await saveVisit(v);
+  for(const f of files)await dbDel('blobs',f.id)}
+async function pump(){
+  if(S.pumping||!S.cfg||!navigator.onLine)return;
+  const q=S.visits.filter(v=>v.dir==='out'&&v.status==='queued').sort((a,b)=>a.queuedAt-b.queuedAt);if(!q.length)return;
+  S.pumping=true;let ok=0,wl=null;
+  try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
+  try{for(const v of q){S.upv=v.id;updateBanner();const pc=pctOf(v);if(pc>0&&pc<100&&!resumeSaid.has(v.id)){resumeSaid.add(v.id);toast('الرفع هيكمل من '+pc+'%')}try{await uploadVisit(v);ok++;toast(`تم إرسال تقرير ${v.siteLabel}`)}catch(e){v.lastErr=e.name==='AbortError'?'انقطع الاتصال':niceErr(e.message);await saveVisit(v);if(e.fatal)break}}}
+  finally{S.pumping=false;S.upv=null;updateBanner();try{wl&&wl.release&&wl.release()}catch(e){};if(ok&&(S.view==='site'||S.view==='visit'||S.view==='home'))render()}}
+async function queueVisit(v){v.status='queued';v.queuedAt=Date.now();v.lastErr='';await saveVisit(v);toast(navigator.onLine?'بدأ الإرسال':'محفوظ. هيترفع أول ما الإنترنت يرجع');render();pump()}
+
+/* ---- فيديو سريع داخل التطبيق: 720p بحوالي 1.5 ميجابت/ث (حوالي 11 ميجا في الدقيقة) ---- */
+async function recVideo(s,done){
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('التسجيل داخل التطبيق غير مدعوم هنا. استخدم "فيديو الكاميرا".');return}
+  if(S.rec){toast('فيه تسجيل شغال');return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},aspectRatio:{ideal:16/9},frameRate:{ideal:24}},audio:{channelCount:1,sampleRate:48000,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('الكاميرا أو الميكروفون غير متاحين (الإذن؟)');return}
+  const vid=h('video',{autoplay:true,muted:true,playsinline:true,style:'width:100%;border-radius:12px;background:#000;max-height:50vh'});vid.srcObject=stream;
+  const vs=(stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].getSettings&&stream.getVideoTracks()[0].getSettings())||{};const W=vs.width||1280,H=vs.height||720,F=Math.round(vs.frameRate||24);const VB=Math.max(1500000,Math.min(2500000,Math.round(W*H*F*0.08)));
+  const mt=['video/webm;codecs=h264,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  const st=h('p',{class:'status'},`جاهز · \u2066${W}×${H}\u2069 · ${F} إطار/ث · ${(VB/1e6).toFixed(1)} ميجابت`);let rec=null,chunks=[],tick=null,t0=0;
+  const ov=h('div',{class:'ov'});const end=()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());S.rec=null;ov.remove()};
+  const bStart=h('button',{onclick:()=>{
+    if(rec){rec.stop();return}
+    rec=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:VB,audioBitsPerSecond:96000});chunks=[];
+    rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    rec.onstop=async()=>{try{rec.__wl&&rec.__wl.release()}catch(e){}const type=(rec.mimeType||mt||'video/webm').split(';')[0];const f=new File([new Blob(chunks,{type})],`video-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.${type.includes('mp4')?'mp4':'webm'}`,{type});end();
+      const secs=Math.max(0.5,(Date.now()-t0)/1000);const vkbps=Math.round(f.size*8/secs/1000);
+      try{await addFiles(s,[f],{vw:W,vh:H,vfps:F,vkbps:vkbps});toast(`تم حفظ الفيديو (${fmtSize(f.size)}) · \u2066${W}×${H}\u2069 · ${vkbps} كيلوبت/ث`)}catch(e){toast('تعذر الحفظ')}done()};
+    S.rec=rec;rec.start(1000);t0=Date.now();try{navigator.wakeLock?.request('screen').then(w=>{rec.__wl=w}).catch(()=>{})}catch(e){};bStart.textContent='إيقاف وحفظ';
+    tick=setInterval(()=>{const sec=Math.floor((Date.now()-t0)/1000);st.textContent=`بيسجّل ${sec} ث · حوالي ${fmtSize(sec*VB/8)}`;if(sec>=180)rec.stop()},500)}},'ابدأ التسجيل');
+  const bCancel=h('button',{class:'sec',onclick:()=>{if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}end()}},'إلغاء');
+  ov.append(h('div',{class:'box'},h('h3',{},'تسجيل فيديو'),vid,st,h('div',{class:'row'},bStart,bCancel)));document.body.append(ov)}
+
+/* ---------- v2.8.0: إشعارات التطبيق (OneSignal Web Push) ----------
+   المدير بيستقبل إشعار مع كل تقرير وبصمة، والفني بيستقبل إشعار لما المدير يكتب ملاحظة على موقعه.
+   الاشتراك بيتربط بوسوم: role=manager للمدير، وtech_name/tech_code للفني.
+   لو ONESIGNAL_APP_ID فاضي، الإشعارات مقفولة وباقي التطبيق شغال عادي. */
+let _osReady=null;
+function pushInit(){
+  if(!ONESIGNAL_APP_ID)return Promise.resolve(null);
+  if(_osReady)return _osReady;
+  _osReady=new Promise(res=>{
+    try{
+      window.OneSignalDeferred=window.OneSignalDeferred||[];
+      window.OneSignalDeferred.push(async OneSignal=>{
+        try{await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'sw.js'});res(OneSignal)}catch(e){res(null)}
+      });
+      const sc=document.createElement('script');
+      sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;
+      sc.onerror=()=>res(null);document.head.append(sc);
+      setTimeout(()=>res(null),15000);
+    }catch(e){res(null)}
+  });
+  return _osReady}
+async function pushTag(){
+  const OS=await pushInit();if(!OS)return;
+  try{
+    const tags={role:S.role==='manager'?'manager':'tech'};
+    const nm=String(S.punchBy||S.name||'').trim();
+    if(nm)tags.tech_name=nm;
+    if(S.punchCode)tags.tech_code=String(S.punchCode);
+    await OS.User.addTags(tags);
+  }catch(e){}}
+async function pushEnable(){
+  if(!ONESIGNAL_APP_ID){toast('الإشعارات لسه مش مفعّلة على النسخة دي. كلّم المدير.');return}
+  const OS=await pushInit();
+  if(!OS){toast('تعذر تحميل خدمة الإشعارات. راجع النت وجرّب تاني.');return}
+  try{
+    await OS.Notifications.requestPermission();
+    await OS.User.PushSubscription.optIn();
+    await pushTag();
+    toast(OS.Notifications.permission?'تم تفعيل إشعارات التطبيق على الجهاز ده':'الإشعارات مرفوضة من المتصفح. فعّلها من إعدادات الموقع.');
+  }catch(e){toast('تعذر تفعيل الإشعارات على الجهاز ده. على آيفون: ثبّت التطبيق على الشاشة الرئيسية الأول.')}}
+function pushCard(){
+  return h('div',{class:'card'},h('h3',{},'إشعارات التطبيق'),
+    ONESIGNAL_APP_ID?null:h('p',{class:'muted'},'الإشعارات لسه مش مفعّلة على النسخة دي.'),
+    h('div',{class:'row'},h('button',{class:'sec',onclick:()=>pushEnable()},'تفعيل الإشعارات على الجهاز ده')))}
+
+/* ---------- navigation ---------- */
+function go(view,extra){S.view=view;Object.assign(S,extra||{});history.pushState({view,siteId:S.siteId,visitId:S.visitId,tab:S.tab},'');try{dbPut('kv',{view:view,siteId:S.siteId||null,visitId:S.visitId||null,t:Date.now()},'lastview')}catch(e){}render();scrollTo(0,0)}
+addEventListener('popstate',e=>{if(S.rec){history.pushState({},'');toast('أوقف التسجيل أولًا');return}const st=e.state||{view:'home',tab:'home'};S.view=st.view;S.siteId=st.siteId||null;S.visitId=st.visitId||null;S.tab=st.tab||'home';render()});
+function revokeUrls(){S.urls.forEach(u=>URL.revokeObjectURL(u));S.urls=[]}
+const objUrl=b=>{const u=URL.createObjectURL(b);S.urls.push(u);return u};
+
+/* ---------- views ---------- */
+function openDrawer(){
+  const ov=h('div',{class:'dov'});const close=()=>ov.remove();
+  const pick=async(i,sec)=>{S.org=i;S.sec=sec||'orgs';
+    /* v2.7.21: لو دخلت قسم أساسي، بندخل على أول قسم جواه عشان يبان صف الفروع تحته على طول */
+    if(String(S.sec).startsWith('c:')){const k=secKids(String(S.sec).slice(2),i);if(k.length)S.sec='c:'+k[0].id}
+    await dbPut('kv',i,'org');S.q='';S.cat='';S.group=SECG[S.sec]??(String(S.sec).startsWith('c:')?4:0);S.tab='home';close();go('home',{siteId:null})};
+  const cnt=(o,g)=>S.sites.filter(x=>x.org===o&&x.group===g&&!x.archived).length+' موقعًا';
+  const oneOrg=typeof lockOf()==='number';const cur=oneOrg?lockOf():S.org;
+  const secBtn=(sec,o,label)=>h('button',{class:'grp'+(S.sec===sec&&S.org===o?' on':''),onclick:()=>pick(o,sec)},label,h('small',{},cnt(o,SECG[sec])));
+  ov.append(h('aside',{class:'drawer',role:'dialog','aria-label':'القائمة'},h('h3',{},'القائمة'),
+    h('button',{class:'grp'+(S.view==='punch'?' on':''),onclick:()=>{close();go('punch')}},ico('finger'),'بصمة',h('small',{},(S.punch||[]).filter(p=>sameDay(p.at,Date.now())).length+' بصمة النهاردة')),
+    ...(FACTORY?[]:[
+    ...(oneOrg?[lockOf()]:ORGS.map((n,i)=>i)).map(i=>h('button',{class:'grp'+(S.org===i&&S.sec==='orgs'?' on':''),onclick:()=>pick(i,'orgs')},'منظمات '+ORGS[i],h('small',{},S.sites.filter(x=>x.org===i&&x.group<PROJ&&!x.archived).length+' موقعًا'))),
+    (!oneOrg||lockOf()===0)?h('button',{class:'grp'+(S.sec==='proj'?' on':''),onclick:()=>pick(0,'proj')},'المشاريع الصناعية',h('small',{},cnt(0,PROJ))):null,
+    secBtn('maps',cur,'الخرائط'+(oneOrg?'':' · '+ORGS[cur])),secBtn('cng',cur,'محطات تموين السيارات'+(oneOrg?'':' · '+ORGS[cur])),secBtn('stores',cur,'المخازن'+(oneOrg?'':' · '+ORGS[cur])),secBtn('emerg',cur,'الطوارئ'+(oneOrg?'':' · '+ORGS[cur])),secBtn('other',cur,'أخرى'+(oneOrg?'':' · '+ORGS[cur])),
+    ]),
+    ...(function(){
+      const top=(function(){const p=String(S.sec).startsWith('c:')?secPath(String(S.sec).slice(2)):[];return p[0]?p[0].id:''})();
+      /* v2.7.21: القائمة فيها الأقسام الأساسية بس، واللي جواها بيظهر في الصفحة */
+      return secKids('',cur).map(c=>{
+        const sub=secSubIds(c.id);
+        return h('div',{style:'display:flex;gap:6px;align-items:stretch;margin:2px 0'},
+          h('button',{class:'grp'+(top===c.id?' on':''),style:'flex:1',onclick:()=>pick(cur,'c:'+c.id)},c.name,h('small',{},S.sites.filter(x=>sub.has(String(x.sec||''))&&!x.archived).length+' موقعًا')),
+          S.role==='manager'?h('button',{class:'sec',style:'padding:0 12px;min-height:auto',onclick:()=>secDialog(c)},'تعديل'):null)})})(),
+    S.role==='manager'?h('button',{class:'grp',onclick:()=>secDialog(null)},'+ قسم جديد'):null,
+    S.role==='manager'&&secsOff?h('p',{class:'muted'},'الأقسام محتاجة تحديث صغير في السكريبت عشان تتزامن مع باقي الأجهزة.'):null,
+    h('div',{class:'card',style:'margin:10px 0;padding:12px'},h('h3',{style:'margin:0 0 6px'},'المظهر'),themeCtl()),h('div',{class:'row'},h('button',{class:'sec',onclick:()=>pushEnable()},'تفعيل إشعارات التطبيق')),
+    h('div',{class:'row'},h('button',{class:'sec',onclick:close},'إغلاق'))));
+  ov.addEventListener('click',e=>{if(e.target===ov)close()});document.body.append(ov)}
+function shell(body){
+  const nav=h('nav',{},
+    h('button',{class:S.tab==='home'?'on':'',onclick:()=>{S.tab='home';go('home')}},ico('pin'),h('span',{},'المواقع')),
+    S.role==='manager'?h('button',{class:S.tab==='sent'?'on':'',onclick:()=>{S.tab='sent';go('sent')}},ico('send'),h('span',{},'المرسل')):null,
+    S.role==='manager'?h('button',{class:S.tab==='more'?'on':'',onclick:()=>{S.tab='more';go('more')}},ico('sliders'),h('span',{},'المزيد')):null);
+  return[h('header',{class:'hd'},h('button',{class:'sec menu','aria-label':'القائمة',onclick:openDrawer},ico('menu')),h('span',{class:'mark'},ico('pin')),h('div',{class:'ttl'},h('h1',{},'ملفات المواقع'),h('p',{},(secHead())+(S.role==='manager'?' · وضع المدير':'')))),h('main',{},h('div',{id:'upbar',class:'card warn-box',hidden:true},h('span',{}),' ',h('button',{class:'sec',style:'min-height:36px;margin-inline-start:8px',onclick:()=>pump()},'إعادة المحاولة')),body,h('p',{class:'muted credit',dir:'ltr',style:'text-align:center;margin:24px 0 80px'},'Designed by E. Amr Hazem · v'+APP_VERSION)),nav]}
+/* تحديث المكان الحالي من غير ما يطلع من الصفحة: بيسحب المواقع والمكتبة ويعيد رسم نفس الشاشة */
+async function refreshHere(){if(S.rf)return;if(S.rec){toast('أوقف التسجيل الأول');return}S.rf=true;toast('جاري التحديث…');
+  try{await Promise.allSettled([syncSites(),libRefresh(),pump(),cmtSync(),syncSecs()]);try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(e){}}
+  finally{S.rf=false;render();toast('تم التحديث')}}
+function render(){
+  revokeUrls();const app=document.getElementById('app');app.replaceChildren();
+  if(!S.role)S.role='tech';
+  let body;
+  if(S.view==='site')body=renderSite();else if(S.view==='visit')body=renderVisit();else if(S.view==='more'&&S.role==='manager')body=renderMore();else if(S.view==='sent'&&S.role==='manager')body=renderSent();else if(S.view==='punch')body=renderPunch();else if(S.view==='techs'&&S.role==='manager')body=renderTechs();else body=renderHome();
+  app.append(...shell(body));app.append(h('button',{id:'rf',class:'sec','aria-label':'تحديث',onclick:()=>refreshHere()},ico('refresh'),h('span',{},'تحديث')));updateBanner()}
+
+function renderSetup(){
+  const name=h('input',{id:'nm',placeholder:'اسمك',autocomplete:'name'});
+  const enter=async role=>{if(!name.value.trim()){toast('اكتب اسمك');return}
+    await dbPut('kv',role,'role');await dbPut('kv',name.value.trim(),'name');try{navigator.storage?.persist?.()}catch(e){}await loadAll();go('home')};
+  return[h('header',{},h('h1',{},'ملفات المواقع'),h('p',{},'منظمات بني سويف · الواسطي · الفشن')),h('main',{},
+    h('div',{class:'card'},h('h2',{},'أهلًا بيك'),h('label',{for:'nm'},'اكتب اسمك'),name,
+      h('button',{style:'width:100%',onclick:()=>enter('tech')},'دخول على المواقع')))]}
+
+function renderHome(){
+  const list=h('div',{class:'sites'}),count=h('p',{class:'muted cnt'}),pinned=h('div',{class:'sites pinned'});
+  const siteBtn=s=>{const sb=sBtn(s);return sb};
+  let selId=String(S.sec).startsWith('c:')?String(S.sec).slice(2):null;
+  let sel=selId?secById(selId):null;
+  if(selId&&!sel){S.sec='orgs';S.group=0;selId=null} /* القسم اتمسح من جهاز تاني */
+  /* v2.8.0: دخول قسم أساسي يفتح على أول قسم جواه تلقائيًا عشان صف الأقسام وصف الفروع يظهروا مع بعض */
+  if(sel&&!secParentOf(sel)){const kd=secKids(sel.id,S.org);if(kd.length){S.sec='c:'+kd[0].id;selId=kd[0].id;sel=kd[0]}}
+  const sub=sel?secSubIds(selId):null;
+  const selPath=sel?secPath(selId):[];
+  const secTitle=sel?secPathLabel(selId):(S.sec==='orgs'?(FACTORY?'كل المواقع':'منظمات '+ORGS[S.org]):SECN[S.sec]);
+  /* لون وسم الفرع بيتغير حسب ترتيب الفرع جوه القسم المختار، عشان الفروع تبان مختلفة زي التصميم */
+  const branchIdOf=s=>{if(!sel||!s.sec)return null;const p=secPath(s.sec),i=p.findIndex(x=>x.id===selId);return i>=0&&p[i+1]?p[i+1].id:null};
+  const branchPos=s=>{const b=branchIdOf(s);if(!b)return -1;return secKids(selId,S.org).findIndex(x=>x.id===b)};
+  const branchColor=s=>{const i=branchPos(s);return i<0?CATS.indexOf(s.category):i%4};
+  const draw=()=>{
+    {const q0=S.q.trim().toLowerCase();pinned.replaceChildren(...S.sites.filter(s=>s.pin&&s.org===S.org&&!s.archived&&(!q0||(s.label+' '+s.code).toLowerCase().includes(q0))).map(s=>sBtn(s,true)))}
+    const q=S.q.trim().toLowerCase();const inG=S.sites.filter(s=>s.org===S.org&&!s.archived&&(sel?sub.has(String(s.sec||'')):(S.sec==='orgs'?true:s.group===S.group))&&!(S.sec==='orgs'&&s.pin));
+    const rows=inG.filter(s=>(!S.cat||s.category===S.cat)&&(!q||(s.label+' '+s.code).toLowerCase().includes(q)));
+    count.textContent=S.sec==='emerg'?(inG.length?`${inG.length} حالة طوارئ`:'مفيش حالات طوارئ لسه.'):inG.length?(FACTORY&&S.sec==='orgs'?`${rows.length} موقعًا`:`${rows.length} من ${inG.length} موقعًا في ${S.sec==='orgs'?'القسم':(sel?sel.name:secTitle)}`):(S.role==='manager'?'مفيش مواقع هنا لسه. اضغط "إضافة موقع جديد".':'مفيش مواقع في القسم ده لسه.');{const shown=sel?[...rows].sort((a,b)=>branchPos(a)-branchPos(b)||String(a.code||a.label).localeCompare(String(b.code||b.label),'ar')):rows;list.replaceChildren(...shown.map(s=>sBtn(s)))}};
+  function sBtn(s,pin){
+      const d=draftOf(s.id),dm=doneMaint(s.id),sent=S.visits.filter(v=>v.siteId===s.id&&v.dir==='out'&&v.status==='sent').sort((a,b)=>b.sentAt-a.sentAt)[0];
+      return h('button',{class:'site'+(pin?' pin':''),onclick:()=>go('site',{siteId:s.id})},h('span',{class:'tag','data-c':pin?CATS.indexOf(s.category):branchColor(s)},pin?ico('star'):null,(FACTORY||secOfSite(s))?(secNameOf(s)||s.category):s.category),h('strong',{},s.label),h('bdi',{class:'muted'},s.em||s.code),
+        h('span',{class:'chips'},s.tech?h('span',{class:'chip'},'الفني '+s.tech):null,d&&d.fileCount?h('span',{class:'chip warn'},`مسودة · ${d.fileCount} ملف`):null,S.visits.some(v=>v.siteId===s.id&&v.dir==='out'&&v.status==='queued')?h('span',{class:'chip warn'},'بانتظار الرفع'):null,dm.length?h('span',{class:'chip ok'},'صيانة '+dm.map(mlab).join('، ')+' هذا العام'):null,sent?h('span',{class:'chip'},'آخر إرسال '+new Date(sent.sentAt).toLocaleDateString('ar-EG-u-nu-latn')):null,S.geo[s.id]?h('span',{class:'chip'},'موقع محفوظ'):null,s.review?h('span',{class:'chip warn'},'الاسم يحتاج مراجعة'):null,cmtUnreadTotal(s.id)?h('span',{class:'chip warn'},'تعليق جديد ('+cmtUnreadTotal(s.id)+')'):null))}
+  const search=h('input',{id:'q',type:'search','aria-label':'بحث',placeholder:'ابحث بالاسم أو الكود',value:S.q,oninput:e=>{S.q=e.target.value;draw()}});
+  const cat=h('div',{class:'cats'});const drawCats=()=>cat.replaceChildren(...['',...CATS].map(c=>h('button',{class:'catchip'+(S.cat===c?' on':''),onclick:()=>{S.cat=c;drawCats();draw()}},c||'الكل')));drawCats();
+  /* v2.8.0: صف الأقسام جوه القسم الأساسي، وتحته صف فروع القسم المختار، وتحتهما المواقع */
+  const secRows=()=>{
+    const wrap=h('div',{class:'secrows'});
+    const mgr=S.role==='manager';
+    const chip=(c,on,lv)=>h('button',{class:'catchip lv'+(lv||1)+(on?' on':''),onclick:()=>{S.sec='c:'+c.id;S.q='';S.cat='';S.group=4;render()}},c.name);
+    const dots=c=>mgr?h('button',{class:'catchip nodeed','aria-label':'خيارات '+c.name,title:'خيارات',onclick:e=>{e.stopPropagation();nodeMenu(c)}},ico('more')):null;
+    const addBtn=(label,pid)=>mgr?h('button',{class:'catchip addchip',onclick:()=>secDialog(null,pid)},label):null;
+    const rowOf=(items,selNode,add,lv)=>{
+      if(!items.length&&!add)return null;
+      const box=h('div',{class:'crowchips'});
+      for(const c of items){box.append(chip(c,!!(selNode&&selNode.id===c.id),lv));if(selNode&&selNode.id===c.id){const d=dots(c);if(d)box.append(d)}}
+      return h('div',{class:'crow'},box,add||null)};
+    if(!sel)return wrap; /* الأقسام الرئيسية مكانها القائمة الجانبية بس، مش الصفحة */
+    const main=selPath[0],section=selPath[1]||null,branch=selPath[2]||null;
+    const r1=rowOf(secKids(main.id,S.org),section,addBtn('إضافة قسم',main.id),1);if(r1)wrap.append(r1);
+    if(section){const r2=rowOf(secKids(section.id,S.org),branch,addBtn('إضافة فرع',section.id),2);if(r2)wrap.append(r2)}
+    return wrap;
+  };
+  const rowsEl=secRows();
+  const showTree=(S.sec==='orgs'||!!sel)&&rowsEl.childElementCount>0;
+  const node=h('div',{},showTree?rowsEl:h('h2',{},secTitle),S.sec==='emerg'?h('div',{class:'row'},h('button',{class:'emb',onclick:newEmergency},ico('plus'),'إضافة حالة طوارئ')):null,S.sec!=='orgs'?null:pinned,(S.sec!=='orgs'||FACTORY)?null:h('div',{class:'groups'},GN.map((n,i)=>h('button',{class:'grp'+(S.group===i?' on':''),'data-g':i,onclick:()=>{S.group=i;S.q='';S.cat='';render()}},n,h('small',{},S.sites.filter(s=>s.org===S.org&&s.group===i&&!s.archived&&!s.pin).length+' موقعًا')))),
+    showTree&&secsTreeOff?h('p',{class:'muted'},'السكريبت الحالي بيرمي الفروع وقت الحفظ. الفروع شغالة على الجهاز ده، ومحتاجة نسخة السكريبت اللي بتشيل الأقسام المتداخلة عشان تتزامن مع باقي الأجهزة.'):null,
+    h('div',{class:'searchbox'},ico('search'),search),(S.sec==='emerg'||FACTORY)?null:cat,count,list,
+    S.role==='manager'&&S.sec!=='emerg'?h('div',{class:'row'},h('button',{class:'sec',onclick:()=>editSite(null)},ico('plus'),'إضافة موقع جديد')):null);
+  draw();return node}
+
+function newEmergency(){
+  const og=h('input',{id:'emo',placeholder:'اسم المنظمة'}),nm=h('input',{id:'emn',placeholder:'اسم الموقع'});
+  modal('حالة طوارئ جديدة',[h('label',{for:'emo'},'اسم المنظمة'),og,h('label',{for:'emn'},'الموقع'),nm],close=>[
+    h('button',{onclick:async()=>{const o=og.value.trim(),n=nm.value.trim();if(!o){toast('اكتب اسم المنظمة');return}if(!n){toast('اكتب اسم الموقع');return}
+      const rec={id:'EM'+uid().slice(0,8),label:n,code:'طوارئ',category:'طوارئ',group:9,org:S.org,months:[],review:false,em:o,updatedAt:Date.now()};
+      await dbPut('sites',rec);await loadAll();close();go('site',{siteId:rec.id})}},'ابدأ'),
+    h('button',{class:'sec',onclick:close},'إلغاء')])}
+async function delEmergency(s){
+  if(S.visits.some(v=>v.siteId===s.id&&v.dir==='out'&&v.status!=='sent')){toast('فيه تقرير لسه ما اتبعتش للحالة دي');return}
+  if(!await ask('حذف حالة الطوارئ من الجهاز؟ التقارير المرسلة تفضل في Drive.','حذف'))return;
+  await dbDel('sites',s.id);await loadAll();go('home',{siteId:null})}
+function editSite(s){
+  const nm=h('input',{id:'sn',value:s?s.label:''}),cd=h('input',{id:'sc',value:s?s.code:'',dir:'ltr'});
+  const tc=h('input',{id:'st',value:(s&&s.tech)||'',placeholder:'اسم الفني المسؤول (اختياري)'});
+  /* v3.2.6: المنظمة والتصنيف اتشالوا من الفورم — الموقع بياخد المنظمة الحالية زي ما هي */
+  const og={value:String(s&&typeof s.org==='number'?s.org:(typeof S.orgLock==='number'?S.orgLock:S.org)),addEventListener(){}};
+  const gp=h('select',{id:'gp'});
+  const curSec=s?(s.sec?'c'+s.sec:'g'+(s.group??0)):(String(S.sec).startsWith('c:')?'c'+String(S.sec).slice(2):'g'+(S.group||0)); /* v2.7.20: موقع جديد جوه قسم يبدأ على القسم اللي انت فيه */
+  const fillGp=()=>{const o=+og.value;
+    gp.replaceChildren(...(FACTORY?[]:GN5.map((n,i)=>h('option',{value:'g'+i,selected:curSec==='g'+i},n))),
+      ...secTree(o).map(([c])=>h('option',{value:'c'+c.id,selected:curSec==='c'+c.id},'قسم: '+secPathLabel(c.id))))};
+  og.addEventListener('change',fillGp);fillGp();
+  modal(s?'تعديل الموقع':'موقع جديد',[h('label',{for:'gp'},'القسم'),gp,h('label',{for:'sn'},'اسم الموقع'),nm,h('label',{for:'sc'},'الكود'),cd,h('label',{for:'st'},'اسم الفني'),tc],close=>[
+    h('button',{onclick:async()=>{if(!nm.value.trim()){toast('اكتب اسم الموقع');return}
+      const gv=gp.value||'g0';const isC=gv[0]==='c';
+      const months=isC?[]:[[1,4,7,10],[2,5,8,11],[3,6,9,12],[],[],[],[],[],[],[]][+gv.slice(1)];
+      const rec={...(s?S.custom.find(c=>c.id===s.id)||{id:s.id}:{id:'N'+uid().slice(0,8)}),label:nm.value.trim(),code:cd.value.trim()||nm.value.trim(),category:(s&&s.category)||'',group:isC?4:+gv.slice(1),org:+og.value,months,review:false,tech:tc.value.trim()};
+      if(isC)rec.sec=gv.slice(1);else delete rec.sec;
+      await saveSite(rec);close();render()}},'حفظ'),
+    s?h('button',{class:'bad',onclick:async()=>{if(!await ask('أرشفة الموقع؟ الملفات والتقارير تفضل محفوظة.','أرشفة'))return;const rec={...(S.custom.find(c=>c.id===s.id)||{id:s.id}),archived:true};await saveSite(rec);close();go('home',{siteId:null})}},'أرشفة'):null,
+    s?h('button',{class:'bad',onclick:async()=>{if(!await ask('حذف نهائي من التطبيق عندك وعند كل الفنيين؟ تقارير الموقع المرسلة تفضل في Drive.','حذف'))return;const rec=S.custom.find(c=>c.id===s.id)||{id:s.id};await deleteSite(rec);close();go('home',{siteId:null})}},'حذف نهائي'):null,
+    h('button',{class:'sec',onclick:close},'إلغاء')])}
+
+/* ----- site screen ----- */
+let filesGen=0;
+function renderSite(){
+  const s=site(S.siteId);if(!s)return h('p',{},'الموقع غير موجود');
+  const gen=++filesGen;
+  const back=h('button',{class:'sec back',onclick:()=>history.back()},ico('arrow'),'رجوع للمواقع');
+  const dm=doneMaint(s.id);
+  /* gps */
+  const gpsInfo=h('p',{class:'muted'}),gpsSt=h('p',{class:'status'});
+  const drawGeo=()=>{const g=S.geo[s.id];gpsInfo.replaceChildren(g?h('span',{},`محفوظ: `,h('bdi',{dir:'ltr'},`${g.lat.toFixed(6)}, ${g.lng.toFixed(6)}`),` · دقة ${g.acc} متر · ${fmtDate(g.at)}`):'لم يُحفظ موقع جغرافي.')};
+  let watch=null;
+  const stopGps=async(save)=>{if(!watch)return;navigator.geolocation.clearWatch(watch.id);clearTimeout(watch.t);const b=watch.best;watch=null;btnGps.textContent='حفظ مكاني الحالي';
+    if(save&&b){const rec={siteId:s.id,...b};await dbPut('geo',rec);S.geo[s.id]=rec;
+      if(S.role==='manager'){const cur=site(s.id)||s;await saveSite({...cur,geo:{lat:b.lat,lng:b.lng,acc:b.acc,at:b.at}})}
+      else{try{await gcall({action:'geo-put',siteId:s.id,lat:b.lat,lng:b.lng,acc:b.acc},30000)}catch(e){}}
+      gpsSt.textContent=`تم الحفظ بدقة ${b.acc} متر.`;drawGeo()}else if(save)gpsSt.textContent='لم نلتقط إشارة. اطلع مكان مفتوح وجرب تاني.'};
+  const btnGps=h('button',{onclick:()=>{
+    if(watch){stopGps(true);return}
+    if(!navigator.geolocation){toast('الجهاز لا يدعم تحديد الموقع');return}
+    gpsSt.textContent='جاري التقاط الإشارة...';btnGps.textContent='إيقاف وحفظ الأفضل';
+    watch={best:null};
+    watch.id=navigator.geolocation.watchPosition(p=>{const c={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),at:Date.now()};if(!watch)return;if(!watch.best||c.acc<watch.best.acc)watch.best=c;gpsSt.textContent=`الدقة الحالية ${c.acc} متر`;if(c.acc<=12)stopGps(true)},
+      err=>{gpsSt.textContent=err.code===1?'الإذن مرفوض. فعّل الموقع للتطبيق من إعدادات المتصفح.':'تعذر التقاط الموقع، جرب مكان مفتوح.';if(watch){clearTimeout(watch.t);navigator.geolocation.clearWatch(watch.id);watch=null;btnGps.textContent='حفظ مكاني الحالي'}},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+    watch.t=setTimeout(()=>stopGps(true),30000)}},'حفظ مكاني الحالي');
+  const btnMap=h('button',{class:'sec',onclick:()=>{const g=S.geo[s.id];if(!g){toast('احفظ الموقع الأول');return}window.open(mapLink(g),'_blank')}},'فتح الخريطة');
+  /* v2.9.0: اختيار موقع الموقع من الخريطة يدويًا، من غير ما المدير يكون واقف فيه */
+  const btnPick=h('button',{class:'sec',onclick:async()=>{
+    const cur=S.geo[s.id];
+    const mapDiv=h('div',{style:'height:340px;border-radius:12px;overflow:hidden;background:var(--map)'});
+    const coord=h('p',{class:'muted',dir:'ltr'},cur?cur.lat.toFixed(6)+', '+cur.lng.toFixed(6):'');
+    let picked=cur?{lat:cur.lat,lng:cur.lng}:null;
+    const savePick=async close=>{
+      if(!picked){toast('حط الدبوس على مكان الموقع الأول');return}
+      const rec={siteId:s.id,lat:picked.lat,lng:picked.lng,acc:0,at:Date.now(),manual:true};
+      await dbPut('geo',rec);S.geo[s.id]=rec;
+      const curSite=site(s.id)||s;
+      await saveSite({...curSite,geo:{lat:rec.lat,lng:rec.lng,acc:0,at:rec.at,manual:true}});
+      gpsSt.textContent='تم حفظ الموقع من الخريطة.';drawGeo();close();toast('تم حفظ موقع الموقع')};
+    const close=modal('اختيار الموقع من الخريطة',[mapDiv,coord],close=>[
+      h('button',{onclick:()=>savePick(close)},'حفظ الموقع ده'),
+      h('button',{class:'sec',onclick:close},'إلغاء')]);
+    try{
+      if(!window.L){
+        await new Promise((res,rej)=>{
+          const css=document.createElement('link');css.rel='stylesheet';
+          css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(css);
+          const js=document.createElement('script');
+          js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+          js.onload=res;js.onerror=rej;document.head.append(js)});
+      }
+      const start=picked?[picked.lat,picked.lng]:[29.07,31.09]; /* بني سويف افتراضيًا */
+      const map=L.map(mapDiv).setView(start,picked?16:12);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+      let marker=picked?L.marker(start,{draggable:true}).addTo(map):null;
+      const setPick=ll=>{picked={lat:ll.lat,lng:ll.lng};coord.textContent=ll.lat.toFixed(6)+', '+ll.lng.toFixed(6);
+        if(marker)marker.setLatLng(ll);else{marker=L.marker(ll,{draggable:true}).addTo(map);
+          marker.on('dragend',()=>setPick(marker.getLatLng()))}};
+      if(marker)marker.on('dragend',()=>setPick(marker.getLatLng()));
+      map.on('click',e=>setPick(e.latlng));
+      setTimeout(()=>map.invalidateSize(),150);
+    }catch(e){coord.textContent='تعذر تحميل الخريطة. راجع النت وجرب تاني.'}
+  }},'اختيار من الخريطة');
+  const btnRm=h('button',{class:'sec bad',onclick:async()=>{if(!S.geo[s.id]||!await ask('إزالة الموقع المحفوظ؟','إزالة'))return;await dbDel('geo',s.id);delete S.geo[s.id];
+    if(S.role==='manager'){const cur=site(s.id)||s;await saveSite({...cur,geo:null})}drawGeo()}},'إزالة');
+  drawGeo();
+  /* maintenance */
+  const d=draftOf(s.id);
+  const isEm=s.group===9;const maint=h('div',{class:'mtgrid',id:'mt'});
+  const drawMaint=()=>{const cur=draftOf(s.id)?.maint||0;if(isEm){maint.replaceChildren(h('div',{class:'mtem'},'صيانة طوارئ'));return}
+    maint.replaceChildren(...[1,2,3,4].map(n=>h('button',{type:'button',class:'mtbtn'+(cur===n?' on':''),'aria-pressed':String(cur===n),onclick:async()=>{const v=await ensureDraft(s);v.maint=(v.maint===n?0:n);await saveVisit(v);drawMaint()}},mlab(n))))};drawMaint();
+  /* files */
+  const filesBox=h('div',{class:'files'}),fcount=h('p',{class:'muted',id:'fcount'});
+  const drawFiles=async()=>{if(gen!==filesGen)return;revokeUrls();const v=draftOf(s.id);const fs=v?await dbFiles(v.id):[];fcount.textContent=fs.length?`${fs.length} ملف · ${fmtSize(fs.reduce((a,f)=>a+f.size,0))}`:'لا توجد ملفات في الزيارة الحالية.';
+    filesBox.replaceChildren(...fs.map(f=>h('div',{class:'file'},
+      f.kind==='image'?h('img',{src:objUrl(f.blob),alt:f.name}):f.kind==='video'?h('video',{src:objUrl(f.blob),controls:true,preload:'metadata'}):f.kind==='audio'?h('audio',{src:objUrl(f.blob),controls:true}):h('div',{class:'docico'},ico('file')),
+      h('div',{},f.name),h('div',{class:'muted'},fmtSize(f.size)),f.vw?h('div',{class:'muted'},[`\u2066${f.vw}×${f.vh}\u2069`,f.vfps?`${f.vfps} إطار/ث`:null,f.vkbps?`${f.vkbps} كيلوبت/ث`:null].filter(Boolean).join(' · ')):null,compLine(f),
+      h('button',{class:'sec bad',onclick:async()=>{if(!await ask('حذف الملف من الزيارة؟','حذف'))return;await dbDel('blobs',f.id);const vv=draftOf(s.id);const rest=await dbFiles(vv.id);vv.fileCount=rest.length;vv.bytes=rest.reduce((a,x)=>a+x.size,0);await saveVisit(vv);drawFiles()}},'حذف'))))};
+  const pick=(accept,capture)=>{const i=h('input',{type:'file',accept,multiple:!capture,style:'display:none'});if(capture)i.setAttribute('capture','environment');i.onchange=async()=>{if(!i.files.length)return;toast('جاري الحفظ...');try{const n=await addFiles(s,[...i.files]);toast(`تمت إضافة ${n} ملف`)}catch(e){toast('تعذر الحفظ: '+e.message)}refresh()};document.body.append(i);i.click();setTimeout(()=>i.remove(),60000)};
+  const refresh=()=>{if(gen===filesGen)drawFiles();else render()};
+  filesRefresh=drawFiles;
+  /* voice */
+  const btnRec=h('button',{class:'sec',onclick:async()=>{
+    if(S.rec){S.rec.stop();return}
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('الجهاز لا يدعم تسجيل الصوت');return}
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+      const rec=new MediaRecorder(st,mt?{mimeType:mt}:{});const chunks=[];const t0=Date.now();
+      const tick=setInterval(()=>{btnRec.textContent=`إيقاف وحفظ (${Math.floor((Date.now()-t0)/1000)} ث)`},500);
+      rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+      rec.onstop=async()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop());S.rec=null;btnRec.textContent='تسجيل فويس';const type=(rec.mimeType||'audio/webm').split(';')[0];const ext=type.includes('mp4')?'m4a':'webm';
+        try{await addFiles(s,[new File([new Blob(chunks,{type})],`voice-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.${ext}`,{type})]);toast('تم حفظ التسجيل')}catch(e){toast('تعذر حفظ التسجيل')}refresh()};
+      S.rec=rec;rec.start(1000);btnRec.textContent='إيقاف وحفظ (0 ث)'}catch(e){toast('الميكروفون غير متاح أو الإذن مرفوض'+(e&&e.name?' ('+e.name+')':''))}}},'تسجيل فويس');
+  /* send */
+  const btnSend=h('button',{onclick:async()=>{await noteSave();const v=draftOf(s.id);if(!v||(!v.fileCount&&(!v.maint||s.group===9))){toast('أضف ملفات أولًا');return}if(S.rec){toast('أوقف التسجيل أولًا');return}
+    if(!S.cfg){toast('الرفع مش مفعّل لسه. كلّم المدير');return}queueVisit(v)}},ico('send'),'إرسال');
+  /* history */
+  const hist=S.visits.filter(v=>v.siteId===s.id&&!(v.dir==='out'&&v.status==='draft')).sort((a,b)=>(b.sentAt||b.at)-(a.sentAt||a.at));
+  /* v2.7.8: خانة ملاحظات ظاهرة على طول + ملاحظات المدير تحتها */
+  const noteTa=h('textarea',{rows:2,class:'noteTa',placeholder:'اكتب ملاحظة على الزيارة…'},((draftOf(s.id)||{}).note)||'');
+  const noteSave=async()=>{const t=noteTa.value.trim().slice(0,2000);const cur=draftOf(s.id);
+    if(!cur&&!t)return;if(cur&&(cur.note||'')===t)return;
+    const v=cur||await ensureDraft(s);v.note=t;await saveVisit(v);if(t)toast('تم حفظ الملاحظات')};
+  noteTa.addEventListener('blur',()=>{noteSave().catch(()=>{})});
+  /* v2.7.21: اسم الفني — خانة ظاهرة زي الملاحظات، بتتحفظ لوحدها */
+  const techIn=h('input',{id:'techf',value:(site(S.siteId)||{}).tech||'',placeholder:'اسم الفني المسؤول عن الموقع',maxlength:40,autocomplete:'off'});
+  const techSave=async()=>{const t=techIn.value.trim().replace(/\s+/g,' ');const cur=site(S.siteId);
+    if(!cur||(cur.tech||'')===t)return;await saveSite({...cur,tech:t});toast(t?'تم حفظ اسم الفني':'اتمسح اسم الفني')};
+  techIn.addEventListener('blur',()=>{techSave().catch(()=>{})});
+  const techCard=h('div',{class:'card'},h('h3',{},'اسم الفني'),techIn);
+  const noteCard=h('div',{class:'card'},h('h3',{},'ملاحظات الزيارة'),noteTa);
+  const cmtCard=(()=>{
+    const mgr=S.role==='manager';
+    if(cmtOff)return mgr?h('div',{class:'card'},h('h3',{},'ملاحظات المدير'),h('p',{class:'muted'},'التعليقات محتاجة تحديث صغير في السكريبت (خطوة واحدة من المهندس)، وباقي التطبيق شغال عادي.')):null;
+    const k=cmtSiteKey(s.id);
+    return mgr?cmtBlock(k,'manager','ملاحظات المدير'):cmtReadOnly(k,'ملاحظات المدير')})();
+  cmtTouch(s.id);
+  const node=h('div',{},back,h('h2',{},s.label),h('bdi',{class:'muted'},s.em?'المنظمة: '+s.em:s.code),
+    h('p',{class:'muted'},s.months.length?'أشهر السجل: '+mnames(s.months)+' (بيانات السجل وليست مواعيد مؤكدة)':'قسم '+secNameOf(s)),
+    dm.length?h('p',{},h('span',{class:'chip ok'},'تمت هذا العام: صيانة '+dm.map(mlab).join('، '))):null,
+    s.em?h('div',{class:'row'},h('button',{class:'bad',onclick:()=>delEmergency(s)},'حذف الحالة')):S.role==='manager'?h('div',{class:'row'},h('button',{class:'sec',onclick:()=>editSite(s)},'تعديل الموقع')):null,
+    h('div',{class:'card'},h('h3',{},'الموقع الجغرافي'),gpsInfo,gpsSt,h('div',{class:'row'},btnGps,S.role==='manager'?btnRm:null)),
+    h('div',{class:'card'},h('h3',{},'ملفات الزيارة'),h('label',{},'نوع الصيانة'),maint,
+      h('div',{class:'row'},h('button',{onclick:()=>pick('image/*',true)},ico('camera'),'تصوير'),h('button',{class:'sec',onclick:()=>pick('video/*',true)},ico('video'),'فيديو الكاميرا'),h('button',{class:'sec',onclick:()=>pick('image/*,video/*,audio/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt')},ico('image'),'من الهاتف'),btnRec),
+      fcount,filesBox),
+    techCard,noteCard,cmtCard,
+    h('div',{class:'card'},h('h3',{},'الإرسال'),S.cfg?null:h('p',{class:'muted'},'الرفع مش مفعّل لسه، كلّم المدير.'),h('div',{class:'row'},btnSend)),
+    renderLibCard(s),
+    hist.length&&S.role==='manager'?h('div',{class:'card'},h('h3',{},'الزيارات السابقة'),...hist.map(v=>h('button',{class:'site',onclick:()=>go('visit',{visitId:v.id})},h('strong',{},(v.dir==='in'?'وارد من '+(v.tech||'فني'):v.status==='queued'?'بانتظار الرفع':'مُرسل')+' · '+fmtDate(v.sentAt||v.receivedAt||v.at)),h('span',{class:'muted'},`${v.fileCount||0} ملف${v.maint?' · صيانة '+mlab(v.maint):''}${v.status==='queued'?' · '+pctOf(v)+'%':''}${cmtOf(cmtSiteKey(v.siteId)).length?' · 💬 '+cmtOf(cmtSiteKey(v.siteId)).length:''}`)))):null);
+  drawFiles();return node}
+
+/* ----- visit view (history / inbox) ----- */
+function renderVisit(){
+  const v=S.visits.find(x=>x.id===S.visitId);if(!v)return h('p',{},'الزيارة غير موجودة');
+  const box=h('div',{class:'files'});
+  dbFiles(v.id).then(fs=>box.replaceChildren(...fs.map(f=>h('div',{class:'file'},
+    f.kind==='image'?h('img',{src:objUrl(f.blob),alt:f.name}):f.kind==='video'?h('video',{src:objUrl(f.blob),controls:true,preload:'metadata'}):f.kind==='audio'?h('audio',{src:objUrl(f.blob),controls:true}):h('div',{class:'docico'},ico('file')),
+    h('div',{},f.name),h('div',{class:'muted'},fmtSize(f.size)),h('button',{class:'sec',onclick:()=>download(f.blob,f.name)},'حفظ')))));
+  const c=v.coords||(v.dir==='out'&&v.attachGeo!==false?S.geo[v.siteId]:null);
+  const acts=[];
+  if(v.dir==='out'&&v.status==='queued')acts.push(h('button',{onclick:()=>pump()},'إعادة محاولة الرفع'));
+    acts.push(
+    h('button',{class:'sec bad',onclick:async()=>{if(!await ask('حذف الزيارة من هذا الهاتف؟','حذف'))return;for(const f of await dbFiles(v.id))await dbDel('blobs',f.id);await dbDel('visits',v.id);S.visits=S.visits.filter(x=>x.id!==v.id);history.back()}},'حذف'));
+  cmtSeen(cmtSiteKey(v.siteId));
+  return h('div',{},h('button',{class:'sec back',onclick:()=>history.back()},ico('arrow'),'رجوع'),h('h2',{},v.siteLabel),h('bdi',{class:'muted'},v.siteCode),
+    h('div',{class:'card'},h('p',{},'الفني: '+(v.tech||'-')),h('p',{},'التاريخ: '+fmtDate(v.at)),v.maint?h('p',{},'الصيانة: '+mlab(v.maint)):null,v.note?h('p',{},'ملاحظات الفني: '+v.note):null,
+      v.dir==='in'?h('p',{},v.confirmed?h('span',{class:'chip ok'},'مؤكد '+fmtDate(v.confirmedAt)):h('span',{class:'chip warn'},'بانتظار التأكيد')):h('p',{},v.status==='sent'?'أُرسل '+fmtDate(v.sentAt)+(v.partsCount?' · الفيديو على '+v.partsCount+' أجزاء':''):v.status==='queued'?`بانتظار الإرسال (${pctOf(v)}%)${v.lastErr?' · '+v.lastErr:''}`:'مسودة'),
+      c?h('p',{},'الموقع: ',h('bdi',{dir:'ltr'},`${(+c.lat).toFixed(6)}, ${(+c.lng).toFixed(6)}`),' ',h('a',{href:mapLink(c),target:'_blank',rel:'noopener',style:'color:var(--acc)'},'فتح الخريطة')):null,
+      ),
+    h('div',{class:'card'},h('h3',{},'الملفات'),v.purged?h('p',{class:'muted'},'اتبعتت واتخزّنت عند المدير، ومتمسحة من الهاتف ده.'):box),
+    S.role==='manager'?cmtBlock(cmtSiteKey(v.siteId),'manager','ملاحظات المدير'):cmtReadOnly(cmtSiteKey(v.siteId),'ملاحظات المدير'),
+    cmtOf(cmtSiteKey(v.siteId)).some(c=>c.role==='manager')?h('div',{class:'row'},h('button',{class:'sec',onclick:()=>go('site',{siteId:v.siteId})},'زيارة جديدة للموقع')):null,
+    h('div',{class:'row'},acts))}
+
+/* ----- more ----- */
+/* ---------- مفتاح المدير: بيتحفظ على الجهاز، وخانة إدخال بدل الرسالة المسدودة ---------- */
+const MK_LS='sitefiles-mkey';
+const savedKey=()=>{try{return String(localStorage.getItem(MK_LS)||'').trim()}catch(e){return ''}};
+const saveKey=async k=>{k=String(k||'').trim();try{localStorage.setItem(MK_LS,k)}catch(e){};try{await dbPut('kv',k,'mkey');await dbPut('kv','manager','role')}catch(e){}};
+const dropKey=async()=>{try{localStorage.removeItem(MK_LS)}catch(e){};S.mkey=null;S.role='tech';try{await dbDel('kv','mkey');await dbPut('kv','tech','role')}catch(e){}};
+async function checkKey(k){const old=S.mkey;S.mkey=null;try{const r=await gcall({action:'verify',mkey:k},30000);return !!(r&&r.ok)}finally{S.mkey=old}}
+function keyGate(msg){
+  document.querySelector('.keyov')?.remove();
+  const inp=h('input',{id:'mkin',placeholder:'mk-…',dir:'ltr',autocomplete:'off',spellcheck:'false'});
+  const st=h('p',{class:'status'},msg||'');
+  const submit=async()=>{
+    const k=inp.value.trim();
+    if(!k){st.textContent='اكتب المفتاح الأول.';return}
+    if(!S.cfg){st.textContent='اربط رابط السكريبت الأول من "المزيد"، وبعدين اكتب المفتاح.';return}
+    st.textContent='جاري التأكد…';
+    let ok=false,fatal=false;
+    try{ok=await checkKey(k)}catch(e){fatal=!!(e&&e.fatal)}
+    if(ok){await saveKey(k);S.mkey=k;S.role='manager';ov.remove();toast('تم فتح وضع المدير');render();pushTag().catch(()=>{});try{syncSites()}catch(e){};try{syncSecs()}catch(e){};return}
+    await dropKey();
+    st.textContent=fatal?'المفتاح ده مش مقبول. راجع المفتاح اللي في السجل وجرّب تاني.':'تعذر الاتصال بالسكريبت. راجع رابط السكريبت في "المزيد".';
+    inp.value='';
+  };
+  const ov=h('div',{class:'ov keyov'},h('div',{class:'box',role:'dialog','aria-label':'وضع المدير'},
+    h('h3',{},'وضع المدير'),
+    h('label',{for:'mkin'},'مفتاح المدير'),inp,
+    h('div',{class:'row'},
+      h('button',{onclick:submit},'دخول'),
+      savedKey()?h('button',{class:'sec',onclick:async()=>{await dropKey();inp.value='';st.textContent='اتمسح المفتاح المحفوظ. الصق مفتاح تاني.'}},'مسح المفتاح المحفوظ'):null,
+      h('button',{class:'sec',onclick:()=>{ov.remove();if(S.role!=='manager')go('home')}},'إغلاق')),
+    st));
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+  document.body.append(ov);
+  setTimeout(()=>{try{inp.focus()}catch(e){}},250);
+}
+function serverCard(){
+  if(S.role!=='manager')return null;
+  const st=h('p',{class:'status'},'');
+  const test=async()=>{
+    st.textContent='بنجرب الاتصال بالسيرفر…';
+    try{const r=await gcall({action:'ping'},20000);
+      st.textContent=r&&r.ok?('السيرفر شغال وواصل · نسخة السكريبت '+(r.ver||'')):'السيرفر رد بس فيه مشكلة. انشر السكريبت إصدار جديد من نفس النشر.';
+    }catch(e){st.textContent='مش واصل للسيرفر. اتأكد إن السكريبت منشور Web App بصلاحية Anyone، وإن لينك DRIVE_URL في الملف هو لينك النشر الصح.'}};
+  return h('div',{class:'card'},h('h3',{},'حالة الاتصال بالسيرفر'),st,
+    h('div',{class:'row'},h('button',{class:'sec',onclick:test},'اختبار الاتصال')))}
+function driveCard(){
+  if(S.role!=='manager')return null;
+  /* v2.7.16: مفيش أي لينك سكريبت ولا خانة لصق على الشاشة. الربط بييجي مع التطبيق نفسه
+     أو من لينك التثبيت اللي بيتفتح مرة واحدة، فاللي قدام الشاشة بيشوف الحالة بس. */
+  return h('div',{class:'card'},h('h3',{},'الرفع إلى Google Drive'),
+    h('p',{},h('span',{class:'chip'+(S.cfg?' ok':'')},S.cfg?'مربوط':'مش مربوط')));}
+
+/* ---------- v2.7.22: البصمة — حضور وانصراف الفني، والوقت من السيرفر ---------- */
+const PCFG_DEF={start:'08:40',leave:'16:40',radius:50}; /* البداية ٩:٠٠ ناقص تلث ساعة، وآخر اليوم ٥:٠٠ ناقص تلث ساعة — قابلة للتعديل */
+const toMin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());return m?(+m[1])*60+(+m[2]):null};
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const pcfg=()=>S.pcfg||PCFG_DEF;
+/* v2.8.3: مواعيد الحضور والانصراف ونطاق البصمة إعدادات لكل عميل على السيرفر،
+   المدير يغيرها من تليفونه وتوصل لكل أجهزة الفنيين */
+async function syncPcfg(){
+  if(!S.cfg||!navigator.onLine)return;
+  try{const r=await gcall({action:'pcfg-get'},30000);
+    if(r&&r.ok&&r.pcfg){S.pcfg=r.pcfg;await dbPut('kv',S.pcfg,'pcfg');if(S.view==='punch')render()}}catch(e){}}
+async function pushPcfg(){
+  if(S.role!=='manager'||!S.mkey||!S.cfg)return false;
+  try{const r=await gcall({action:'pcfg-put',key:S.mkey,pcfg:S.pcfg},30000);return !!(r&&r.ok)}catch(e){return false}}
+const sameDay=(a,b)=>{const x=new Date(a),y=new Date(b);return x.getFullYear()===y.getFullYear()&&x.getMonth()===y.getMonth()&&x.getDate()===y.getDate()};
+const distM=(a1,o1,a2,o2)=>{const R=6371000,r=Math.PI/180,dA=(a2-a1)*r,dO=(o2-o1)*r;
+  const h=Math.sin(dA/2)**2+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))};
+/* الحالة بتتحسب من وقت السيرفر بتوقيت القاهرة، مش من ساعة الجهاز */
+function punchStatus(kind,cairo){
+  const t=toMin(cairo),lim=toMin(kind==='out'?pcfg().leave:pcfg().start);
+  if(t==null||lim==null)return 'ok';
+  return kind==='out'?(t<lim?'early':'ok'):(t>lim?'late':'ontime')}
+const PSTAT={ontime:'في الميعاد',late:'متأخر',early:'انصراف بدري',ok:'تمام',unverified:'مش متحقق'};
+/* v2.7.24: كل سطر في السجل بيوري المسافة من الموقع، وأي سطر مرفوض بيفضل سبب الرفض ظاهر */
+const statLabel=st=>PSTAT[st]||String(st||PSTAT.unverified);
+const distLabel=p=>{const n=Number(p&&p.dist);return (p&&p.dist!=null&&p.dist!==''&&isFinite(n))?Math.round(n)+' متر من الموقع':'المسافة مش متسجلة'};
+const isRefused=p=>/^مرفوض/.test(String((p&&(p.srvStatus||p.status))||''));
+const dayLink=d=>{const g=S.punchDays&&S.punchDays[d];return (S.punchUrl&&g)?S.punchUrl+'#gid='+g:''};
+const statOf=p=>(p&&p.manual&&p.status)?p.status:(p&&p.verified?(p.srvStatus||punchStatus(p.kind,p.cairo)):'unverified');
+const punchAt=p=>p.srvAt||p.devAt||p.at||0;
+async function mirrorPunches(siteId){
+  const cur=site(siteId);if(!cur)return;
+  const rows=(S.punch||[]).filter(x=>x.siteId===siteId).sort((a,b)=>punchAt(a)-punchAt(b)).slice(-20)
+    .map(x=>({id:x.id,kind:x.kind,at:punchAt(x),srvAt:x.srvAt||null,cairo:x.cairo||'',date:x.date||'',
+      verified:!!x.verified,suspicious:!!x.suspicious,skew:(x.skew==null?null:x.skew),status:statOf(x),
+      note:x.note||'',by:x.by||'',lat:x.lat||null,lng:x.lng||null,acc:x.acc||null,dist:x.dist==null?null:x.dist}));
+  await saveSite({...cur,punches:rows})} /* البصمات بتتحفظ جوه الموقع نفسه عشان تتزامن مع باقي بياناته */
+async function sendPunch(p){
+  if(!S.cfg||!navigator.onLine)return {error:'offline'};
+  try{const r=await gcall({action:'punch-put',id:p.id,siteId:'company',site:pcfg().locLabel||'موقع الشركة',
+      code:'',kind:p.kind,by:p.by||'',techCode:p.techCode||'',devId:S.devid||'',
+      lat:p.lat,lng:p.lng,acc:p.acc,dist:p.dist,radius:p.radius||50,devAt:p.devAt,note:p.note||'',
+      start:pcfg().start,leave:pcfg().leave,photo:p.photo64||null},60000);
+    if(r&&r.ok&&r.item)return {item:r.item};
+    if(r&&r.ok===false&&r.error)return {error:r.error,by:r.by,code:r.code,kind:r.kind,at:r.at};
+    return {error:'offline'}}catch(e){}
+  return {error:'offline'}}
+async function savePunch(p){
+  const res=await sendPunch(p);
+  if(!res||!res.item){
+    if(res&&res.error&&res.error!=='offline')return {error:res.error,by:res.by,code:res.code,kind:res.kind,at:res.at};
+    /* v3.1.0: السيرفر مش واصل؟ البصمة تتسجل على الجهاز بوقتها وصورتها،
+       وتتبعت لوحدها أول ما النت يرجع، من غير ما الفني يعمل حاجة */
+    const rec={...p,queued:true,verified:false};
+    S.punch=[...(S.punch||[]).filter(x=>x.id!==rec.id),rec];
+    await dbPut('kv',S.punch,'punch');
+    return {rec:rec,queued:true}}
+  const it=res.item;
+  const rec={...p,srvAt:it.srvAt,cairo:it.cairo,date:it.date,stamp:it.stamp,skew:it.skew,suspicious:!!it.suspicious,
+      srvStatus:it.status||'',photoUrl:it.photo||'',verified:true};
+  delete rec.photo64;
+  S.punch=[...(S.punch||[]).filter(x=>x.id!==rec.id),rec];
+  await dbPut('kv',S.punch,'punch');
+  await mirrorPunches(rec.siteId);
+  return {rec:rec}}
+let _punchRetrying=false;
+async function retryQueuedPunches(){
+  if(_punchRetrying||!navigator.onLine||!S.cfg)return;
+  const q=(S.punch||[]).filter(p=>p.queued);
+  if(!q.length)return;
+  _punchRetrying=true;
+  try{for(const p of q){
+    let photo64=p.photo64||null;
+    if(!photo64){try{const fs=await dbFiles(p.id);if(fs[0])photo64=await b64(fs[0].blob)}catch(e){}}
+    const res=await sendPunch({...p,photo64});
+    if(res&&res.item){
+      const it=res.item;
+      const rec={...p,srvAt:it.srvAt,cairo:it.cairo,date:it.date,stamp:it.stamp,skew:it.skew,
+        suspicious:!!it.suspicious,srvStatus:it.status||'',photoUrl:it.photo||'',verified:true};
+      delete rec.queued;delete rec.photo64;
+      S.punch=S.punch.map(x=>x.id===rec.id?rec:x);
+      await dbPut('kv',S.punch,'punch');
+    }else if(res&&res.error&&res.error!=='offline'){
+      S.punch=S.punch.map(x=>x.id===p.id?{...x,queued:false,rejected:res.error}:x);
+      await dbPut('kv',S.punch,'punch');
+    }
+  }}catch(e){}
+  _punchRetrying=false;
+  if(S.view==='punch')render()}
+async function delPunch(p){
+  S.punch=(S.punch||[]).filter(x=>x.id!==p.id);
+  await dbPut('kv',S.punch,'punch');
+  await mirrorPunches(p.siteId)}
+let _punchSyncAt=0;
+async function syncPunches(){
+  if(!S.cfg||!navigator.onLine)return;
+  const before=(S.punch||[]).length;
+  try{const r=await gcall({action:'punch-get'},30000);
+    if(r&&r.ok&&Array.isArray(r.items)){
+      if(r.sheetUrl)S.punchUrl=r.sheetUrl;
+      if(r.dayGids&&typeof r.dayGids==='object')S.punchDays=r.dayGids;
+      const map=new Map((S.punch||[]).map(x=>[x.id,x]));
+      for(const it of r.items)map.set(it.id,{...(map.get(it.id)||{}),id:it.id,siteId:it.siteId,site:it.site,code:it.code,
+        kind:it.kind,by:it.by,techCode:it.techCode||'',lat:it.lat,lng:it.lng,acc:it.acc,dist:it.dist,note:it.note,
+        devAt:it.devAt,srvAt:it.srvAt,skew:it.skew,suspicious:!!it.suspicious,cairo:it.cairo,date:it.date,
+        stamp:it.stamp,srvStatus:it.status||'',photoUrl:it.photo||'',verified:true});
+      S.punch=[...map.values()];await dbPut('kv',S.punch,'punch');
+      if(S.view==='punch'&&S.punch.length!==before)render()}
+  }catch(e){}}
+function punchGeo(){return new Promise(res=>{
+  if(!navigator.geolocation)return res(null);
+  let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+  const t=setTimeout(()=>fin(null),12000);
+  navigator.geolocation.getCurrentPosition(p=>{clearTimeout(t);fin({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)})},()=>{clearTimeout(t);fin(null)},{enableHighAccuracy:true,maximumAge:0,timeout:12000})})}
+async function addPunchPhoto(pid,file){
+  const f=await compressImage(file);
+  await dbPut('blobs',{id:uid(),visitId:pid,name:f.name||('punch-'+pid+'.jpg'),type:f.type||'image/jpeg',size:f.size,kind:'image',at:Date.now(),blob:f})}
+/* v2.8.2: سيلفي بكاميرا التطبيق نفسها بس — مفيش معرض ولا اختيار ملفات */
+function selfieCam(){
+  return new Promise(async res=>{
+    let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fin(undefined); /* جهاز قديم: البديل كاميرا النظام */
+    let stream;
+    /* v3.2.6: الكاميرا كانت ساعات تعلّق — مهلة ١٢ ثانية وبعدها كاميرا النظام */
+    try{stream=await Promise.race([navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}),
+      new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('timeout'),{name:'TimeoutError'})),12000))])}
+    catch(e){
+      if(e&&e.name==='TimeoutError'){toast('الكاميرا مش بتفتح. بنكمّل بكاميرا النظام.');return fin(undefined)}
+      toast('الكاميرا مش متاحة أو الإذن مرفوض. فعّل إذن الكاميرا للتطبيق وجرب تاني.');return fin(null)}
+    const vid=h('video',{autoplay:true,playsinline:true,muted:true,style:'width:100%;border-radius:12px;background:#000;transform:scaleX(-1)'});
+    vid.srcObject=stream;
+    const stop=()=>{try{stream.getTracks().forEach(t=>t.stop())}catch(e){}};
+    const close=modal('صوّر نفسك',[vid],close=>[
+      h('button',{onclick:()=>{
+        const cv=document.createElement('canvas');
+        const w=Math.min(720,vid.videoWidth||720),sc=w/(vid.videoWidth||720);
+        cv.width=w;cv.height=Math.round((vid.videoHeight||720)*sc);
+        cv.getContext('2d').drawImage(vid,0,0,cv.width,cv.height);
+        stop();close();cv.toBlob(b=>fin(b),'image/jpeg',0.72)}},'التقط الصورة'),
+      h('button',{class:'sec',onclick:()=>{stop();close();fin(null)}},'إلغاء')],()=>{try{stop()}catch(e){};fin(null)});
+  })}
+async function doPunch(kind,btn){
+  const s={id:'company',label:pcfg().locLabel||'موقع الشركة'};
+  /* مفيش كشف أسماء: الفني بيكتب اسمه وكوده، وبنفتكرهم على الجهاز */
+  const byEl=document.getElementById('pby'),cdEl=document.getElementById('pcode');
+  const by=byEl?byEl.value.trim():'';const techCode=cdEl?cdEl.value.trim():'';
+  if(!by){toast('اكتب اسمك الأول');if(byEl)byEl.focus();return}
+  if(!/^\d{3}$/.test(techCode)){toast('كود الفني ٣ أرقام بس');if(cdEl)cdEl.focus();return}
+  S.punchBy=by;S.punchCode=techCode;try{await dbPut('kv',by,'pname');await dbPut('kv',techCode,'pcode')}catch(e){}
+  const old=btn.textContent;btn.disabled=true;btn.textContent='بنتأكد…';
+  const back=()=>{btn.disabled=false;btn.textContent=old};
+  /* v3.2.2: بصمة واحدة من كل نوع في اليوم — بنقوله قبل ما الكاميرا تفتح */
+  const kLbl=kind==='out'?'انصراف':'حضور';
+  const mine=(S.punch||[]).filter(p=>p&&p.kind===kind&&String(p.techCode||'')===techCode&&sameDay(punchAt(p),Date.now())&&!isRefused(p)&&!p.rejected);
+  if(mine.length){
+    const p0=mine.slice().sort((a,b)=>punchAt(a)-punchAt(b))[0];
+    toast('انت بصمت '+kLbl+' النهاردة الساعة '+(p0.cairo||hhmm(punchAt(p0)))+'. مسموح بصمة واحدة من كل نوع في اليوم.');
+    back();return}
+  /* فحص سريع على السيرفر قبل الكاميرا: الكود، التليفون، وبصمة النهاردة */
+  if(S.cfg&&navigator.onLine){
+    try{const chk=await gcall({action:'punch-put',dry:true,by:by,techCode:techCode,devId:S.devid||'',kind},20000);
+      if(chk&&chk.ok===false){
+        toast(chk.error==='badcode'?'كود الفني غلط. اتأكد من الكود وجرب تاني.'
+          :chk.error==='badname'?'الاسم مش مطابق للكود. اكتب الاسم زي ما هو مسجل عند المدير.'
+          :chk.error==='devbound'?'التليفون ده مربوط بالفني «'+((chk.by||'').trim()||'تاني')+'». مينفعش تبصم بكود تاني من نفس التليفون لحد ما المدير يفك الربط.'
+          :chk.error==='already'?'انت بصمت '+(chk.kind==='out'?'انصراف':'حضور')+' النهاردة الساعة '+((chk.at||'').trim()||'—')+'. مسموح بصمة واحدة من كل نوع في اليوم.'
+          :'مش قادر أتأكد من البصمة دلوقتي. جرب تاني.');
+        back();return}
+    }catch(e){toast('مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت.');back();return}
+  }
+  btn.textContent='بنجيب الموقع…';
+  const g=await punchGeo();
+  /* الموقع شرط، مش تسجيل: لازم تكون جوه نطاق الموقع نفسه */
+  if(!g){toast('مش قادر أحدد موقعك. لازم تسمح بإذن الموقع عشان البصمة تتحسب.');back();return}
+  if(g.acc>75){toast('مرفوض: إشارة الموقع ضعيفة (دقة '+g.acc+' متر). اطلع مكان مفتوح وجرب تاني.');back();return}
+  const home=pcfg().lat!=null?{lat:pcfg().lat,lng:pcfg().lng}:null;
+  if(!home){toast('مكان البصمة الأساسي لسه مش متسجل. المدير يسجله من شاشة بصمة الأول.');back();return}
+  const rad=Number(pcfg().radius)||PCFG_DEF.radius;
+  const d=distM(g.lat,g.lng,home.lat,home.lng);
+  if(d>rad){toast('مرفوض: أنت بعيد عن «'+s.label+'» بحوالي '+Math.round(d)+' متر. البصمة بتتحسب جوه '+rad+' متر بس.');back();return}
+  btn.textContent='صوّر نفسك';
+  const finish=async file=>{
+    btn.textContent='بنحفظ…';
+    const now=Date.now();
+    const p={id:'P'+uid().slice(0,8),siteId:s.id,kind,at:now,devAt:now,lat:g.lat,lng:g.lng,acc:g.acc,dist:Math.round(d),radius:rad,by:by,techCode:techCode,note:''};
+    try{let b64s=null;
+      if(file){await addPunchPhoto(p.id,file);const fs=await dbFiles(p.id);if(fs[0])b64s=await b64(fs[0].blob)}
+      p.photo64=b64s;
+      const out=await savePunch(p);
+      if(out.error){
+        toast(out.error==='badcode'?'كود الفني غلط. اتأكد من الكود وجرب تاني.'
+          :out.error==='badname'?'الاسم مش مطابق للكود. اكتب الاسم زي ما هو مسجل عند المدير.'
+          :out.error==='already'?'انت بصمت '+(out.kind==='out'?'انصراف':'حضور')+' النهاردة الساعة '+((out.at||'').trim()||'—')+'. مسموح بصمة واحدة من كل نوع في اليوم.'
+          :out.error==='devbound'?'التليفون ده مربوط بالفني «'+((out.by||'').trim()||'تاني')+'». مينفعش تبصم بكود تاني من نفس التليفون لحد ما المدير يفك الربط من شاشة بصمة.'
+          :out.error==='device'?'الكود ده مربوط بتليفون تاني. المدير لازم يفك الربط من شاشة بصمة.'
+          :out.error==='teleport'?'مرفوض: نفس الكود سجل بصمة في مكان تاني من دقايق. اتسجلت للمراجعة عند المدير.'
+          :out.error==='far'?'مرفوض: السيرفر لقاك بره نطاق «'+s.label+'». البصمة لازم تكون من الموقع نفسه. اتسجلت للمراجعة عند المدير.'
+          :out.error==='weakgps'?'مرفوض: إشارة الموقع ضعيفة. اطلع مكان مفتوح وجرب تاني.'
+          :out.error==='nogeo'?'مكان البصمة الأساسي لسه مش متسجل عند المدير.'
+          :'مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت ويتأكد من الكود.');
+        back();return}
+      const rec=out.rec;
+      toast(out.queued?'تم تسجيل البصمة، وهتوصل للمدير لوحدها.':
+        (kind==='out'?'تم تسجيل الانصراف':'تم تسجيل الحضور')+' · '+PSTAT[statOf(rec)]+' · وقت السيرفر '+rec.cairo);
+      render()}
+    catch(e){toast('تعذر الحفظ: '+e.message);back()}
+  };
+  const shot=await selfieCam();
+  if(shot===null){back();return}
+  if(shot!==undefined){await finish(shot);return}
+  /* جهاز قديم من غير كاميرا داخل التطبيق: كاميرا النظام الأمامية بس */
+  const inp=h('input',{type:'file',accept:'image/*',capture:'user',style:'display:none'});
+  inp.onchange=()=>finish(inp.files[0]||null);
+  document.body.append(inp);inp.click();
+  setTimeout(()=>{try{inp.remove()}catch(e){}},180000);
+  setTimeout(()=>{if(btn.isConnected)back()},600)}
+function editPunch(p){
+  const stt=h('select',{},[['auto','تلقائي ('+PSTAT[punchStatus(p.kind,p.cairo)]+')'],['ontime',PSTAT.ontime],['late',PSTAT.late],['early',PSTAT.early],['ok',PSTAT.ok]]
+    .map(([v,l])=>h('option',{value:v,selected:(p.manual?(p.status||'ok'):'auto')===v},l)));
+  const nt=h('textarea',{rows:2,class:'noteTa'},p.note||'');
+  modal('تعديل البصمة',[
+    h('p',{class:'muted'},(site(p.siteId)?(site(p.siteId).label+' · '+(site(p.siteId).code||'')):'موقع محذوف')),
+    h('p',{},'وقت السيرفر: ',h('b',{},p.verified?((p.date||'')+' '+p.cairo):'مش متحقق')),
+    p.verified?h('p',{class:'muted'},'ساعة الجهاز وقتها: '+fmtDate(p.devAt||p.at)+(p.skew!=null?' · الفرق '+Math.round(p.skew/60)+' دقيقة':'')):null,
+    h('label',{},'الحالة'),stt,h('label',{},'ملاحظة'),nt],
+    close=>[
+      h('button',{onclick:async()=>{const rec={...p,note:nt.value.trim().slice(0,200)};
+        if(stt.value==='auto'){delete rec.manual;delete rec.status}else{rec.manual=true;rec.status=stt.value}
+        S.punch=[...(S.punch||[]).filter(x=>x.id!==rec.id),rec];await dbPut('kv',S.punch,'punch');await mirrorPunches(rec.siteId);
+        close();toast('تم تعديل البصمة');render()}},'حفظ'),
+      h('button',{class:'bad',onclick:async()=>{if(!await ask('حذف البصمة؟','حذف'))return;await delPunch(p);close();toast('تم حذف البصمة');render()}},'حذف'),
+      h('button',{class:'sec',onclick:close},'إلغاء')])}
+function renderPunch(){
+  const isMgr=S.role==='manager';
+  const rows=(S.punch||[]).slice().sort((a,b)=>punchAt(b)-punchAt(a));
+  const today=rows.filter(p=>sameDay(punchAt(p),Date.now()));
+  const bad=rows.filter(p=>p.suspicious||!p.verified).length;
+  const byIn=h('input',{id:'pby',value:S.punchBy||S.name||'',placeholder:'اسمك',maxlength:60});
+  const cdIn=h('input',{id:'pcode',value:S.punchCode||'',placeholder:'كود الفني (٣ أرقام)',maxlength:3,dir:'ltr',inputmode:'numeric',pattern:'[0-9]*',autocomplete:'off',
+    oninput:e=>{const v=String(e.target.value||'').replace(/\D/g,'').slice(0,3);if(e.target.value!==v)e.target.value=v}});
+  /* v3.0.0: بصمة الشركة كلها على موقع ثابت واحد، مفيش اختيار موقع ولا أقسام */
+  const loc=pcfg();
+  const bIn=h('button',{onclick:()=>doPunch('in',bIn)},ico('finger'),'بصمة حضور');
+  const bOut=h('button',{class:'out',onclick:()=>doPunch('out',bOut)},ico('finger'),'بصمة انصراف');
+  const stIn=h('input',{type:'time',value:pcfg().start}),lvIn=h('input',{type:'time',value:pcfg().leave});
+  const rdIn=h('input',{type:'number',min:'10',max:'1000',step:'5',value:String(pcfg().radius||PCFG_DEF.radius)});
+  const locNameIn=h('input',{id:'plocname',value:pcfg().locLabel||'',placeholder:'المصنع',maxlength:60});
+  const saveLoc=async(lat,lng)=>{
+    S.pcfg={...pcfg(),locLabel:locNameIn.value.trim()||'موقع الشركة',lat:lat,lng:lng};
+    await dbPut('kv',S.pcfg,'pcfg');
+    const ok=await pushPcfg();
+    toast(ok?'تم حفظ مكان البصمة الأساسي':'اتحفظ على الجهاز ده بس. السكريبت محتاج تحديث.');
+    render()};
+  const locHereBtn=h('button',{class:'sec',onclick:()=>{
+    if(!navigator.geolocation){toast('الجهاز لا يدعم تحديد الموقع');return}
+    toast('بنجيب مكانك الحالي…');
+    navigator.geolocation.getCurrentPosition(p=>saveLoc(p.coords.latitude,p.coords.longitude),
+      ()=>toast('تعذر التقاط الموقع. فعّل إذن الموقع وجرب تاني.'),
+      {enableHighAccuracy:true,maximumAge:0,timeout:15000})}},'حفظ مكاني الحالي');
+  const locMapBtn=h('button',{class:'sec',onclick:async()=>{
+    const cur=pcfg().lat!=null?{lat:pcfg().lat,lng:pcfg().lng}:null;
+    const mapDiv=h('div',{style:'height:340px;border-radius:12px;overflow:hidden;background:var(--map)'});
+    const coord=h('p',{class:'muted',dir:'ltr'},cur?cur.lat.toFixed(6)+', '+cur.lng.toFixed(6):'');
+    let picked=cur;
+    const close=modal('مكان البصمة الأساسي',[mapDiv,coord],close=>[
+      h('button',{onclick:async()=>{if(!picked){toast('حط الدبوس على مكان الشركة الأول');return}close();await saveLoc(picked.lat,picked.lng)}},'حفظ المكان ده'),
+      h('button',{class:'sec',onclick:close},'إلغاء')]);
+    try{
+      if(!window.L)await new Promise((res,rej)=>{
+        const css=document.createElement('link');css.rel='stylesheet';
+        css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(css);
+        const js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        js.onload=res;js.onerror=rej;document.head.append(js)});
+      const start=picked?[picked.lat,picked.lng]:[29.07,31.09];
+      const map=L.map(mapDiv).setView(start,picked?16:12);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+      let marker=picked?L.marker(start,{draggable:true}).addTo(map):null;
+      const setPick=ll=>{picked={lat:ll.lat,lng:ll.lng};coord.textContent=ll.lat.toFixed(6)+', '+ll.lng.toFixed(6);
+        if(marker)marker.setLatLng(ll);else{marker=L.marker(ll,{draggable:true}).addTo(map);
+          marker.on('dragend',()=>setPick(marker.getLatLng()))}};
+      if(marker)marker.on('dragend',()=>setPick(marker.getLatLng()));
+      map.on('click',e=>setPick(e.latlng));
+      setTimeout(()=>map.invalidateSize(),150);
+    }catch(e){coord.textContent='تعذر تحميل الخريطة. راجع النت وجرب تاني.'}
+  }},'اختيار من الخريطة');
+  const bindBox=h('div');
+  const drawBinds=async()=>{
+    if(!isMgr)return;
+    let list=[];
+    try{const r=await gcall({action:'punch-binds'},30000);if(r&&r.ok)list=r.binds||[]}catch(e){}
+    if(!list.length){bindBox.replaceChildren(h('p',{class:'muted'},'مفيش أجهزة مربوطة لسه.'));return}
+    /* v3.2.1: كل سطر تليفون مربوط بفني — فك الربط بيفك التليفون نفسه */
+    bindBox.replaceChildren(...list.map(b=>h('div',{class:'punchrow'},
+      h('div',{class:'ptop'},h('b',{},b.by||('كود '+b.code)),h('span',{class:'chip'},b.code||'')),
+      h('div',{class:'muted'},'التليفون ده مربوط بالفني ده · آخره '+String(b.dev||'').slice(-6)+' · من '+fmtDate(b.at)),
+      h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{
+        if(!await ask('فك ربط التليفون ده عن '+(b.by||('كود '+b.code))+'؟','فك الربط'))return;
+        try{const r=await gcall({action:'punch-release',dev:b.dev,code:b.code},30000);
+          if(r&&r.ok){toast('تم فك الربط. التليفون ده يقدر يبصم بأي كود تاني.');drawBinds()}
+          else toast('مش قادر أفك الربط')}catch(e){toast('مش قادر أفك الربط')}}},'فك الربط')))));
+  };
+  const bindCard=h('div',{class:'card'},h('h3',{},'أجهزة الفنيين'),
+    bindBox,
+    h('div',{class:'row'},h('button',{class:'sec',onclick:()=>drawBinds()},'تحديث')));
+  drawBinds();
+  const logBox=h('div');
+  const draw=()=>{
+    logBox.replaceChildren(...(rows.length?rows.map(p=>{
+      const s=site(p.siteId),st=statOf(p);
+      const ph=h('div',{class:'pfoto'});
+      if(p.photoUrl){ph.append(h('img',{src:p.photoUrl,alt:'صورة البصمة'}))}
+      else dbFiles(p.id).then(fs=>{if(!fs.length)return;ph.replaceChildren(...fs.filter(f=>f.kind==='image').slice(0,3).map(f=>h('img',{src:objUrl(f.blob),alt:'صورة البصمة'})))}).catch(()=>{});
+      const flag=p.queued?h('span',{class:'chip warn'},'بانتظار الوصول للمدير'):p.suspicious?h('span',{class:'chip warn'},'مشكوك فيه'):(!p.verified?h('span',{class:'chip warn'},'مش متحقق'):null);
+      return h('div',{class:'punchrow'},
+        h('div',{class:'ptop'},h('b',{},s?s.label:(p.site||pcfg().locLabel||'مكان البصمة')),
+          h('div',{class:'pchips'},
+            h('span',{class:'chip'},distLabel(p)),
+            h('span',{class:'chip'+((st==='ontime'||st==='ok')?' ok':' warn')},statLabel(st)))),
+        h('div',{class:'muted'},(p.kind==='out'?'انصراف':'حضور')+' · ',
+          p.verified?h('span',{},(isMgr&&dayLink(p.date))?h('a',{href:dayLink(p.date),target:'_blank',rel:'noopener'},p.date||''):(p.date||''),' ',p.cairo):h('span',{},'ساعة الجهاز '+fmtDate(p.devAt||p.at)),
+          (p.by?' · '+p.by:'')+(p.techCode?' ('+p.techCode+')':'')),
+        p.verified&&p.skew!=null&&Math.abs(p.skew)>120?h('div',{class:'muted'},'ساعة الجهاز وقتها كانت مختلفة بـ '+Math.round(p.skew/60)+' دقيقة — الوقت المعتمد وقت السيرفر.'):null,
+        p.note?h('div',{class:'muted'},(isRefused(p)?'السبب: ':'')+p.note):null,
+        ph,
+        h('div',{class:'row'},
+          flag,
+          p.lat!=null?h('a',{href:mapLink({lat:p.lat,lng:p.lng}),target:'_blank',rel:'noopener'},h('button',{class:'sec'},ico('pin'),'الموقع')):h('span',{class:'muted'},'مفيش موقع مسجل'),
+          isMgr?h('button',{class:'sec',onclick:()=>editPunch(p)},'تعديل'):null));
+    }):[h('p',{class:'muted'},'مفيش بصمات لسه.')]))};
+  draw();
+  /* v3.2.1: السجل بيقرا من الشيت أول ما تفتح الشاشة، مش بس لما تدوس «تحديث من السيرفر» */
+  if(S.cfg&&navigator.onLine&&Date.now()-_punchSyncAt>15000){_punchSyncAt=Date.now();setTimeout(()=>{syncPunches().catch(()=>{})},0)}
+  return h('div',{},
+    h('h2',{},'بصمة'),
+    h('div',{class:'card'},h('h3',{},'تسجيل بصمة'),
+      h('label',{for:'pby'},'اسم الفني'),byIn,
+      h('label',{for:'pcode'},'كود الفني'),cdIn,
+      h('p',{class:'muted'},loc.lat!=null?('مكان البصمة: '+(loc.locLabel||'موقع الشركة')):'مكان البصمة لسه مش متسجل. المدير يسجله من إعدادات البصمة.'),
+      h('div',{class:'pbtns'},bIn,bOut)),
+    isMgr?h('div',{class:'row',style:'margin:0 2px 10px'},h('button',{class:'sec',onclick:()=>go('techs')},ico('sliders'),'إدارة الفنيين')):null,
+    isMgr?bindCard:null,
+    isMgr?h('div',{class:'card'},h('h3',{},'مواعيد البصمة'),
+      h('label',{},'بداية اليوم (بعد كده يعتبر متأخر)'),stIn,
+      h('label',{},'آخر اليوم (قبله يعتبر انصراف بدري)'),lvIn,
+      h('label',{},'نطاق البصمة بالمتر'),rdIn,
+      h('label',{for:'plocname'},'اسم مكان البصمة الأساسي'),locNameIn,
+      h('p',{class:'muted'},loc.lat!=null?('المكان المسجل: '+(loc.locLabel||'')+' · '+Number(loc.lat).toFixed(6)+', '+Number(loc.lng).toFixed(6)):'لسه مفيش مكان مسجل للبصمة.'),
+      h('div',{class:'row'},locHereBtn,locMapBtn),
+      h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{
+        S.pcfg={...pcfg(),start:stIn.value||PCFG_DEF.start,leave:lvIn.value||PCFG_DEF.leave,radius:Math.max(10,Math.min(1000,Number(rdIn.value)||PCFG_DEF.radius)),locLabel:locNameIn.value.trim()||pcfg().locLabel||'موقع الشركة'};
+        await dbPut('kv',S.pcfg,'pcfg');
+        const pushed=await pushPcfg();
+        if(!pushed)toast('اتحفظت المواعيد على الجهاز ده بس. السكريبت محتاج تحديث عشان توصل لكل الأجهزة.');
+        for(const sid of new Set((S.punch||[]).map(x=>x.siteId)))await mirrorPunches(sid);
+        toast('تم حفظ المواعيد');render()}},'حفظ المواعيد'),
+        h('button',{class:'sec',onclick:async()=>{toast('بنجيب بصمات السيرفر…');await syncPunches();render()}},'تحديث من السيرفر'))):null,
+    h('div',{class:'card'},h('h3',{},'سجل البصمات'),
+      h('p',{class:'muted'},today.length+' بصمة النهاردة · '+rows.length+' في السجل'+(bad?' · '+bad+' محتاجة مراجعة':'')),
+      isMgr&&S.punchUrl?h('p',{class:'muted'},h('a',{href:S.punchUrl,target:'_blank',rel:'noopener'},'افتح شيت البصمة — كل يوم تاب لوحده')):null,
+      logBox))}
+
+/* ---------- v2.7.22: إدارة الفنيين (المدير) — القايمة في _techs.json على الدرايف ---------- */
+function renderTechs(){
+  const box=h('div'),st=h('p',{class:'status'});
+  let list=[];
+  const draw=()=>{box.replaceChildren(...(list.length?list.map(t=>h('div',{class:'punchrow'},
+      h('div',{class:'ptop'},h('b',{},t.name),h('span',{class:'chip'},t.code)),
+      h('div',{class:'row'},h('button',{class:'sec',onclick:()=>editTech(t)},'تعديل'),h('button',{class:'bad',onclick:()=>delTech(t)},'حذف'))))
+    :[h('p',{class:'muted'},'مفيش فنيين لسه. اضغط «إضافة فني».')]))};
+  const load=async()=>{st.textContent='بنجيب القايمة…';
+    try{const r=await gcall({action:'techs-get'},30000);
+      if(!r||!r.ok)throw new Error((r&&r.error)||'');
+      list=(r.techs||[]).slice();st.textContent='';draw()}
+    catch(e){st.textContent='تعذر التحميل: '+((e&&e.message)||'')}};
+  const save=async(next)=>{st.textContent='بنحفظ…';
+    try{const r=await gcall({action:'techs-put',techs:next},30000);
+      if(!r||!r.ok)throw new Error((r&&r.error)||'');
+      list=(r.techs||next).slice();st.textContent='';draw();toast('تم حفظ الفنيين')}
+    catch(e){st.textContent='تعذر الحفظ: '+((e&&e.message)||'')}};
+  const delTech=async t=>{if(!await ask('حذف الفني '+t.name+' ('+t.code+')؟','حذف'))return;save(list.filter(x=>x.code!==t.code))};
+  const editTech=t=>{
+    const nm=h('input',{id:'tfn',value:t?t.name:'',placeholder:'اسم الفني',maxlength:40});
+    const cd=h('input',{id:'tfc',value:t?t.code:'',placeholder:'الكود (٣ أرقام)',maxlength:3,dir:'ltr',inputmode:'numeric',pattern:'[0-9]*',
+      oninput:e=>{const v=String(e.target.value||'').replace(/\D/g,'').slice(0,3);if(e.target.value!==v)e.target.value=v}});
+    modal(t?'تعديل فني':'فني جديد',[h('label',{for:'tfn'},'اسم الفني'),nm,h('label',{for:'tfc'},'الكود (٣ أرقام)'),cd],close=>[
+      h('button',{onclick:async()=>{
+        const name=nm.value.replace(/\s+/g,' ').trim(),code=cd.value.trim();
+        if(!name){toast('اكتب اسم الفني');return}
+        if(!/^\d{3}$/.test(code)){toast('الكود ٣ أرقام بس');return}
+        if(list.some(x=>x.code===code&&(!t||x.code!==t.code))){toast('فيه فني بنفس الكود');return}
+        const next=t?list.map(x=>x.code===t.code?{code:code,name:name}:x):[...list,{code:code,name:name}];
+        await save(next);close()}},'حفظ'),
+      h('button',{class:'sec',onclick:close},'إلغاء')])};
+  load();
+  return h('div',{},h('h2',{},'الفنيين'),
+    h('div',{class:'card'},h('div',{class:'row'},h('button',{onclick:()=>editTech(null)},ico('plus'),'إضافة فني'),h('button',{class:'sec',onclick:load},'تحديث')),st,box),
+    h('div',{class:'row'},h('button',{class:'sec',onclick:()=>go('punch')},'رجوع لبصمة')))}
+
+function renderSent(){
+  const box=h('div'),st=h('p',{class:'status'});let items=[],org='';
+  const draw=()=>{const rows=items.filter(x=>!org||x.org===org);box.replaceChildren(...(rows.length?rows.map(x=>h('div',{class:'card'},h('span',{class:'muted'},x.org||'-'),h('h3',{},x.site),h('p',{class:'muted'},`الفني: ${x.tech||'-'} · ${fmtDate(x.at)}`),h('p',{},`${x.count} ملف · ${fmtSize(x.bytes||0)}${x.maint?' · صيانة '+mlab(x.maint):''}`),h('div',{class:'row'},h('a',{href:'https://drive.google.com/drive/folders/'+x.folder,target:'_blank',rel:'noopener'},h('button',{},'فتح في Drive'))),cmtBlock(x.folder,'manager'))):[h('p',{class:'muted'},'مفيش تقارير لسه.')]))};
+  sentRefresh=draw;
+  const load=async()=>{if(!S.cfg){st.textContent='اربط Drive الأول.';return}st.textContent=items.length?'بيتحدّث...':'جاري التحميل...';try{const r=await gcall({action:'list'},60000);if(!r.ok)throw new Error(r.error||'');items=r.items||[];dbPut('kv',items,'sentcache');st.textContent='';draw()}catch(e){st.textContent=items.length?'دي آخر قايمة محفوظة (التحديث فشل)':'تعذر التحميل: '+e.message}};
+  const sel=h('select',{id:'fo',onchange:e=>{org=e.target.value;draw()}},h('option',{value:''},'كل المنظمات'),ORGS.map(n=>h('option',{value:n},'منظمات '+n)));
+  dbGet('kv','sentcache').then(c=>{if(c&&c.length&&!items.length){items=c;draw()}});load();return h('div',{},h('h2',{},'التقارير المرسلة'),cmtOff?h('p',{class:'muted'},'التعليقات محتاجة تحديث صغير في السكريبت (خطوة واحدة من المهندس)، وباقي التطبيق شغال عادي.'):null,h('label',{for:'fo'},'المنظمة'),sel,h('div',{class:'row'},h('button',{class:'sec',onclick:load},'تحديث')),st,box)}
+function renderMore(){
+  const st=h('p',{class:'status'}),usage=h('p',{class:'muted'},'...');
+  navigator.storage?.estimate?.().then(e=>{usage.textContent=`المساحة المستخدمة: ${fmtSize(e.usage||0)} من ${fmtSize(e.quota||0)}`});
+  const arch=S.sites.filter(s=>s.archived);
+  return h('div',{},h('h2',{},'المزيد'),themeCard(),driveCard(),serverCard(),pushCard(),
+    h('div',{class:'card'},h('h3',{},'النسخة الاحتياطية'),
+      h('div',{class:'row'},h('button',{onclick:async()=>{st.textContent='جاري تجهيز النسخة...';try{const z=await buildZip(S.visits,'backup');download(z,`sitefiles-backup-${new Date().toISOString().slice(0,10)}.zip`);st.textContent=`تم التجهيز (${fmtSize(z.size)}).`}catch(e){st.textContent='تعذر: '+e.message}}},'تصدير نسخة كاملة'),
+        h('button',{class:'sec',onclick:()=>{const i=h('input',{type:'file',accept:'.zip',style:'display:none'});i.onchange=async()=>{try{const r=await importZip(i.files[0]);await loadAll();st.textContent=r.kind==='backup'?`تمت الاستعادة: ${r.added} زيارة جديدة${r.dup?` (${r.dup} موجودة)`:''}`:`الملف ده تقرير مش نسخة احتياطية. تم استيراده كوارد: ${r.added}`;render()}catch(e){st.textContent='تعذر: '+e.message}};document.body.append(i);i.click()}},'استعادة نسخة')),st),
+    h('div',{class:'card'},h('h3',{},'الإعدادات'),
+      h('label',{for:'nm2'},'الاسم (اختياري)'),h('input',{id:'nm2',value:S.name,onchange:async e=>{S.name=e.target.value.trim();await dbPut('kv',S.name,'name')}}),
+      h('label',{for:'cmp'},h('input',{id:'cmp',type:'checkbox',checked:S.compress,style:'display:inline-block;width:auto;margin-inline-end:8px',onchange:async e=>{S.compress=e.target.checked;await dbPut('kv',S.compress,'compress')}}),'تصغير الصور تلقائيًا'),
+      h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{const ok=await navigator.storage?.persist?.();toast(ok?'التخزين محمي من المسح التلقائي':'المتصفح لم يمنح الحماية. ثبّت التطبيق على الشاشة الرئيسية.')}},'حماية التخزين'),
+S.role==='manager'?h('button',{class:'sec',onclick:async()=>{await dbPut('kv','tech','role');S.role='tech';S.tab='home';go('home')}},'الرجوع لوضع الفني'):null),usage),
+    arch.length&&S.role==='manager'?h('div',{class:'card'},h('h3',{},'المواقع المؤرشفة'),...arch.map(s=>h('div',{class:'row'},h('span',{style:'flex:2 1 160px'},s.label),h('button',{class:'sec',onclick:async()=>{const rec={...(S.custom.find(c=>c.id===s.id)||{id:s.id}),archived:false};await saveSite(rec);render()}},'استرجاع')))):null,
+    h('p',{class:'muted'},`ملفات المواقع ${APP_VERSION} · Designed by Eng. Amr Hazem (الفكرة الأصلية). أشهر السجل بيانات من السجل وليست مواعيد مؤكدة.`))}
+
+const SEED=null; /* v2.7.19: مفيش بيانات تجريبية — أي عميل جديد يبدأ فاضي ويضيف أقسامه ومواقعه بنفسه */
+
+/* أول تشغيل: بنحط أقسام ومواقع المصنع مرة واحدة بس. لو المدير عدّل أو مسح حاجة، مش بترجع تاني. */
+async function seedApply(){
+  if(!SEED||!SEED.v)return;
+  if((await dbGet('kv','seedv'))===SEED.v)return;
+  let secs=(await dbGet('kv','secs'))||[];
+  for(const c of SEED.secs){if(!secs.some(x=>x&&x.id===c.id))secs.push(c)}
+  await dbPut('kv',secs,'secs');
+  const have=await dbAll('sites');
+  for(const s of SEED.sites){
+    const ex=have.find(x=>x.id===s.id);
+    if(!ex)await dbPut('sites',s);
+    else if(!ex.sec)await dbPut('sites',{...ex,sec:s.sec})}
+  await dbPut('kv',SEED.v,'seedv');
+  await dbPut('kv',1,'seedpush'); /* لازم الأقسام والمواقع يتطلعوا للسكريبت مرة واحدة */
+  await loadAll();
+  if(!String(S.sec).startsWith('c:')){S.sec='orgs';S.group=4}
+}
+/* رفع بيانات المصنع للسكريبت أول ما الجهاز يبقى مدير ومربوط: المواقع من syncSites، والأقسام هنا */
+async function seedPush(){
+  if(!(await dbGet('kv','seedpush')))return;
+  if(S.role!=='manager'||!S.mkey||!S.cfg||!navigator.onLine)return;
+  try{
+    await syncSites();
+    const r=await gcall({action:'secs-get'},30000);
+    if(r&&r.ok&&Array.isArray(r.sections)&&!r.sections.length&&(S.secs||[]).length)await secsSave();
+    await dbPut('kv',0,'seedpush');
+  }catch(e){}
+}
+
+/* ---------- boot ---------- */
+(async()=>{
+  try{_db=await openDB();await loadAll();try{await seedApply()}catch(e){}
+    if(location.hash.startsWith('#cfg=')){const c=parseCfgLink(location.hash);if(c){await dbPut('kv',c,'cfg');S.cfg=c;setTimeout(()=>toast('تم ربط التطبيق بـ Google Drive'),400)}}
+    let __hk='';if(location.hash.startsWith('#mkey=')){__hk=decodeURIComponent(location.hash.slice(6)).trim();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+    if(location.hash.startsWith('#org=')){const n=parseInt(location.hash.slice(5),10);
+      if(!isNaN(n)&&ORGS[n]){S.orgLock=n;S.org=n;await dbPut('kv',n,'orgLock');await dbPut('kv',n,'org');setTimeout(()=>toast('تم تثبيت النسخة على '+ORGS[n]),400)}
+      else{S.orgLock=null;await dbDel('kv','orgLock');setTimeout(()=>toast('اتفك تثبيت النسخة'),400)}}
+    let __gateMsg='';
+    const __sk=savedKey();
+    if(__hk){
+      if(!S.cfg){await saveKey(__hk);S.mkey=__hk;S.role='manager';setTimeout(()=>toast('تم فتح وضع المدير'),400)}
+      else{
+        let __ok=false,__fatal=false;
+        try{__ok=await checkKey(__hk)}catch(e){__fatal=!!(e&&e.fatal)}
+        if(__ok){await saveKey(__hk);S.mkey=__hk;S.role='manager';setTimeout(()=>toast('تم فتح وضع المدير'),400)}
+        else if(__fatal){await dropKey();__gateMsg='المفتاح اللي في اللينك مش مقبول. الصق المفتاح الصح هنا.'}
+        else{await saveKey(__hk);S.mkey=__hk;S.role='manager'}
+      }
+    }else if(__sk){S.mkey=__sk;S.role='manager';await dbPut('kv','manager','role')}
+    if(!S.role){S.role='tech';await dbPut('kv','tech','role')}
+    if(S.role==='manager'&&!S.mkey){S.role='tech';await dbPut('kv','tech','role');__gateMsg=__gateMsg||'المفتاح المحفوظ على الجهاز مش موجود. الصقه هنا.'}
+    try{navigator.storage?.persist?.()}catch(e){}
+    let lv=null;try{lv=await dbGet('kv','lastview')}catch(e){}
+    if(lv&&lv.t&&Date.now()-lv.t<86400000&&lv.siteId&&site(lv.siteId)&&(lv.view==='site'||lv.view==='visit')){
+      S.view=lv.view;S.siteId=lv.siteId;S.visitId=lv.visitId||null;
+      history.replaceState({view:S.view,siteId:S.siteId,visitId:S.visitId,tab:'home'},'',location.pathname+location.search);
+    }else{history.replaceState({view:'home',tab:'home'},'',location.pathname+location.search)}
+    render();
+    if(__gateMsg)setTimeout(()=>keyGate(__gateMsg),600);
+    /* v2.7.4: لو فيديو كان بيتضغط واتقطع (قفل الشاشة، خروج، إعادة تحميل) نكمّله */
+    try{for(const b of await dbAll('blobs')){if(b&&b.pending&&b.kind==='video'&&b.blob&&compSupported())startCompress(b,b.blob).catch(()=>{})}}catch(e){}
+    try{CMT=await dbGet('kv','cmt')||{};CMTSEEN=await dbGet('kv','cmtseen')||{}}catch(e){}
+    addEventListener('online',()=>{updateBanner();pump();syncSites();libRefresh();cmtSync()});try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themePref()==='auto'){paintTheme();render()}})}catch(e){}addEventListener('offline',updateBanner);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){pump();syncSites();libRefresh();warmSent();cmtSync();syncSecs()}});
+    pushInit().then(()=>pushTag()).catch(()=>{});syncPcfg().catch(()=>{});
+    setTimeout(()=>retryQueuedPunches().catch(()=>{}),3000);
+    setInterval(()=>retryQueuedPunches().catch(()=>{}),15000);
+    addEventListener('online',()=>retryQueuedPunches().catch(()=>{}));
+    setTimeout(cmtSync,1500);setInterval(cmtSync,120000);setTimeout(syncSecs,2000);
+    setInterval(pump,30000);pump();syncSites();libRefresh();setTimeout(warmSent,2500);setInterval(warmSent,120000);setTimeout(seedPush,4000);setInterval(seedPush,60000)}
+  catch(e){document.getElementById('app').append(h('main',{},h('div',{class:'card'},h('h2',{},'التخزين غير متاح'),h('p',{},'المتصفح مانع التخزين المحلي (وضع التصفح الخاص غالبًا). افتح التطبيق في نافذة عادية.'))))}
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  addEventListener('beforeunload',e=>{if(S.rec){e.preventDefault();e.returnValue=''}});
+})();
+</script>
+</body>
+</html>
