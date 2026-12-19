@@ -202,7 +202,7 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.15';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.16';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -244,11 +244,17 @@ async function syncSecs(){
     if(r&&r.ok&&Array.isArray(r.sections)){await applySecs_(r)}
     else if(r&&/unknown action/i.test(r.error||''))secsOff=true;
   }catch(e){}finally{secsBusy=false}}
-async function secsSave(){
+async function secsSave(keep){
   const sent=S.secs||[];
   const r=await gcall({action:'secs-put',sections:sent,rev:S.secsRev||0},30000);
   if(!r||!r.ok){if(r&&/unknown action/i.test(r.error||''))secsOff=true;throw new Error((r&&r.error)||'فشل حفظ الأقسام')}
   secsOff=false;S.secsRev=r.rev||S.secsRev;
+  /* v2.7.29: الحفظ السريع مش بيستبدل القايمة المحلية برد السيرفر — مفيش تحميل كتالوج تاني */
+  if(keep&&Array.isArray(r.sections)){
+    const lost=sent.some(s=>s&&s.parent)&&r.sections.every(s=>!s||!s.parent);
+    if(lost){if(!secsTreeOff){secsTreeOff=true;toast('السكريبت رجّع الأقسام من غير فروع. الفروع محفوظة على الجهاز بس لحد ما السكريبت يتحدّث.')}}
+    else secsTreeOff=false;
+    await dbPut('kv',S.secs,'secs');await dbPut('kv',S.secsRev,'secsRev');return}
   if(Array.isArray(r.sections)){
     /* v2.7.21: لو السكريبت رجّع الأقسام من غير parent يبقى بيرمي الفروع — بنسيب الشجرة محليًا ونحذّر */
     const lost=sent.some(s=>s&&s.parent)&&r.sections.every(s=>!s||!s.parent);
@@ -294,10 +300,19 @@ function secDialog(c,parentId){
     const low=x=>String(x||'').replace(/\s+/g,' ').toLowerCase();
     if((S.secs||[]).some(x=>x.org===org&&(!c||x.id!==c.id)&&low(x.name)===low(v))){toast('فيه قسم بنفس الاسم في المنطقة دي');return}
     const before=JSON.stringify(S.secs||[]);
+    const rec=c?null:{id:'C'+uid().slice(0,8),name:v,org:org,group:4,parent:pid||null};
     if(c){const t=(S.secs||[]).find(x=>x.id===c.id);if(t)t.name=v}
-    else S.secs=[...(S.secs||[]),{id:'C'+uid().slice(0,8),name:v,org:org,group:4,parent:pid||null}];
-    try{await secsSave()}catch(e){S.secs=JSON.parse(before);toast(secsOff?'الأقسام محتاجة تحديث صغير في السكريبت':('تعذر الحفظ: '+e.message));return}
-    close();toast(c?'تم تعديل القسم':('تمت إضافة '+noun));render()};
+    else S.secs=[...(S.secs||[]),rec];
+    /* v2.7.29: الحفظ ما بيستناش السيرفر. الشكل بيتقفل والسطر بيظهر في نفس اللحظة،
+       والسيرفر بيتحدّث في الخلفية من غير أي تحميل تاني للكتالوج.
+       لو السيرفر رفض، بنرجّع القايمة زي ما كانت وبنقول السبب. */
+    close();
+    if(rec&&typeof secAppend==='function'){try{secAppend(rec)}catch(e){}}
+    toast(c?'تم تعديل القسم':('تمت إضافة '+noun));
+    setTimeout(()=>{try{render()}catch(e){}},0);
+    try{await secsSave(true)}
+    catch(e){S.secs=JSON.parse(before);try{render()}catch(e2){}
+      toast(secsOff?'الأقسام محتاجة تحديث صغير في السكريبت':('تعذر الحفظ: '+((e&&e.message)||'')))} };
   const del=async close=>{if(await secDelete(c))close()};
   modal(c?'تعديل الاسم':noun+' جديد',[h('label',{for:'secn'},'اسم '+noun),nm],
     close=>[h('button',{onclick:()=>save(close)},'حفظ'),
@@ -1480,8 +1495,9 @@ function revokeUrls(){S.urls.forEach(u=>URL.revokeObjectURL(u));S.urls=[]}
 const objUrl=b=>{const u=URL.createObjectURL(b);S.urls.push(u);return u};
 
 /* ---------- views ---------- */
+let secAppend=null;
 function openDrawer(){
-  const ov=h('div',{class:'dov'});const close=()=>ov.remove();
+  const ov=h('div',{class:'dov'});const close=()=>{secAppend=null;ov.remove()};
   const pick=async(i,sec)=>{S.org=i;S.sec=sec||'orgs';
     /* v2.7.21: لو دخلت قسم أساسي، بندخل على أول قسم جواه عشان يبان صف الفروع تحته على طول */
     if(String(S.sec).startsWith('c:')){const k=secKids(String(S.sec).slice(2),i);if(k.length)S.sec='c:'+k[0].id}
@@ -1499,11 +1515,16 @@ function openDrawer(){
     ...(function(){
       const top=(function(){const p=String(S.sec).startsWith('c:')?secPath(String(S.sec).slice(2)):[];return p[0]?p[0].id:''})();
       /* v2.7.21: القائمة فيها الأقسام الأساسية بس، واللي جواها بيظهر في الصفحة */
-      return secKids('',cur).map(c=>{
+      const secRow=c=>{
         const sub=secSubIds(c.id);
         return h('div',{style:'display:flex;gap:6px;align-items:stretch;margin:2px 0'},
           h('button',{class:'grp'+(top===c.id?' on':''),style:'flex:1',onclick:()=>pick(cur,'c:'+c.id)},c.name,h('small',{},S.sites.filter(x=>sub.has(String(x.sec||''))&&!x.archived).length+' موقعًا')),
-          S.role==='manager'?h('button',{class:'sec',style:'padding:0 12px;min-height:auto',onclick:()=>secDialog(c)},'تعديل'):null)})})(),
+          S.role==='manager'?h('button',{class:'sec',style:'padding:0 12px;min-height:auto',onclick:()=>secDialog(c)},'تعديل'):null)};
+      const box=h('div',{id:'seclist'});
+      box.append(...secKids('',cur).map(secRow));
+      /* v2.7.29: القسم الجديد بيتحط في القايمة دي على طول، من غير إعادة رسم */
+      secAppend=rec=>{try{box.append(secRow(rec))}catch(e){}};
+      return [box]})(),
     S.role==='manager'?h('button',{class:'grp',onclick:()=>secDialog(null)},'+ قسم جديد'):null,
     S.role==='manager'&&secsOff?h('p',{class:'muted'},'الأقسام محتاجة تحديث صغير في السكريبت عشان تتزامن مع باقي الأجهزة.'):null,
     h('div',{class:'card',style:'margin:10px 0;padding:12px'},h('h3',{style:'margin:0 0 6px'},'المظهر'),themeCtl()),h('div',{class:'row'},h('button',{class:'sec',onclick:()=>pushEnable()},'تفعيل إشعارات التطبيق')),
