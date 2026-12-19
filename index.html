@@ -202,7 +202,7 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.19';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.20';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -376,12 +376,12 @@ const dbAll=s=>tx(s,'readonly',o=>o.getAll());
 const dbFiles=vid=>tx('blobs','readonly',o=>o.index('visitId').getAll(vid));
 
 /* ---------- state ---------- */
-const S={role:null,name:'',cfg:null,mkey:null,orgLock:null,sec:'orgs',sitesRev:0,pendingSites:[],lib:{},pumping:false,upv:null,compress:true,view:'home',tab:'home',group:0,org:0,q:'',cat:'',siteId:null,visitId:null,sites:[],custom:[],visits:[],geo:{},urls:[],busy:false,secs:[],secsRev:0,punch:[],pcfg:null,punchUrl:'',punchDays:null,tch:null,plock:null,appUrl:'',mgAppUrl:''};
+const S={role:null,name:'',cfg:null,mkey:null,orgLock:null,sec:'orgs',sitesRev:0,pendingSites:[],lib:{},pumping:false,upv:null,compress:true,view:'home',tab:'home',group:0,org:0,q:'',cat:'',siteId:null,visitId:null,sites:[],custom:[],visits:[],geo:{},urls:[],busy:false,secs:[],secsRev:0,punch:[],pcfg:null,punchUrl:'',punchDays:null,tch:null,plock:null};
 async function loadAll(){
   /* v2.7.22: كل القراءات مع بعض — كانت ٢٢ قراءة ورا بعضها قبل ما الشاشة تبقى جاهزة */
   const g=k=>dbGet('kv',k);
-  const [cfg,orgLock,org,role,tch,name,compress,spd,mkey,sitesRev,secs,secsRev,pendingSites,lib,punch,pcfg,pname,pcode,devid,custom,visits,geoRows,tombArr,plock,appurls]=await Promise.all([
-    g('cfg'),g('orgLock'),g('org'),g('role'),g('tch'),g('name'),g('compress'),g('spd'),g('mkey'),g('sitesRev'),g('secs'),g('secsRev'),g('pendingSites'),g('lib'),g('punch'),g('pcfg'),g('pname'),g('pcode'),g('devid'),dbAll('sites'),dbAll('visits'),dbAll('geo'),g('tomb'),g('plock'),g('appurls')]);
+  const [cfg,orgLock,org,role,tch,name,compress,spd,mkey,sitesRev,secs,secsRev,pendingSites,lib,punch,pcfg,pname,pcode,devid,custom,visits,geoRows,tombArr,plock]=await Promise.all([
+    g('cfg'),g('orgLock'),g('org'),g('role'),g('tch'),g('name'),g('compress'),g('spd'),g('mkey'),g('sitesRev'),g('secs'),g('secsRev'),g('pendingSites'),g('lib'),g('punch'),g('pcfg'),g('pname'),g('pcode'),g('devid'),dbAll('sites'),dbAll('visits'),dbAll('geo'),g('tomb'),g('plock')]);
   S.cfg=(window.__SF_URL?{url:window.__SF_URL,token:''}:(DRIVE_URL?{url:DRIVE_URL,token:''}:(cfg||null)));
   S.orgLock=(typeof orgLock==='number')?orgLock:null;
   const _lk=lockOf();if(typeof _lk==='number'&&ORGS[_lk])S.org=_lk;else S.org=(typeof org==='number'&&ORGS[org])?org:0;
@@ -391,8 +391,6 @@ async function loadAll(){
   S.punch=punch||[];S.pcfg=pcfg||null;
   /* v2.7.28: القفل بيتحفظ على التليفون، ولو مش موجود بيتحسب من بصمات التليفون نفسه */
   S.plock=plock||null;
-  /* v2.7.31: عنوانين الصفحات من البوابة (محفوظين للاحتياطي لحد ما السيرفر يرد) */
-  S.appUrl=(appurls&&appurls.app)||'';S.mgAppUrl=(appurls&&appurls.mg)||'';
   S.punchBy=pname||'';S.punchCode=pcode||'';
   S.devid=devid||'';if(!S.devid){S.devid='D'+uid().slice(0,12);await dbPut('kv',S.devid,'devid')}
   S.custom=custom||[];S.visits=visits||[];S.geo={};for(const gg of (geoRows||[]))S.geo[gg.siteId]=gg;
@@ -802,8 +800,11 @@ function parseCfgLink(str){try{const m=String(str).match(/#cfg=([^&\s]+)/);const
 const makeCfgLink=(c,base)=>String(base||location.href).split('#')[0]+'#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,t:c.token})))));
 /* v2.7.31: عنوان الصفحة بييجي من البوابة (APP_URL / APP_MG) مش من العنوان اللي الجهاز واقف عليه.
    السيرفر بيكسب؛ والعنوان المحفوظ احتياطي لما السيرفر ما يردّش. */
-const sfAppBase=()=>{const u=String(S.appUrl||'').replace(/#.*$/,'');return /^https:\/\/[^\s]+/.test(u)?u:''};
-const sfMgBase=()=>{const u=String(S.mgAppUrl||'').replace(/#.*$/,'');if(/^https:\/\/[^\s]+/.test(u))return u;return sfAppBase()};
+/* v2.7.34: العنوانين ثابتين — مفيش تعديل من الواجهة ولا من السيرفر */
+const SF_APP_URL='https://tqaarm-crypto.github.io/Gawla/';
+const SF_MG_URL='https://tqaarm-crypto.github.io/Gawla-MG/';
+const sfAppBase=()=>SF_APP_URL;
+const sfMgBase=()=>SF_MG_URL;
 /* v2.7.30: كل شكل لينك التطبيق بيرجّعه بيتحل هنا — اللينك الجاهز (#cfg=) زي لينك /exec،
    وكذلك #s=<id> لو موقع اللف مستخدم. قبل كده خانة الربط كانت بترفض اللينك اللي إحنا بنبعته للفني. */
 const SF_EXEC_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
@@ -838,21 +839,6 @@ function mgrLink(){
   if(!u)return '';
   return u+(u.indexOf('#')>=0?'&':'#')+tail();
 }
-/* v2.7.31: اللينكين بيتقروا من البوابة، فأي تغيير فيها يبان على طول من غير ما نلمس السكريبت المحفوظ */
-async function refreshAppUrls(){
-  if(!S.cfg||!navigator.onLine)return false;
-  try{const r=await gcall({action:'app-urls'},20000);
-    if(r&&r.ok){
-      const app=/^https:\/\/[^\s]+/.test(String(r.app||''))?String(r.app).replace(/#.*$/,''):'';
-      const mg=/^https:\/\/[^\s]+/.test(String(r.mgApp||''))?String(r.mgApp).replace(/#.*$/,''):'';
-      const ch=(app!==String(S.appUrl||''))||(mg!==String(S.mgAppUrl||''));
-      S.appUrl=app;S.mgAppUrl=mg;
-      try{await dbPut('kv',{app:app,mg:mg},'appurls')}catch(e){}
-      return ch;
-    }
-  }catch(e){}
-  return false;
-}
 function programLinkSheet(){
   const u=mgrLink();
   if(!u){toast('مفيش لينك مربوط على الجهاز ده');return}
@@ -867,61 +853,17 @@ function programLinkSheet(){
       await copy();
     }catch(e){ if(e&&e.name==='AbortError')return; await copy(); }
   };
-  /* v2.7.31: اللينك بيتجدد من البوابة لو اتغيّر هناك */
-  refreshAppUrls().then(ch=>{if(!ch)return;const n=mgrLink();if(n&&n!==cur){cur=n;box.textContent=n}}).catch(()=>{});
   modal('لينك البرنامج',[box,note,st],close=>[
     h('button',{onclick:share},'مشاركة'),
     h('button',{class:'sec',onclick:copy},'نسخ'),
     h('button',{class:'sec',onclick:close},'إغلاق')]);
 }
 
-/* v2.7.33: النشر على الاستضافة من جوّه البرنامج — زرار واحد وتوكن محفوظ في السكريبت */
-function deployCard(){
-  const st=h('p',{class:'status'},'');
-  const info=h('p',{class:'muted'},'بنجيب حالة النشر…');
-  const out=h('div');
-  let running=false;
-  const btn=h('button',{onclick:()=>run()},'نشر النسخة / تحديث اللينك');
-  const show=(ok,txt)=>{
-    out.replaceChildren();
-    if(ok){
-      const box=h('div',{class:'card',style:'margin:10px 0 0;word-break:break-all;direction:ltr;text-align:left;font-size:14px;line-height:1.7;user-select:text'},txt.url);
-      out.append(box,h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{const okc=await copyTxt(txt.url);toast(okc?'اتنسخ لينك البرنامج':'مش قادر أنسخ — حدد النص وانسخه بنفسك')}},'نسخ اللينك')));
-    }
-  };
-  const loadInfo=async()=>{
-    try{
-      const r=await gcall({action:'deploy-info'},20000);
-      if(!r||!r.ok)throw new Error((r&&r.error)||'');
-      info.textContent='مكان النشر: '+r.domain+(r.hasToken?' · التوكن متسجل':' · مفيش توكن نشر متسجل');
-      if(!r.hasToken)info.textContent+=' — لازم يتسجل في إعدادات السكريبت (SURGE_TOKEN).';
-    }catch(e){info.textContent='مش قادر أجيب حالة النشر: '+whyMsg(e)}
-  };
-  const run=async()=>{
-    if(running)return;running=true;
-    const old=btn.textContent;btn.disabled=true;btn.textContent='بننشر…';st.textContent='بنرفع النسخة على الاستضافة…';
-    try{
-      const r=await gcall({action:'deploy-site'},120000);
-      if(r&&r.ok){
-        st.textContent='اتنشرت · نسخة '+(r.ver||'')+' · '+r.files+' ملف';
-        toast('اتنشرت على '+r.domain);
-        show(true,{url:r.url});
-      }else{
-        const e=(r&&r.error)||'';
-        st.textContent=e==='notoken'?'مفيش توكن نشر متسجل. حدّده في إعدادات السكريبت (SURGE_TOKEN) وارجع جرّب.'
-          :e==='badtoken'?'الاستضافة رفضت التوكن ('+((r&&r.status)||401)+'). جدّد التوكن وحطه في SURGE_TOKEN.'
-          :e==='nosrc'?'مش قادر أجيب ملفات النسخة من المصدر: '+((r&&r.src)||'')
-          :e==='net'?('مش قادر أوصل للاستضافة: '+((r&&r.why)||''))
-          :('الاستضافة رفضت النشر ('+((r&&r.status)||'')+')'+((r&&r.why)?': '+r.why:''));
-      }
-    }catch(e){st.textContent='تعذر النشر: '+whyMsg(e)}
-    finally{running=false;btn.disabled=false;btn.textContent=old}
-  };
-  loadInfo();
-  return h('div',{class:'card'},h('h3',{},'اللينكات والنشر'),
-    h('p',{class:'muted'},'اللينك اللي بتوزّعه على العملاء، وزرار ينشر النسخة الحالية على الاستضافة من غير ما تفتح أي موقع.'),
-    h('div',{class:'row'},h('button',{class:'sec',onclick:()=>programLinkSheet()},'لينك البرنامج'),h('button',{class:'sec',onclick:()=>techLinkSheet()},'لينك الفنيين')),
-    btn,st,out,info);
+/* v2.7.34: كارت واحد للينكين — نسخ ومشاركة بس، مفيش نشر ولا تعديل من هنا */
+function linksCard(){
+  return h('div',{class:'card'},h('h3',{},'اللينكات'),
+    h('p',{class:'muted'},'لينك البرنامج (للمدير) ولينك الفنيين. الاتنين ثابتين، وبيتبعتوا زي ما هما.'),
+    h('div',{class:'row'},h('button',{class:'sec',onclick:()=>programLinkSheet()},'لينك البرنامج'),h('button',{class:'sec',onclick:()=>techLinkSheet()},'لينك الفنيين')));
 }
 
 /* v3.4.3: لينك الفنيين — رسالة جاهزة للمدير يبعتها للفني */
@@ -942,8 +884,6 @@ function techLinkSheet(){
       await copy();
     }catch(e){ if(e&&e.name==='AbortError')return; await copy(); }
   };
-  /* v2.7.31: اللينك بيتجدد من البوابة لو اتغيّر هناك */
-  refreshAppUrls().then(ch=>{if(!ch)return;const n=techMsg();if(n!==txt){txt=n;box.textContent=n}}).catch(()=>{});
   modal('لينك الفنيين',[box,st],close=>[
     h('button',{onclick:share},'مشاركة'),
     h('button',{class:'sec',onclick:copy},'نسخ'),
@@ -1054,7 +994,7 @@ async function techSignOut(msg){
 async function gcall(body,ms=120000){
   if(!S.cfg)throw new Error('التطبيق مش مربوط على الجهاز ده. اتصل باللي ظبّط التطبيق.');
   /* v3.3.2: من غير جلسة فني ولا مفتاح مدير مفيش داعي نضرب السيرفر — السيرفر بيرفضها أصلاً */
-  if(!S.mkey&&!(S.tch&&S.tch.token)&&body&&body.action!=='tech-login'&&body.action!=='tech-sendcode'&&body.action!=='verify'&&body.action!=='punch-put'&&body.action!=='app-urls')return {ok:false,error:'nosession'};
+  if(!S.mkey&&!(S.tch&&S.tch.token)&&body&&body.action!=='tech-login'&&body.action!=='tech-sendcode'&&body.action!=='verify'&&body.action!=='punch-put')return {ok:false,error:'nosession'};
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
   const __p=JSON.stringify({...body,token:S.cfg.token,...(S.mkey?{mkey:S.mkey}:{}),...(S.tch&&S.tch.token?{token:S.tch.token}:{})});
   try{let j;
@@ -2681,7 +2621,7 @@ function renderMore(){
   navigator.storage?.estimate?.().then(e=>{usage.textContent=`المساحة المستخدمة: ${fmtSize(e.usage||0)} من ${fmtSize(e.quota||0)}`});
   const arch=S.sites.filter(s=>s.archived);
   return h('div',{},h('h2',{},'المزيد'),themeCard(),driveCard(),serverCard(),pushCard(),
-    S.role==='manager'?deployCard():null,
+    S.role==='manager'?linksCard():null,
     S.role==='manager'?h('div',{class:'card'},h('h3',{},'إدارة الفنيين'),
       h('p',{class:'muted'},'الفنيين بيتضافوا من هنا: الاسم، الكود (٣ أرقام)، والإيميل. الفني بيكتب إيميله في التطبيق، ويجيله كود ٦ أرقام عليه، ويدخل بيه — مفيش باسورد. وتقدر توقف فني أو تفك القفل بتاعه من نفس الشاشة.'),
       h('div',{class:'row'},h('button',{onclick:()=>go('techs')},ico('plus'),'إدارة الفنيين'))):null,
@@ -2849,7 +2789,6 @@ function sfLoc_(){
     pushInit().then(()=>pushTag()).catch(()=>{});
     /* v2.7.19: نداء واحد للشاشة الأولى، والباقي بعده — مش سلسلة نداءات مع بعض */
     bootSync().catch(()=>{});
-    try{Promise.resolve(refreshAppUrls()).catch(()=>{})}catch(e){}   /* v2.7.31: اللينكات من البوابة */
     setTimeout(()=>pump().catch(()=>{}),1200);setInterval(()=>pump().catch(()=>{}),30000);
     setTimeout(()=>retryQueuedPunches().catch(()=>{}),4000);
     setInterval(()=>retryQueuedPunches().catch(()=>{}),15000);
