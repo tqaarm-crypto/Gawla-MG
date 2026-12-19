@@ -202,7 +202,7 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.10';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.12';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -858,7 +858,8 @@ function techGate(msg){
     try{
       const r=await gcall({action:'tech-sendcode',email:email,devId:S.devid||''},30000);
       if(r&&r.ok){codeBox.style.display='';cd.value='';st.textContent='بعتنالك كود على '+email+'. اكتبه تحت.';try{cd.focus()}catch(e){}return}
-      st.textContent=r&&r.error==='notfound'?'الإيميل ده مش مسجل عند المدير. اتأكد منه أو كلم المدير.'
+      st.textContent=r&&r.error==='stopped'?'حسابك موقوف عند المدير. كلمه يرجّعه ويتفعّل تاني، وبعدها ابعت الكود.'
+        :r&&r.error==='notfound'?'الإيميل ده مش مسجل عند المدير. اتأكد منه أو كلم المدير.'
         :r&&r.error==='bademail'?'الإيميل مش صح.'
         :r&&r.error==='wait'?('استنى '+(r.wait||60)+' ثانية قبل ما تبعت كود تاني.')
         :r&&r.error==='locked'?('محاولات كتير غلط. استنى '+(r.wait||15)+' دقيقة وجرب تاني.')
@@ -885,6 +886,7 @@ function techGate(msg){
       st.textContent=r&&r.error==='locked'?('محاولات كتير غلط. استنى '+(r.wait||15)+' دقيقة وجرب تاني.')
         :r&&r.error==='expired'?'الكود ده انتهى أو اتستخدم. اضغط «ابعت الكود» تاني.'
         :r&&r.error==='nocode'?'ابعت الكود الأول بالزرار اللي فوق.'
+        :r&&r.error==='stopped'?'حسابك موقوف عند المدير. كلمه يرجّعه ويتفعّل تاني.'
         :r&&r.error==='notfound'?'الإيميل ده مش مسجل عند المدير. كلم المدير.'
         :r&&r.error==='busy'?'السيرفر مشغول دلوقتي. جرب بعد دقيقة.'
         :'الكود مش صح. اتأكد منه وجرب تاني.';
@@ -974,6 +976,7 @@ function whyMsg(e){
     busy:'السيرفر مشغول دلوقتي — جرّب بعد دقيقة.',
     locked:'محاولات كتير — استنى شوية وجرّب تاني.',
     notfound:'مش موجود على السيرفر — اضغط تحديث وجرّب تاني.',
+    stopped:'الحساب موقوف عند المدير — كلمه يرجّعه ويتفعّل تاني.',
     emailused:'الإيميل ده مسجل عند فني تاني شغال.',
     bademail:'الإيميل مش صح.',
     badcode:'الكود لازم ٣ أرقام.',
@@ -2162,17 +2165,29 @@ async function doPunch(kind,btn){
     }
     finally{back()}
   };
-  const shot=await selfieCam();
-  if(shot===null){toast('الصورة ما اتاخدتش — جرّب تاني.');back();return}
-  if(shot!==undefined){await finish(shot);return}
-  /* جهاز قديم من غير كاميرا داخل التطبيق: كاميرا النظام */
-  const inp=h('input',{type:'file',accept:'image/*',capture:'user',style:'display:none'});
-  inp.onchange=()=>finish(inp.files[0]||null);
-  document.body.append(inp);inp.click();
-  setTimeout(()=>{try{inp.remove()}catch(e){}},180000);
-  /* v2.7.23: مفيش تصفير للزرار والكاميرا مفتوحة — كان بيخلي البصمة تضيع في السكوت */
-  setTimeout(()=>{if(!finished&&btn.isConnected){toast('لو الكاميرا ما فتحتش، اضغط «صوّر نفسك» تاني.');back()}},120000);
+  /* v2.7.24: الصورة بقت بكاميرا التليفون نفسها — نفس طريق صور الموقع اللي شغال عنده.
+     الكاميرا جوه الصفحة بقت آخر حل بس، ولو الاتنين ما جابوش صورة البصمة بتتمم من غيرها. */
+  btn.textContent='افتح الكاميرا…';
+  const shot=await pickSelfie();
+  if(shot){await finish(shot);return}
+  if(shot===null)toast('رجعت من غير صورة — بنجرب كاميرا التطبيق.');
+  const inApp=await selfieCam();
+  if(inApp!==undefined&&inApp!==null){await finish(inApp);return}
+  toast('مش قادر أفتح الكاميرا — البصمة هتتسجل من غير صورة.');
+  await finish(null);
 }
+/* v2.7.24: كاميرا التليفون عن طريق capture input. بترجع: ملف لو اتاخدت صورة،
+   null لو المستخدم رجع من غير صورة، undefined لو مفيش حدث خالص (مهلة). */
+function pickSelfie(){
+  return new Promise(res=>{
+    let done=false;
+    const inp=h('input',{type:'file',accept:'image/*',capture:'user',style:'display:none'});
+    const fin=v=>{if(done)return;done=true;try{inp.remove()}catch(e){}res(v)};
+    inp.onchange=()=>fin(inp.files&&inp.files[0]?inp.files[0]:null);
+    document.body.append(inp);inp.click();
+    setTimeout(()=>fin(undefined),120000);
+  })}
+
 function editPunch(p){
   const stt=h('select',{},[['auto','تلقائي ('+PSTAT[punchStatus(p.kind,p.cairo)]+')'],['ontime',PSTAT.ontime],['late',PSTAT.late],['early',PSTAT.early],['ok',PSTAT.ok]]
     .map(([v,l])=>h('option',{value:v,selected:(p.manual?(p.status||'ok'):'auto')===v},l)));
