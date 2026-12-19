@@ -202,7 +202,7 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.14';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.15';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -361,12 +361,12 @@ const dbAll=s=>tx(s,'readonly',o=>o.getAll());
 const dbFiles=vid=>tx('blobs','readonly',o=>o.index('visitId').getAll(vid));
 
 /* ---------- state ---------- */
-const S={role:null,name:'',cfg:null,mkey:null,orgLock:null,sec:'orgs',sitesRev:0,pendingSites:[],lib:{},pumping:false,upv:null,compress:true,view:'home',tab:'home',group:0,org:0,q:'',cat:'',siteId:null,visitId:null,sites:[],custom:[],visits:[],geo:{},urls:[],busy:false,secs:[],secsRev:0,punch:[],pcfg:null,punchUrl:'',punchDays:null,tch:null};
+const S={role:null,name:'',cfg:null,mkey:null,orgLock:null,sec:'orgs',sitesRev:0,pendingSites:[],lib:{},pumping:false,upv:null,compress:true,view:'home',tab:'home',group:0,org:0,q:'',cat:'',siteId:null,visitId:null,sites:[],custom:[],visits:[],geo:{},urls:[],busy:false,secs:[],secsRev:0,punch:[],pcfg:null,punchUrl:'',punchDays:null,tch:null,plock:null};
 async function loadAll(){
   /* v2.7.22: كل القراءات مع بعض — كانت ٢٢ قراءة ورا بعضها قبل ما الشاشة تبقى جاهزة */
   const g=k=>dbGet('kv',k);
-  const [cfg,orgLock,org,role,tch,name,compress,spd,mkey,sitesRev,secs,secsRev,pendingSites,lib,punch,pcfg,pname,pcode,devid,custom,visits,geoRows,tombArr]=await Promise.all([
-    g('cfg'),g('orgLock'),g('org'),g('role'),g('tch'),g('name'),g('compress'),g('spd'),g('mkey'),g('sitesRev'),g('secs'),g('secsRev'),g('pendingSites'),g('lib'),g('punch'),g('pcfg'),g('pname'),g('pcode'),g('devid'),dbAll('sites'),dbAll('visits'),dbAll('geo'),g('tomb')]);
+  const [cfg,orgLock,org,role,tch,name,compress,spd,mkey,sitesRev,secs,secsRev,pendingSites,lib,punch,pcfg,pname,pcode,devid,custom,visits,geoRows,tombArr,plock]=await Promise.all([
+    g('cfg'),g('orgLock'),g('org'),g('role'),g('tch'),g('name'),g('compress'),g('spd'),g('mkey'),g('sitesRev'),g('secs'),g('secsRev'),g('pendingSites'),g('lib'),g('punch'),g('pcfg'),g('pname'),g('pcode'),g('devid'),dbAll('sites'),dbAll('visits'),dbAll('geo'),g('tomb'),g('plock')]);
   S.cfg=(window.__SF_URL?{url:window.__SF_URL,token:''}:(DRIVE_URL?{url:DRIVE_URL,token:''}:(cfg||null)));
   S.orgLock=(typeof orgLock==='number')?orgLock:null;
   const _lk=lockOf();if(typeof _lk==='number'&&ORGS[_lk])S.org=_lk;else S.org=(typeof org==='number'&&ORGS[org])?org:0;
@@ -374,10 +374,13 @@ async function loadAll(){
   try{_spd=((spd||{}).bps)||0}catch(e){}
   S.mkey=mkey||null;S.sitesRev=sitesRev||0;S.secs=secs||[];S.secsRev=secsRev||0;S.pendingSites=pendingSites||[];S.lib=lib||{};
   S.punch=punch||[];S.pcfg=pcfg||null;
+  /* v2.7.28: القفل بيتحفظ على التليفون، ولو مش موجود بيتحسب من بصمات التليفون نفسه */
+  S.plock=plock||null;
   S.punchBy=pname||'';S.punchCode=pcode||'';
   S.devid=devid||'';if(!S.devid){S.devid='D'+uid().slice(0,12);await dbPut('kv',S.devid,'devid')}
   S.custom=custom||[];S.visits=visits||[];S.geo={};for(const gg of (geoRows||[]))S.geo[gg.siteId]=gg;
   S.tomb=new Set(tombArr||[]);
+  if(!pLock()){const l=pLockFromRows();if(l){S.plock=l;try{await dbPut('kv',S.plock,'plock')}catch(e){}}}
   rebuildSites_();
 }
 /* v2.7.22: بناء قايمة المواقع من غير إعادة قراءة كل حاجة، ومع استبعاد أي موقع عليه شاهد حذف */
@@ -1842,8 +1845,51 @@ function punchStatus(kind,cairo){
   if(t==null||lim==null)return 'ok';
   return kind==='out'?(t<lim?'early':'ok'):(t>lim?'late':'ontime')}
 const PSTAT={ontime:'في الميعاد',late:'متأخر',early:'انصراف بدري',ok:'تمام',unverified:'مش متحقق'};
+/* v2.7.28: نفس حساب السيرفر بالظبط — الحالة ومعاها الرقم */
+function arNum(n){const d='٠١٢٣٤٥٦٧٨٩';return String(Math.abs(Math.round(Number(n)||0))).split('').map(c=>d[+c]||c).join('')}
+function minWord(n){const v=Math.abs(Math.round(Number(n)||0));if(v===1)return 'دقيقة';if(v===2)return 'دقيقتين';if(v>=3&&v<=10)return arNum(v)+' دقايق';return arNum(v)+' دقيقة'}
+function punchText(kind,cairo){
+  const t=toMin(cairo),lim=toMin(kind==='out'?pcfg().leave:pcfg().start);
+  if(t==null||lim==null)return '';
+  if((t<5*60&&lim>=5*60)||Math.abs(t-lim)>12*60)return kind==='out'?'انصراف بعد منتصف الليل':'حضور بعد منتصف الليل';
+  const d=t-lim;
+  if(kind==='out'){if(d>0)return 'تخطي ميعاد البصمة بـ'+minWord(d);if(d<0)return 'انصراف بدري '+minWord(d);return 'في الميعاد'}
+  return d>0?('متأخر '+minWord(d)):'في الميعاد';
+}
+/* v2.7.28: التليفون بيتقفل على فني واحد بعد أول بصمة — الاسم والكود مش بيتغيّروا من التليفون */
+function pLockFromRows(){
+  const dev=String(S.devid||'');
+  const rows=(S.punch||[]).filter(p=>p&&String(p.devId||'')===dev&&p.by&&p.techCode&&!isRefused(p)&&!p.rejected);
+  if(!rows.length)return null;
+  rows.sort((a,b)=>punchAt(a)-punchAt(b));
+  return {by:String(rows[0].by),code:String(rows[0].techCode)};
+}
+const pLock=()=>(S.plock&&String(S.plock.code||'').trim())?S.plock:null;
+async function setPLock(l){S.plock=l||null;try{if(l)await dbPut('kv',S.plock,'plock');else await dbDel('kv','plock')}catch(e){}}
+let _plockT=0;
+/* السيرفر هو صاحب القرار: لو شايف ربط، التليفون ياخده منه. لو مش شايف ربط (المدير فكّه)،
+   التليفون يفتح الحقول تاني — بس مش قبل ما أي بصمة لسه ما وصلتش تتزامن. */
+async function syncPLock(){
+  if(!S.cfg||!navigator.onLine||!S.devid)return;
+  if(Date.now()-_plockT<15000)return;_plockT=Date.now();
+  const before=pLock()?String(pLock().code):'';
+  let r=null;
+  try{r=await gcall({action:'punch-bind-get',dev:S.devid},20000)}catch(e){return}
+  if(!r||!r.ok)return;
+  if(r.bound&&r.bound.code){
+    if(before!==String(r.bound.code)||!S.plock){await setPLock({by:String(r.bound.by||''),code:String(r.bound.code)});try{render()}catch(e){}}
+    return}
+  const pending=(S.punch||[]).some(x=>x&&String(x.devId||'')===String(S.devid||'')&&!isRefused(x)&&!x.rejected&&(x.queued||!x.verified));
+  if(S.plock&&!pending){await setPLock(null);try{render()}catch(e){}}
+}
 /* v2.7.24: كل سطر في السجل بيوري المسافة من الموقع، وأي سطر مرفوض بيفضل سبب الرفض ظاهر */
 const statLabel=st=>PSTAT[st]||String(st||PSTAT.unverified);
+/* v2.7.28: السطر بيوري الرقم اللي السيرفر حسبه، ولو لسه ما وصلش بيحسبه هنا بنفس القواعد */
+const statText=p=>{
+  if(p&&p.manual&&p.status)return PSTAT[p.status]||String(p.status);
+  const t=(p&&p.statusText)||(p&&p.cairo?punchText(p.kind,p.cairo):'');
+  return t||PSTAT[statOf(p)]||PSTAT.unverified;
+};
 const distLabel=p=>{const n=Number(p&&p.dist);return (p&&p.dist!=null&&p.dist!==''&&isFinite(n))?Math.round(n)+' متر من الموقع':'المسافة مش متسجلة'};
 const isRefused=p=>/^مرفوض/.test(String((p&&(p.srvStatus||p.status))||''));
 const rejLabel=c=>({badcode:'كود الفني غلط',badname:'الاسم مش مطابق للكود',devbound:'التليفون مربوط بفني تاني',already:'بصمة مسجلة قبل كده النهاردة',far:'بره النطاق',weakgps:'إشارة موقع ضعيفة',nogeo:'مكان البصمة مش مسجل',teleport:'قفزة مكان',device:'الكود مربوط بتليفون تاني'})[c]||String(c||'');
@@ -1854,7 +1900,7 @@ async function mirrorPunches(siteId){
   const cur=site(siteId);if(!cur)return;
   const rows=(S.punch||[]).filter(x=>x.siteId===siteId).sort((a,b)=>punchAt(a)-punchAt(b)).slice(-20)
     .map(x=>({id:x.id,kind:x.kind,at:punchAt(x),srvAt:x.srvAt||null,cairo:x.cairo||'',date:x.date||'',
-      verified:!!x.verified,suspicious:!!x.suspicious,skew:(x.skew==null?null:x.skew),status:statOf(x),
+      verified:!!x.verified,suspicious:!!x.suspicious,skew:(x.skew==null?null:x.skew),status:statOf(x),statusText:statText(x),
       note:x.note||'',by:x.by||'',lat:x.lat||null,lng:x.lng||null,acc:x.acc||null,dist:x.dist==null?null:x.dist}));
   await saveSite({...cur,punches:rows})} /* البصمات بتتحفظ جوه الموقع نفسه عشان تتزامن مع باقي بياناته */
 /* v3.2.7: البصمة تتكتب على الجهاز الأول، وبعدين تتحاول تروح للسيرفر.
@@ -1887,7 +1933,9 @@ async function savePunch(p){
     return {rec:rec,queued:true}}
   const it=res.item;
   const rec={...p,srvAt:it.srvAt,cairo:it.cairo,date:it.date,stamp:it.stamp,skew:it.skew,suspicious:!!it.suspicious,
-      srvStatus:it.status||'',photoUrl:it.photo||'',verified:true};
+      srvStatus:it.status||'',statusText:it.statusText||'',statusMin:(it.statusMin==null?null:it.statusMin),
+      by:it.by||p.by||'',techCode:it.techCode||p.techCode||'',
+      photoUrl:it.photo||'',verified:true};
   delete rec.photo64;
   S.punch=[...(S.punch||[]).filter(x=>x.id!==rec.id),rec];
   await dbPut('kv',S.punch,'punch');
@@ -1933,7 +1981,8 @@ async function syncPunches(){
       for(const it of r.items)map.set(it.id,{...(map.get(it.id)||{}),id:it.id,siteId:it.siteId,site:it.site,code:it.code,
         kind:it.kind,by:it.by,techCode:it.techCode||'',lat:it.lat,lng:it.lng,acc:it.acc,dist:it.dist,note:it.note,
         devAt:it.devAt,srvAt:it.srvAt,skew:it.skew,suspicious:!!it.suspicious,cairo:it.cairo,date:it.date,
-        stamp:it.stamp,srvStatus:it.status||'',photoUrl:it.photo||'',verified:true});
+        stamp:it.stamp,srvStatus:it.status||'',statusText:it.statusText||'',statusMin:(it.statusMin==null?null:it.statusMin),
+        photoUrl:it.photo||'',verified:true});
       S.punch=[...map.values()];await dbPut('kv',S.punch,'punch');
       if(S.view==='punch'&&S.punch.length!==before)render()}
   }catch(e){}}
@@ -2081,8 +2130,10 @@ async function doPunch(kind,btn){
   const s={id:'company',label:pcfg().locLabel||'موقع الشركة'};
   /* مفيش كشف أسماء: الفني بيكتب اسمه وكوده، وبنفتكرهم على الجهاز */
   const byEl=document.getElementById('pby'),cdEl=document.getElementById('pcode');
-  const by=(byEl?byEl.value.trim():'')||(S.tch&&S.tch.name)||'';
-  const techCode=(cdEl?cdEl.value.trim():'')||(S.tch&&S.tch.code)||'';
+  /* v2.7.28: التليفون المقفول بيبصم باسم صاحبه هو، مهما كان في الشاشة أو في التخزين */
+  const lk=pLock();
+  const by=lk?String(lk.by||'').trim():((byEl?byEl.value.trim():'')||(S.tch&&S.tch.name)||S.punchBy||S.name||'');
+  const techCode=lk?String(lk.code||'').trim():((cdEl?cdEl.value.trim():'')||(S.tch&&S.tch.code)||S.punchCode||'');
   if(!by){toast('اكتب اسمك في خانة «اسم الفني» الأول');if(byEl){byEl.focus();try{byEl.scrollIntoView({block:'center'})}catch(e){}}return}
   if(!/^\d{3}$/.test(techCode)){toast('اكتب كود الفني (٣ أرقام) في الخانة اللي تحت اسمك');if(cdEl){cdEl.focus();try{cdEl.scrollIntoView({block:'center'})}catch(e){}}return}
   const old=btn.textContent;btn.disabled=true;btn.textContent='بنتأكد…';
@@ -2119,6 +2170,11 @@ async function doPunch(kind,btn){
       :chk.error==='already'?alreadyMsg(chk)
       :'مش قادر أتأكد من البصمة دلوقتي. جرب تاني.');
     back();return}
+  /* v2.7.28: تليفون مقفول — السيرفر بيقول لسه مربوط، ولا المدير فكّ الربط */
+  if(lk&&chk&&chk.dry&&chk.ok!==false){
+    if(!chk.bound){cam.cancel();back();await setPLock(null);toast('المدير فك ربط التليفون. اكتب اسمك وكودك من جديد.');try{render()}catch(e){};return}
+    if(String(chk.bound.code)!==String(lk.code)){cam.cancel();back();toast('التليفون ده مربوط بفني تاني. المدير بس هو اللي يقدر يفك الربط.');return}
+  }
   /* الموقع شرط، مش تسجيل: لازم تكون جوه نطاق الموقع نفسه */
   if(!g||g.err){cam.cancel();toast(await geoFailMsg(g&&g.err));back();return}
   /* v2.7.21: مفيش رفض بسبب الدقة — السيرفر بيحكم بالمسافة. الدقة الضعيفة بتتنبّه بس */
@@ -2162,8 +2218,9 @@ async function doPunch(kind,btn){
           :'مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت ويتأكد من الكود.');
         back();return}
       const rec=out.rec;
+      if(rec&&rec.by&&rec.techCode&&!pLock()){await setPLock({by:String(rec.by),code:String(rec.techCode)})}
       toast((out.queued?'تم تسجيل البصمة على التليفون، وهتوصل للمدير لوحدها.':
-        (kind==='out'?'تم تسجيل الانصراف':'تم تسجيل الحضور')+' · '+PSTAT[statOf(rec)]+' · وقت السيرفر '+rec.cairo)+photoNote);
+        (kind==='out'?'تم تسجيل الانصراف':'تم تسجيل الحضور')+' · '+statText(rec)+' · وقت السيرفر '+rec.cairo)+photoNote);
       render()}
     catch(e){
       /* v2.7.23: البصمة بتفضل على التليفون، والسبب بيظهر، والزرار بيرجع */
@@ -2208,7 +2265,7 @@ function pickSelfie(){
 }
 
 function editPunch(p){
-  const stt=h('select',{},[['auto','تلقائي ('+PSTAT[punchStatus(p.kind,p.cairo)]+')'],['ontime',PSTAT.ontime],['late',PSTAT.late],['early',PSTAT.early],['ok',PSTAT.ok]]
+  const stt=h('select',{},[['auto','تلقائي ('+(punchText(p.kind,p.cairo)||PSTAT[punchStatus(p.kind,p.cairo)])+')'],['ontime',PSTAT.ontime],['late',PSTAT.late],['early',PSTAT.early],['ok',PSTAT.ok]]
     .map(([v,l])=>h('option',{value:v,selected:(p.manual?(p.status||'ok'):'auto')===v},l)));
   const nt=h('textarea',{rows:2,class:'noteTa'},p.note||'');
   modal('تعديل البصمة',[
@@ -2225,8 +2282,18 @@ function editPunch(p){
       h('button',{class:'sec',onclick:close},'إلغاء')])}
 function renderPunch(){
   const isMgr=S.role==='manager';
-  const rows=(S.punch||[]).slice().sort((a,b)=>punchAt(b)-punchAt(a));
-  const today=rows.filter(p=>sameDay(punchAt(p),Date.now()));
+  /* v2.7.28: الفني بيشوف بصماته النهاردة بس — مش بصمات غيره ولا أيام قديمة.
+     المدير زي ما هو: السجل كله. */
+  const cairoDate=()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}catch(e){return ''}};
+  const isTodayRow=p=>{const d=p&&p.date;return d?String(d)===cairoDate():sameDay(punchAt(p),Date.now())};
+  const allRows=(S.punch||[]).slice().sort((a,b)=>punchAt(b)-punchAt(a));
+  const myCodes=new Set();const lk0=pLock();
+  if(lk0)myCodes.add(String(lk0.code));
+  if(S.tch&&S.tch.code)myCodes.add(String(S.tch.code));
+  if(S.punchCode)myCodes.add(String(S.punchCode));
+  const isMineRow=p=>String(p.devId||'')===String(S.devid||'')||myCodes.has(String(p.techCode||''));
+  const rows=isMgr?allRows:allRows.filter(p=>isMineRow(p)&&isTodayRow(p));
+  const today=rows.filter(p=>isTodayRow(p));
   const bad=rows.filter(p=>p.suspicious||!p.verified).length;
   /* v2.7.19: الاسم والكود بيتحفظوا على التليفون أول ما يتكتبوا — بعدها بصمة على طول */
   const byIn=h('input',{id:'pby',value:(S.tch&&S.tch.name)||S.punchBy||S.name||'',placeholder:'اسم الفني',maxlength:60,autocomplete:'off',
@@ -2249,13 +2316,19 @@ function renderPunch(){
     const dd=Math.round(distM(g.lat,g.lng,hm.lat,hm.lng)),rr=Number(pcfg().radius)||PCFG_DEF.radius;
     geoNow.textContent='موقعك الحالي دقة '+g.acc+' متر · '+(dd<=rr?('جوه النطاق: بعيد '+dd+' متر من «'+(pcfg().locLabel||'موقع الشركة')+'»'):('بره النطاق: بعيد '+dd+' متر، والمسموح '+rr+' متر'));
   }},ico('pin'),'اختبر موقعي');
-  /* v2.7.18: البصمة بتتعرف بالاسم والكود المكتوبين هنا — مش محتاجة دخول ولا إيميل */
-  const idRow=[
-    S.tch?h('p',{class:'muted'},'مسجل الدخول: '+(S.tch.name||'')+' · كود '+(S.tch.code||'')):null,
-    h('label',{for:'pby'},'اسم الفني'),byIn,
-    h('label',{for:'pcode'},'كود الفني'),cdIn,
-    h('p',{class:'muted'},(S.punchBy&&S.punchCode)?'محفوظ على التليفون — بتدوس بصمة على طول، واكتب بس لو عايز تغيّره.':'اكتب اسمك وكودك مرة واحدة، وهيفضلوا محفوظين على التليفون. مفيش تسجيل دخول.')
-  ].filter(Boolean);
+  /* v2.7.18: البصمة بتتعرف بالاسم والكود — مش محتاجة دخول ولا إيميل.
+     v2.7.28: بعد أول بصمة التليفون بيتقفل على صاحبه: الحقول بتختفي ومفيش أي طريقة
+     لتغيير الاسم أو الكود من التليفون. التغيير الوحيد هو إن المدير يفك الربط. */
+  const lk=pLock();
+  const idRow=lk
+    ?[h('div',{class:'ptop'},h('b',{},'مسجل الدخول: '+(lk.by||'—')),h('span',{class:'chip'},'كود '+lk.code)),
+      h('p',{class:'muted'},'الاسم والكود مثبتين على التليفون ده بعد أول بصمة، ومفيش طريقة لتغييرهم من هنا. لو التليفون يبقى لفني تاني، المدير يفك الربط من شاشة بصمة.')]
+    :[
+      S.tch?h('p',{class:'muted'},'مسجل الدخول: '+(S.tch.name||'')+' · كود '+(S.tch.code||'')):null,
+      h('label',{for:'pby'},'اسم الفني'),byIn,
+      h('label',{for:'pcode'},'كود الفني'),cdIn,
+      h('p',{class:'muted'},(S.punchBy&&S.punchCode)?'محفوظ على التليفون — بتدوس بصمة على طول. أول بصمة بتقفل التليفون على الاسم والكود دول.':'اكتب اسمك وكودك مرة واحدة، وهيفضلوا محفوظين على التليفون. مفيش تسجيل دخول.')
+    ].filter(Boolean);
   const stIn=h('input',{type:'time',value:pcfg().start}),lvIn=h('input',{type:'time',value:pcfg().leave});
   const rdIn=h('input',{type:'number',min:'10',max:'1000',step:'5',value:String(pcfg().radius||PCFG_DEF.radius)});
   const locNameIn=h('input',{id:'plocname',value:pcfg().locLabel||'',placeholder:'المصنع',maxlength:60});
@@ -2349,7 +2422,7 @@ function renderPunch(){
         h('div',{class:'ptop'},placeName?h('b',{},'موقع '+placeName):null,
           h('div',{class:'pchips'},
             h('span',{class:'chip'},distLabel(p)),
-            h('span',{class:'chip'+((st==='ontime'||st==='ok')?' ok':' warn')},statLabel(st)))),
+            h('span',{class:'chip'+((st==='ontime'||st==='ok')?' ok':' warn')},statText(p)))),
         h('div',{class:'muted'},(p.kind==='out'?'انصراف':'حضور')+' · ',
           p.verified?h('span',{},(isMgr&&dayLink(p.date))?h('a',{href:dayLink(p.date),target:'_blank',rel:'noopener'},p.date||''):(p.date||''),' ',p.cairo):h('span',{},'ساعة الجهاز '+fmtDate(p.devAt||p.at)),
           (p.by?' · '+p.by:'')+(p.techCode?' ('+p.techCode+')':'')),
@@ -2360,10 +2433,12 @@ function renderPunch(){
           flag,
           p.lat!=null?h('a',{href:mapLink({lat:p.lat,lng:p.lng}),target:'_blank',rel:'noopener'},h('button',{class:'sec'},ico('pin'),'الموقع')):h('span',{class:'muted'},'مفيش موقع مسجل'),
           isMgr?h('button',{class:'sec',onclick:()=>editPunch(p)},'تعديل'):null));
-    }):[h('p',{class:'muted'},'مفيش بصمات لسه.')]))};
+    }):[h('p',{class:'muted'},isMgr?'مفيش بصمات لسه.':'مفيش بصمات النهاردة.')]))};
   draw();
   /* v3.2.1: السجل بيقرا من الشيت أول ما تفتح الشاشة، مش بس لما تدوس «تحديث من السيرفر» */
   if(S.cfg&&navigator.onLine&&Date.now()-_punchSyncAt>15000){_punchSyncAt=Date.now();setTimeout(()=>{syncPunches().catch(()=>{})},0)}
+  /* v2.7.28: القفل بيتأكد من السيرفر — لو المدير فك الربط، الحقول بترجع */
+  setTimeout(()=>{try{syncPLock().catch(()=>{})}catch(e){}},0);
   return h('div',{},
     h('h2',{},'بصمة'),
     h('div',{class:'card'},h('h3',{},'تسجيل بصمة'),
@@ -2390,7 +2465,7 @@ function renderPunch(){
         toast('تم حفظ المواعيد');render()}},'حفظ المواعيد'),
         h('button',{class:'sec',onclick:async()=>{toast('بنجيب بصمات السيرفر…');await syncPunches();render()}},'تحديث من السيرفر'))):null,
     h('div',{class:'card'},h('h3',{},'سجل البصمات'),
-      h('p',{class:'muted'},today.length+' بصمة النهاردة · '+rows.length+' في السجل'+(bad?' · '+bad+' محتاجة مراجعة':'')),
+      h('p',{class:'muted'},isMgr?(today.length+' بصمة النهاردة · '+rows.length+' في السجل'+(bad?' · '+bad+' محتاجة مراجعة':'')):(today.length+' بصمة النهاردة')),
       isMgr&&S.punchUrl?h('p',{class:'muted'},h('a',{href:S.punchUrl,target:'_blank',rel:'noopener'},'افتح شيت البصمة — كل يوم تاب لوحده')):null,
       logBox))}
 
