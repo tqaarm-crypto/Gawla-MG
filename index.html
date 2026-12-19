@@ -202,7 +202,7 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.9';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.10';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -865,7 +865,7 @@ function techGate(msg){
         :r&&r.error==='nomail'?(r.why==='quota'?'حصة إرسال الإيميل اليومية خلصت على حساب المدير. كلمه يبعتلك كود دخول بطريقة تانية.':'مش قادر أبعت الإيميل دلوقتي. المدير يشوف السبب بالتفصيل من «تشخيص الإيميل» في إدارة الفنيين.')
         :r&&r.error==='busy'?'السيرفر مشغول دلوقتي. جرب بعد دقيقة.'
         :'مش قادر أبعت الكود. جرب تاني.';
-    }catch(e){st.textContent='مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.'}
+    }catch(e){st.textContent='مش قادر أبعت الكود: '+whyMsg(e)}
   };
   const go=async()=>{
     const email=em.value.trim(),code=String(cd.value||'').replace(/\D/g,'');
@@ -888,7 +888,7 @@ function techGate(msg){
         :r&&r.error==='notfound'?'الإيميل ده مش مسجل عند المدير. كلم المدير.'
         :r&&r.error==='busy'?'السيرفر مشغول دلوقتي. جرب بعد دقيقة.'
         :'الكود مش صح. اتأكد منه وجرب تاني.';
-    }catch(e){st.textContent='مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.'}
+    }catch(e){st.textContent='مش قادر أدخل: '+whyMsg(e)}
   };
   cd.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
   /* v2.7.7: مخرج صغير للمدير من شاشة الفني — سطر رمادي تحت الزرار، مش زرار */
@@ -919,7 +919,7 @@ function mgrGate(msg){
       const ok=await checkKey(k);
       if(ok){await saveKey(k);S.mkey=k;S.role='manager';try{await dbPut('kv','1','mgbuild')}catch(e){}try{wrap.remove()}catch(e){}toast('وضع المدير');render();return}
       st.textContent='المفتاح مش مقبول.';
-    }catch(e){st.textContent=(e&&e.fatal)?'المفتاح مش مقبول.':'مش قادر أوصل للسيرفر. جرب تاني.'}
+    }catch(e){st.textContent=(e&&e.fatal)?'المفتاح مش مقبول.':('مش قادر أتحقق من المفتاح: '+whyMsg(e))}
   };
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
   /* v2.7.7: رجوع — اللي فتح الشاشة بالغلط يرجع من غير إعادة تحميل */
@@ -960,6 +960,38 @@ const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>re
 const SCOPERX=/external_request|permission to call|ليس لديك إذن|insufficient|ACCESS_TOKEN_SCOPE/i;
 const SCOPE_MSG='الحساب ناقصه صلاحية رفع مباشر (script.external_request). الملفات لحد ٢٥ ميجا بترفع لوحدها بالمسار الاحتياطي؛ ولو الملف أكبر: افتح السكريبت ← Project Settings ← شيل سطر oauthScopes من appsscript.json ← احفظ ← Deploy ← New version.';
 function niceErr(m){const s=String((m&&m.message)||m||'');return SCOPERX.test(s)?SCOPE_MSG:s}
+/* v2.7.23: أي فشل بيقول سببه الحقيقي — مفيش «مش عارف» ولا رسالة عامة بتخفي اللي حصل */
+function whyMsg(e){
+  if(!e)return 'حصل خطأ من غير تفاصيل — جرّب تاني.';
+  const raw=String((e&&e.message)||e||'').trim();
+  const code=String((e&&e.code)||'');
+  if(code==='AbortError'||/aborted|timeout/i.test(raw))return 'الطلب خد وقت طويل والسيرفر ماردش — جرّب تاني.';
+  const map={
+    auth:'مفتاح المدير أو الجلسة مش صالحة — سجّل دخولك تاني.',
+    needlogin:'محتاج تسجّل دخولك بالإيميل والكود اللي وصلك.',
+    nosession:'مفيش جلسة على الجهاز ده — سجّل دخولك الأول.',
+    offline:'مفيش نت دلوقتي — هيتم أول ما النت يرجع.',
+    busy:'السيرفر مشغول دلوقتي — جرّب بعد دقيقة.',
+    locked:'محاولات كتير — استنى شوية وجرّب تاني.',
+    notfound:'مش موجود على السيرفر — اضغط تحديث وجرّب تاني.',
+    emailused:'الإيميل ده مسجل عند فني تاني شغال.',
+    bademail:'الإيميل مش صح.',
+    badcode:'الكود لازم ٣ أرقام.',
+    badname:'اكتب الاسم الأول.',
+    needemail:'اكتب إيميل الفني.',
+    nomail:'إرسال الإيميل مش شغال على حساب المدير.',
+    'Failed to fetch':'مش قادر أوصل للسيرفر — اتأكد من النت.',
+    'NetworkError when attempting to fetch resource.':'مش قادر أوصل للسيرفر — اتأكد من النت.',
+    'Load failed':'مش قادر أوصل للسيرفر — اتأكد من النت.',
+    'رد السيرفر مش مفهوم':'السيرفر رد بحاجة مش مفهومة — يمكن النشر قديم، اعمله New version.'
+  };
+  if(map[raw])return map[raw];
+  if(/unknown action/i.test(raw))return 'السكريبت اللي على الحساب قديم ومبيعرفش الحركة دي — اعمله Deploy → New version.';
+  if(SCOPERX.test(raw))return SCOPE_MSG;
+  if(/Lock timeout/i.test(raw))return 'السيرفر كان مشغول بلغّي عملية تانية — جرّب تاني بعد ثانية.';
+  if(!raw)return 'حصل خطأ من غير رسالة'+(code?' ('+code+')':'')+' — جرّب تاني.';
+  return raw;
+}
 
 /* ---------- مزامنة قائمة المواقع مع Drive (المدير يكتب، الكل يقرأ) ---------- */
 async function mergeCatalog(serverSites){
@@ -1046,6 +1078,8 @@ async function syncSites(){
       if(S.custom.length){const r2=await gcall({action:'sites-put',sites:S.custom.map(c=>({...c,updatedAt:0}))});if(r2.ok){S.sitesRev=r2.rev||S.sitesRev;await dbPut('kv',S.sitesRev,'sitesRev');await mergeCatalog(r2.sites)}}
       await dbPut('kv',1,'catMigrated')}}
   catch(e){if(e.fatal){await dropKey();render();setTimeout(()=>keyGate('مفتاح المدير اللي على الجهاز مش مقبول أو اتجدد. الصقه تاني هنا.'),400)}}}
+/* v2.7.23: رفع في الخلفية — لو المفتاح سقط بنعمل اللي syncSites بيعمله */
+function pushQuiet_(e){try{if(e&&e.fatal){dropKey();render();setTimeout(()=>keyGate('مفتاح المدير اللي على الجهاز مش مقبول أو اتجدد. الصقه تاني هنا.'),400)}}catch(x){}}
 async function queueSite(rec){
   S.pendingSites=[...S.pendingSites.filter(r=>r.id!==rec.id),rec];await dbPut('kv',S.pendingSites,'pendingSites');
   if(navigator.onLine){try{await pushSites()}catch(e){if(!e.fatal)toast('هيتزامن أول ما النت يرجع');else throw e}}}
@@ -1054,7 +1088,8 @@ async function saveSite(rec){rec.updatedAt=Date.now();await dbPut('sites',rec);
   const i=(S.custom||[]).findIndex(c=>c.id===rec.id);
   if(i<0)S.custom=[...(S.custom||[]),rec];else S.custom[i]={...S.custom[i],...rec};
   rebuildSites_();
-  if(S.role==='manager'&&S.mkey)await queueSite(rec)}
+  /* v2.7.23: الشاشة بتتحدث فورًا، والرفع للسيرفر بيمشي في الخلفية */
+  if(S.role==='manager'&&S.mkey)queueSite(rec).catch(pushQuiet_)}
 async function deleteSite(rec){
   await dbDel('sites',rec.id);
   /* v2.7.21: الشيل بيتسجل على الجهاز على طول، ويتطالب بيه السيرفر كل مرة لحد ما يستقبله —
@@ -1062,7 +1097,8 @@ async function deleteSite(rec){
   const tombs=new Set(S.tomb||await dbGet('kv','tomb')||[]);tombs.add(rec.id);S.tomb=tombs;await dbPut('kv',[...tombs],'tomb');
   S.custom=(S.custom||[]).filter(c=>c.id!==rec.id);
   rebuildSites_();
-  if(S.role==='manager')await queueSite({id:rec.id,deleted:true,updatedAt:Date.now()})}
+  /* v2.7.23: الموقع بيختفي من الشاشة على طول — مش مستني رد السيرفر */
+  if(S.role==='manager')queueSite({id:rec.id,deleted:true,updatedAt:Date.now()}).catch(pushQuiet_)}
 
 /* ---------- مكتبة الموقع (مرفقات المدير) ---------- */
 async function warmSent(){if(S.role!=='manager'||!S.cfg||!navigator.onLine)return;try{const r=await gcall({action:'list'},60000);if(r.ok)await dbPut('kv',r.items||[],'sentcache')}catch(e){}}
@@ -1380,7 +1416,7 @@ async function recVideo(s,done){
       /* v2.7.21: لو التسجيل طلع مش سليم، بنرجع لكاميرا التليفون الأصلية بدل ما نحفظ ملف مكسور */
       if(!await playable(f)){toast('التسجيل طلع مش سليم — بنفتح كاميرا التليفون');try{pickInput(s,'video/*',true,done)}catch(e){}return}
       const secs=Math.max(0.5,(Date.now()-t0)/1000);const vkbps=Math.round(f.size*8/secs/1000);
-      try{await addFiles(s,[f],{vw:W,vh:H,vfps:F,vkbps:vkbps});toast(`تم حفظ الفيديو (${fmtSize(f.size)}) · \u2066${W}×${H}\u2069 · ${vkbps} كيلوبت/ث`)}catch(e){toast('تعذر الحفظ')}done()};
+      try{await addFiles(s,[f],{vw:W,vh:H,vfps:F,vkbps:vkbps});toast(`تم حفظ الفيديو (${fmtSize(f.size)}) · \u2066${W}×${H}\u2069 · ${vkbps} كيلوبت/ث`)}catch(e){toast('تعذر حفظ الفيديو: '+whyMsg(e))}done()};
     S.rec=rec;rec.start(1000);t0=Date.now();try{navigator.wakeLock?.request('screen').then(w=>{rec.__wl=w}).catch(()=>{})}catch(e){};bStart.textContent='إيقاف وحفظ';
     tick=setInterval(()=>{const sec=Math.floor((Date.now()-t0)/1000);st.textContent=`بيسجّل ${sec} ث · حوالي ${fmtSize(sec*VB/8)}`;if(sec>=180)rec.stop()},500)}},'ابدأ التسجيل');
   const bCancel=h('button',{class:'sec',onclick:()=>{if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}end()}},'إلغاء');
@@ -1666,7 +1702,7 @@ function renderSite(){
       const tick=setInterval(()=>{btnRec.textContent=`إيقاف وحفظ (${Math.floor((Date.now()-t0)/1000)} ث)`},500);
       rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
       rec.onstop=async()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop());S.rec=null;btnRec.textContent='تسجيل فويس';const type=(rec.mimeType||'audio/webm').split(';')[0];const ext=type.includes('mp4')?'m4a':'webm';
-        try{await addFiles(s,[new File([new Blob(chunks,{type})],`voice-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.${ext}`,{type})]);toast('تم حفظ التسجيل')}catch(e){toast('تعذر حفظ التسجيل')}refresh()};
+        try{await addFiles(s,[new File([new Blob(chunks,{type})],`voice-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.${ext}`,{type})]);toast('تم حفظ التسجيل')}catch(e){toast('تعذر حفظ التسجيل: '+whyMsg(e))}refresh()};
       S.rec=rec;rec.start(1000);btnRec.textContent='إيقاف وحفظ (0 ث)'}catch(e){toast('الميكروفون غير متاح أو الإذن مرفوض'+(e&&e.name?' ('+e.name+')':''))}}},'تسجيل فويس');
   /* send */
   const btnSend=h('button',{onclick:async()=>{await noteSave();const v=draftOf(s.id);if(!v||(!v.fileCount&&(!v.maint||s.group===9))){toast('أضف ملفات أولًا');return}if(S.rec){toast('أوقف التسجيل أولًا');return}
@@ -1771,7 +1807,7 @@ function serverCard(){
     st.textContent='بنجرب الاتصال بالسيرفر…';
     try{const r=await gcall({action:'ping'},20000);
       st.textContent=r&&r.ok?('السيرفر شغال وواصل · نسخة السكريبت '+(r.ver||'')):'السيرفر رد بس فيه مشكلة. انشر السكريبت إصدار جديد من نفس النشر.';
-    }catch(e){st.textContent='مش واصل للسيرفر. اتأكد إن السكريبت منشور Web App بصلاحية Anyone، وإن لينك DRIVE_URL في الملف هو لينك النشر الصح.'}};
+    }catch(e){st.textContent='مش واصل للسيرفر: '+whyMsg(e)+' — اتأكد إن السكريبت منشور Web App بصلاحية Anyone.'}};
   return h('div',{class:'card'},h('h3',{},'حالة الاتصال بالسيرفر'),st,
     h('div',{class:'row'},h('button',{class:'sec',onclick:test},'اختبار الاتصال')))}
 function driveCard(){
@@ -1999,7 +2035,7 @@ async function shootPhoto(s,after){
       const cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
       cx.drawImage(vid,0,0,cv.width,cv.height);
       stop();cl();
-      cv.toBlob(async b=>{if(!b)return;try{await addFiles(s,[new File([b],'photo-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.jpg',{type:'image/jpeg'})]);toast('تمت إضافة الصورة')}catch(e){toast('تعذر الحفظ')}(after||(()=>{}))()},'image/jpeg',0.92);
+      cv.toBlob(async b=>{if(!b)return;try{await addFiles(s,[new File([b],'photo-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.jpg',{type:'image/jpeg'})]);toast('تمت إضافة الصورة')}catch(e){toast('تعذر حفظ الصورة: '+whyMsg(e))}(after||(()=>{}))()},'image/jpeg',0.92);
     }},'التقط الصورة'),
     h('button',{class:'sec',onclick:()=>{stop();cl()}},'إلغاء')],()=>{try{stop()}catch(e){}});
 }
@@ -2028,11 +2064,14 @@ function selfieCam(){
     const stop=()=>{try{stream.getTracks().forEach(t=>t.stop())}catch(e){}};
     const close=modal('صوّر نفسك',[vid],close=>[
       h('button',{onclick:()=>{
+        /* v2.7.23: كاميرا لسه بتفتح أو صورة فاضية = رسالة، مش سكوت */
+        if(!vid.videoWidth||!vid.videoHeight){toast('الكاميرا لسه بتفتح — استنى ثانية وجرّب تاني.');return}
         const cv=document.createElement('canvas');
-        const w=Math.min(720,vid.videoWidth||720),sc=w/(vid.videoWidth||720);
-        cv.width=w;cv.height=Math.round((vid.videoHeight||720)*sc);
+        const w=Math.min(720,vid.videoWidth),sc=w/vid.videoWidth;
+        cv.width=w;cv.height=Math.round(vid.videoHeight*sc);
         cv.getContext('2d').drawImage(vid,0,0,cv.width,cv.height);
-        stop();close();cv.toBlob(b=>fin(b),'image/jpeg',0.72)}},'التقط الصورة'),
+        stop();close();
+        cv.toBlob(b=>{if(!b||!b.size){toast('الصورة ما اتصورتش — هنفتح كاميرا التليفون بدلها.');fin(undefined);return}fin(b)},'image/jpeg',0.72)}},'التقط الصورة'),
       h('button',{class:'sec',onclick:()=>{stop();close();fin(null)}},'إلغاء')],()=>{try{stop()}catch(e){};fin(null)});
   })}
 async function doPunch(kind,btn){
@@ -2079,15 +2118,26 @@ async function doPunch(kind,btn){
   const d=distM(g.lat,g.lng,home.lat,home.lng);
   if(d>rad){toast('مرفوض: أنت بعيد عن «'+s.label+'» بحوالي '+Math.round(d)+' متر. البصمة بتتحسب جوه '+rad+' متر بس.');back();return}
   btn.textContent='صوّر نفسك';
+  /* v2.7.23: كل خطوة ليها مهلة — مفيش await بيعلّق الشاشة على «بنحفظ…» للأبد */
+  const withT=(pr,ms,label)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error(label+' خد وقت طويل'),{code:'timeout'})),ms))]);
+  let finished=false;
   const finish=async file=>{
+    if(finished)return;finished=true;
     btn.textContent='بنحفظ…';
     const now=Date.now();
     const p={id:'P'+uid().slice(0,8),siteId:s.id,kind,at:now,devAt:now,devId:S.devid||'',lat:g.lat,lng:g.lng,acc:g.acc,dist:Math.round(d),radius:rad,by:by,techCode:techCode,note:''};
-    try{await keepPunch(p,{queued:true,verified:false})}catch(e){}
+    let photoNote='';
+    try{await withT(keepPunch(p,{queued:true,verified:false}),6000,'حفظ البصمة على التليفون')}catch(e){}
     try{let b64s=null;
-      if(file){await addPunchPhoto(p.id,file);const fs=await dbFiles(p.id);if(fs[0])b64s=await b64(fs[0].blob)}
+      if(file){
+        try{
+          await withT(addPunchPhoto(p.id,file),15000,'ضغط الصورة');
+          const fs=await withT(dbFiles(p.id),8000,'قراءة الصورة');
+          if(fs&&fs[0])b64s=await withT(b64(fs[0].blob),15000,'تجهيز الصورة');
+        }catch(e){photoNote=' · من غير الصورة: '+whyMsg(e)}
+      }
       p.photo64=b64s;
-      const out=await savePunch(p);
+      const out=await withT(savePunch(p),60000,'إرسال البصمة');
       if(out.error){
         toast(out.error==='badcode'?'كود الفني غلط. اتأكد من الكود وجرب تاني.'
           :out.error==='badname'?'الاسم مش مطابق للكود. اكتب الاسم زي ما هو مسجل عند المدير.'
@@ -2101,20 +2151,28 @@ async function doPunch(kind,btn){
           :'مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت ويتأكد من الكود.');
         back();return}
       const rec=out.rec;
-      toast(out.queued?'تم تسجيل البصمة، وهتوصل للمدير لوحدها.':
-        (kind==='out'?'تم تسجيل الانصراف':'تم تسجيل الحضور')+' · '+PSTAT[statOf(rec)]+' · وقت السيرفر '+rec.cairo);
+      toast((out.queued?'تم تسجيل البصمة على التليفون، وهتوصل للمدير لوحدها.':
+        (kind==='out'?'تم تسجيل الانصراف':'تم تسجيل الحضور')+' · '+PSTAT[statOf(rec)]+' · وقت السيرفر '+rec.cairo)+photoNote);
       render()}
-    catch(e){toast('تعذر الحفظ: '+e.message);back()}
+    catch(e){
+      /* v2.7.23: البصمة بتفضل على التليفون، والسبب بيظهر، والزرار بيرجع */
+      try{await keepPunch(p,{queued:true,verified:false})}catch(e2){}
+      toast('اتحفظت البصمة على التليفون، بس ماقدرتش أبعتها: '+whyMsg(e)+' — هتتبعت لوحدها أول ما النت يرجع.');
+      try{render()}catch(e3){}
+    }
+    finally{back()}
   };
   const shot=await selfieCam();
-  if(shot===null){back();return}
+  if(shot===null){toast('الصورة ما اتاخدتش — جرّب تاني.');back();return}
   if(shot!==undefined){await finish(shot);return}
-  /* جهاز قديم من غير كاميرا داخل التطبيق: كاميرا النظام الأمامية بس */
+  /* جهاز قديم من غير كاميرا داخل التطبيق: كاميرا النظام */
   const inp=h('input',{type:'file',accept:'image/*',capture:'user',style:'display:none'});
   inp.onchange=()=>finish(inp.files[0]||null);
   document.body.append(inp);inp.click();
   setTimeout(()=>{try{inp.remove()}catch(e){}},180000);
-  setTimeout(()=>{if(btn.isConnected)back()},600)}
+  /* v2.7.23: مفيش تصفير للزرار والكاميرا مفتوحة — كان بيخلي البصمة تضيع في السكوت */
+  setTimeout(()=>{if(!finished&&btn.isConnected){toast('لو الكاميرا ما فتحتش، اضغط «صوّر نفسك» تاني.');back()}},120000);
+}
 function editPunch(p){
   const stt=h('select',{},[['auto','تلقائي ('+PSTAT[punchStatus(p.kind,p.cairo)]+')'],['ontime',PSTAT.ontime],['late',PSTAT.late],['early',PSTAT.early],['ok',PSTAT.ok]]
     .map(([v,l])=>h('option',{value:v,selected:(p.manual?(p.status||'ok'):'auto')===v},l)));
@@ -2237,7 +2295,7 @@ function renderPunch(){
         if(!await ask('فك ربط التليفون ده عن '+(b.by||('كود '+b.code))+'؟','فك الربط'))return;
         try{const r=await gcall({action:'punch-release',dev:b.dev,code:b.code},30000);
           if(r&&r.ok){toast('تم فك الربط. التليفون ده يقدر يبصم بأي كود تاني.');drawBinds()}
-          else toast('مش قادر أفك الربط')}catch(e){toast('مش قادر أفك الربط')}}},'فك الربط')))));
+          else toast('مش قادر أفك الربط: '+whyMsg((r&&r.error)||''))}catch(e){toast('مش قادر أفك الربط: '+whyMsg(e))}}},'فك الربط')))));
   };
   const bindCard=h('div',{class:'card'},h('h3',{},'أجهزة الفنيين'),
     bindBox,
@@ -2356,7 +2414,7 @@ function renderTechs(){
         if(!t&&!email){toast('اكتب إيميل الفني — عليه هيوصله الكود');return}
         st.textContent='بنحفظ…';
         try{const r=await gcall({action:'tech-add',name:name,code:code,email:email},30000);
-          if(!r||!r.ok)throw new Error((r&&r.error==='badcode')?'الكود ٣ أرقام بس':(r&&r.error==='badname')?'اكتب اسم الفني':(r&&r.error==='bademail')?'الإيميل مش صح':(r&&r.error==='emailused')?'الإيميل ده مسجل لفني تاني':(r&&r.error==='needemail')?'اكتب إيميل الفني':(r&&r.error)||'');
+          if(!r||!r.ok)throw new Error((r&&r.error==='badcode')?'الكود ٣ أرقام بس':(r&&r.error==='badname')?'اكتب اسم الفني':(r&&r.error==='bademail')?'الإيميل مش صح':(r&&r.error==='emailused')?('الإيميل ده مسجل عند فني شغال تاني'+(r.who?' («'+r.who+'» كود '+r.code+')':'')+' — احذفه الأول أو استخدم إيميل تاني'):(r&&r.error==='needemail')?'اكتب إيميل الفني':(r&&r.error)||'');
           list=(r.techs||[]).slice();st.textContent='';close();draw();toast('تم حفظ '+name)}
         catch(e){st.textContent='تعذر الحفظ: '+((e&&e.message)||'')}}},'حفظ'),
       h('button',{class:'sec',onclick:close},'إلغاء')])};
