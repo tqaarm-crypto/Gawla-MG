@@ -202,7 +202,7 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.18';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.19';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -873,6 +873,55 @@ function programLinkSheet(){
     h('button',{onclick:share},'مشاركة'),
     h('button',{class:'sec',onclick:copy},'نسخ'),
     h('button',{class:'sec',onclick:close},'إغلاق')]);
+}
+
+/* v2.7.33: النشر على الاستضافة من جوّه البرنامج — زرار واحد وتوكن محفوظ في السكريبت */
+function deployCard(){
+  const st=h('p',{class:'status'},'');
+  const info=h('p',{class:'muted'},'بنجيب حالة النشر…');
+  const out=h('div');
+  let running=false;
+  const btn=h('button',{onclick:()=>run()},'نشر النسخة / تحديث اللينك');
+  const show=(ok,txt)=>{
+    out.replaceChildren();
+    if(ok){
+      const box=h('div',{class:'card',style:'margin:10px 0 0;word-break:break-all;direction:ltr;text-align:left;font-size:14px;line-height:1.7;user-select:text'},txt.url);
+      out.append(box,h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{const okc=await copyTxt(txt.url);toast(okc?'اتنسخ لينك البرنامج':'مش قادر أنسخ — حدد النص وانسخه بنفسك')}},'نسخ اللينك')));
+    }
+  };
+  const loadInfo=async()=>{
+    try{
+      const r=await gcall({action:'deploy-info'},20000);
+      if(!r||!r.ok)throw new Error((r&&r.error)||'');
+      info.textContent='مكان النشر: '+r.domain+(r.hasToken?' · التوكن متسجل':' · مفيش توكن نشر متسجل');
+      if(!r.hasToken)info.textContent+=' — لازم يتسجل في إعدادات السكريبت (SURGE_TOKEN).';
+    }catch(e){info.textContent='مش قادر أجيب حالة النشر: '+whyMsg(e)}
+  };
+  const run=async()=>{
+    if(running)return;running=true;
+    const old=btn.textContent;btn.disabled=true;btn.textContent='بننشر…';st.textContent='بنرفع النسخة على الاستضافة…';
+    try{
+      const r=await gcall({action:'deploy-site'},120000);
+      if(r&&r.ok){
+        st.textContent='اتنشرت · نسخة '+(r.ver||'')+' · '+r.files+' ملف';
+        toast('اتنشرت على '+r.domain);
+        show(true,{url:r.url});
+      }else{
+        const e=(r&&r.error)||'';
+        st.textContent=e==='notoken'?'مفيش توكن نشر متسجل. حدّده في إعدادات السكريبت (SURGE_TOKEN) وارجع جرّب.'
+          :e==='badtoken'?'الاستضافة رفضت التوكن ('+((r&&r.status)||401)+'). جدّد التوكن وحطه في SURGE_TOKEN.'
+          :e==='nosrc'?'مش قادر أجيب ملفات النسخة من المصدر: '+((r&&r.src)||'')
+          :e==='net'?('مش قادر أوصل للاستضافة: '+((r&&r.why)||''))
+          :('الاستضافة رفضت النشر ('+((r&&r.status)||'')+')'+((r&&r.why)?': '+r.why:''));
+      }
+    }catch(e){st.textContent='تعذر النشر: '+whyMsg(e)}
+    finally{running=false;btn.disabled=false;btn.textContent=old}
+  };
+  loadInfo();
+  return h('div',{class:'card'},h('h3',{},'اللينكات والنشر'),
+    h('p',{class:'muted'},'اللينك اللي بتوزّعه على العملاء، وزرار ينشر النسخة الحالية على الاستضافة من غير ما تفتح أي موقع.'),
+    h('div',{class:'row'},h('button',{class:'sec',onclick:()=>programLinkSheet()},'لينك البرنامج'),h('button',{class:'sec',onclick:()=>techLinkSheet()},'لينك الفنيين')),
+    btn,st,out,info);
 }
 
 /* v3.4.3: لينك الفنيين — رسالة جاهزة للمدير يبعتها للفني */
@@ -2632,6 +2681,7 @@ function renderMore(){
   navigator.storage?.estimate?.().then(e=>{usage.textContent=`المساحة المستخدمة: ${fmtSize(e.usage||0)} من ${fmtSize(e.quota||0)}`});
   const arch=S.sites.filter(s=>s.archived);
   return h('div',{},h('h2',{},'المزيد'),themeCard(),driveCard(),serverCard(),pushCard(),
+    S.role==='manager'?deployCard():null,
     S.role==='manager'?h('div',{class:'card'},h('h3',{},'إدارة الفنيين'),
       h('p',{class:'muted'},'الفنيين بيتضافوا من هنا: الاسم، الكود (٣ أرقام)، والإيميل. الفني بيكتب إيميله في التطبيق، ويجيله كود ٦ أرقام عليه، ويدخل بيه — مفيش باسورد. وتقدر توقف فني أو تفك القفل بتاعه من نفس الشاشة.'),
       h('div',{class:'row'},h('button',{onclick:()=>go('techs')},ico('plus'),'إدارة الفنيين'))):null,
@@ -2642,8 +2692,6 @@ function renderMore(){
       h('label',{for:'nm2'},'الاسم (اختياري)'),h('input',{id:'nm2',value:S.name,onchange:async e=>{S.name=e.target.value.trim();await dbPut('kv',S.name,'name')}}),
       h('label',{for:'cmp'},h('input',{id:'cmp',type:'checkbox',checked:S.compress,style:'display:inline-block;width:auto;margin-inline-end:8px',onchange:async e=>{S.compress=e.target.checked;await dbPut('kv',S.compress,'compress')}}),'تصغير الصور تلقائيًا'),
       h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{const ok=await navigator.storage?.persist?.();toast(ok?'التخزين محمي من المسح التلقائي':'المتصفح لم يمنح الحماية. ثبّت التطبيق على الشاشة الرئيسية.')}},'حماية التخزين'),
-S.role==='manager'?h('button',{class:'sec',onclick:techLinkSheet},'لينك الفنيين'):null,
-    S.role==='manager'?h('button',{class:'sec',onclick:programLinkSheet},'لينك البرنامج'):null,
     S.role==='manager'?h('button',{class:'sec',onclick:async()=>{await dbPut('kv','tech','role');S.role='tech';S.tab='home';go('home')}},'الرجوع لوضع الفني'):null,
     S.tch?h('button',{class:'sec',onclick:()=>techSignOut('اتقفل الدخول. سجّل تاني لما تحب.')},'تسجيل خروج الفني ('+(S.tch.name||'')+')'):h('button',{class:'sec',onclick:()=>techGate()},'تسجيل الدخول')),usage),
     arch.length&&S.role==='manager'?h('div',{class:'card'},h('h3',{},'المواقع المؤرشفة'),...arch.map(s=>h('div',{class:'row'},h('span',{style:'flex:2 1 160px'},s.label),h('button',{class:'sec',onclick:async()=>{const rec={...(S.custom.find(c=>c.id===s.id)||{id:s.id}),archived:false};await saveSite(rec);render()}},'استرجاع')))):null,
