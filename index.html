@@ -197,7 +197,7 @@ select option{background:var(--surf);color:var(--tx)}
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.6';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.7';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -446,10 +446,10 @@ function summaryText(v){
 /* ---------- files ---------- */
 async function compressImage(file){
   if(!S.compress||!file.type.startsWith('image/')||file.type==='image/gif')return file;
-  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const sc=Math.min(1,1920/Math.max(bmp.width,bmp.height));
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const sc=Math.min(1,2048/Math.max(bmp.width,bmp.height));
     if(sc===1&&file.size<1.5e6){bmp.close&&bmp.close();return file}
     const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();
-    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
     if(b&&b.size<file.size)return new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'})}catch(e){}
   return file}
 
@@ -472,12 +472,24 @@ function upBps(){return _spd>0?_spd:DEF_UP_BPS}
 function upText(size){return fmtSpan((size||0)/Math.max(20000,upBps()))}
 const COMP_BIG=120*1024*1024; /* فوق كده ننبه الفني إن الفيديو كبير */
 const compJobs=new Map(); let filesRefresh=null; const resumeSaid=new Set();
+/* v2.7.21: MP4 الأول لو الجهاز بيدعمه فعلاً — بيفتح في كل المشغلات وليه مدة صحيحة.
+   WebM بديل، ومش بنسمّي الملف .webm وهو MP4 زي الأول. */
+const REC_MP4='video/mp4;codecs=avc1.42E01E,mp4a.40.2';
+function recMime(){
+  const L=[REC_MP4,'video/mp4','video/webm;codecs=vp8,opus','video/webm;codecs=h264,opus','video/webm'];
+  return L.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+}
 function compSupported(){
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return null;
-  /* v2.7.7: VP8 الأول للضغط — انكودر h264 جوه كروم مابيوصلش للجودة المطلوبة */
-  const L=['video/webm;codecs=vp8,opus','video/webm;codecs=h264,opus','video/webm'];
-  return L.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||null;
+  return recMime()||null;
 }
+/* v2.7.21: الملف بيتفتح فعلاً؟ (حاوية سليمة وفيه مسار فيديو) */
+function playable(file){return new Promise(res=>{let u=null,v=null,tm=null,done=false;
+  const fin=ok=>{if(done)return;done=true;if(tm)clearTimeout(tm);try{v&&(v.removeAttribute('src'),v.load&&v.load())}catch(e){}try{u&&URL.revokeObjectURL(u)}catch(e){}res(!!ok)};
+  try{u=URL.createObjectURL(file);v=document.createElement('video');v.preload='metadata';v.muted=true;
+    v.onloadedmetadata=()=>fin(!!(v.videoWidth>0));
+    v.onerror=()=>fin(false);
+    v.src=u;tm=setTimeout(()=>fin(false),8000)}catch(e){fin(false)}})}
 function vMeta(file){return new Promise(res=>{const u=URL.createObjectURL(file),v=document.createElement('video');let tm=null;
   const fin=o=>{if(tm)clearTimeout(tm);tm=null;res(Object.assign({u,dur:0,w:0,h:0},o))};
   tm=setTimeout(()=>fin({}),8000);v.preload='metadata';v.muted=true;v.src=u;
@@ -504,7 +516,7 @@ function compLine(f){
 function paintComp(id){const j=compJobs.get(id);if(!j)return;const el=document.querySelector('[data-comp="'+id+'"]');
   if(el)el.textContent=compText(j)}
 async function compressVideo(file,dur,onProg){
-  const mt=compSupported(); if(!mt)throw new Error('unsupported');
+  const mt=compSupported(); if(!mt)throw new Error('unsupported'); /* v2.7.21: MP4 لو مدعوم */
   const url=URL.createObjectURL(file);
   const v=document.createElement('video');v.src=url;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
   v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
@@ -563,13 +575,22 @@ async function startCompress(rec,file){
   job.p=(async()=>{
     try{
       const r=await compressVideo(file,dur,p=>{job.pct=p;paintComp(rec.id)});
-      const out=Object.assign({},rec,{blob:r.blob,size:r.blob.size,type:(r.mime||rec.type||'').split(';')[0]||rec.type,
-        name:String(rec.name||'video').replace(/\.\w+$/,'')+'.webm',
+      /* v2.7.21: اسم الملف من نوعه الحقيقي، ولو الناتج مش بيتفتح أو مش أصغر من الأصل
+         بنسيب الأصل زي ما هو — أحسن من فيديو مكسور */
+      const mt2=String(r.mime||rec.type||'video/webm').split(';')[0];
+      const ext=mt2.indexOf('mp4')>=0?'mp4':'webm';
+      const outName=String(rec.name||'video').replace(/\.\w+$/,'')+'.'+ext;
+      const okOut=(r.blob&&r.blob.size<file.size)?await playable(new File([r.blob],outName,{type:mt2})):false;
+      if(!okOut){await dbPut('blobs',Object.assign({},rec,{pending:0,compFail:1}))}
+      else{
+      const out=Object.assign({},rec,{blob:r.blob,size:r.blob.size,type:mt2,
+        name:outName,
         compressed:1,origSize:file.size,pending:0,compFail:0,compSkip:0,vw:r.w,vh:r.h,
         vkbps:Math.round(r.blob.size*8/Math.max(1,dur)/1000)});
       await dbPut('blobs',out);
       const v=S.visits.find(x=>x.id===rec.visitId);
       if(v){const fs=await dbFiles(v.id);v.fileCount=fs.length;v.bytes=fs.reduce((a,x)=>a+x.size,0);await saveVisit(v)}
+      }
     }catch(e){
       try{await dbPut('blobs',Object.assign({},rec,{pending:0,compFail:1}))}catch(e2){}
     }finally{
@@ -820,7 +841,7 @@ function techGate(msg){
         :r&&r.error==='bademail'?'الإيميل مش صح.'
         :r&&r.error==='wait'?('استنى '+(r.wait||60)+' ثانية قبل ما تبعت كود تاني.')
         :r&&r.error==='locked'?('محاولات كتير غلط. استنى '+(r.wait||15)+' دقيقة وجرب تاني.')
-        :r&&r.error==='nomail'?'مش قادر أبعت الإيميل دلوقتي. كلم المدير.'
+        :r&&r.error==='nomail'?(r.why==='quota'?'حصة إرسال الإيميل اليومية خلصت على حساب المدير. كلمه يبعتلك كود دخول بطريقة تانية.':'مش قادر أبعت الإيميل دلوقتي. المدير يشوف السبب بالتفصيل من «تشخيص الإيميل» في إدارة الفنيين.')
         :r&&r.error==='busy'?'السيرفر مشغول دلوقتي. جرب بعد دقيقة.'
         :'مش قادر أبعت الكود. جرب تاني.';
     }catch(e){st.textContent='مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.'}
@@ -1315,7 +1336,7 @@ async function recVideo(s,done){
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},aspectRatio:{ideal:16/9},frameRate:{ideal:24}},audio:{channelCount:1,sampleRate:48000,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('الكاميرا أو الميكروفون غير متاحين (الإذن؟)');return}
   const vid=h('video',{autoplay:true,muted:true,playsinline:true,style:'width:100%;border-radius:12px;background:#000;max-height:50vh'});vid.srcObject=stream;
   const vs=(stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].getSettings&&stream.getVideoTracks()[0].getSettings())||{};const W=vs.width||1280,H=vs.height||720,F=Math.round(vs.frameRate||24);const VB=Math.max(1500000,Math.min(2500000,Math.round(W*H*F*0.08)));
-  const mt=['video/webm;codecs=h264,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  const mt=recMime(); /* v2.7.21: MP4 الأول لو الجهاز بيدعمه */
   const st=h('p',{class:'status'},`جاهز · \u2066${W}×${H}\u2069 · ${F} إطار/ث · ${(VB/1e6).toFixed(1)} ميجابت`);let rec=null,chunks=[],tick=null,t0=0;
   const ov=h('div',{class:'ov'});const end=()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());S.rec=null;ov.remove()};
   const bStart=h('button',{onclick:()=>{
@@ -1323,6 +1344,8 @@ async function recVideo(s,done){
     rec=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:VB,audioBitsPerSecond:96000});chunks=[];
     rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
     rec.onstop=async()=>{try{rec.__wl&&rec.__wl.release()}catch(e){}const type=(rec.mimeType||mt||'video/webm').split(';')[0];const f=new File([new Blob(chunks,{type})],`video-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.${type.includes('mp4')?'mp4':'webm'}`,{type});end();
+      /* v2.7.21: لو التسجيل طلع مش سليم، بنرجع لكاميرا التليفون الأصلية بدل ما نحفظ ملف مكسور */
+      if(!await playable(f)){toast('التسجيل طلع مش سليم — بنفتح كاميرا التليفون');try{pickInput(s,'video/*',true,done)}catch(e){}return}
       const secs=Math.max(0.5,(Date.now()-t0)/1000);const vkbps=Math.round(f.size*8/secs/1000);
       try{await addFiles(s,[f],{vw:W,vh:H,vfps:F,vkbps:vkbps});toast(`تم حفظ الفيديو (${fmtSize(f.size)}) · \u2066${W}×${H}\u2069 · ${vkbps} كيلوبت/ث`)}catch(e){toast('تعذر الحفظ')}done()};
     S.rec=rec;rec.start(1000);t0=Date.now();try{navigator.wakeLock?.request('screen').then(w=>{rec.__wl=w}).catch(()=>{})}catch(e){};bStart.textContent='إيقاف وحفظ';
@@ -1531,20 +1554,20 @@ function renderSite(){
   /* gps */
   const gpsInfo=h('p',{class:'muted'}),gpsSt=h('p',{class:'status'});
   const drawGeo=()=>{const g=S.geo[s.id];gpsInfo.replaceChildren(g?h('span',{},`محفوظ: `,h('bdi',{dir:'ltr'},`${g.lat.toFixed(6)}, ${g.lng.toFixed(6)}`),` · دقة ${g.acc} متر · ${fmtDate(g.at)}`):'لم يُحفظ موقع جغرافي.')};
-  let watch=null;
-  const stopGps=async(save)=>{if(!watch)return;navigator.geolocation.clearWatch(watch.id);clearTimeout(watch.t);const b=watch.best;watch=null;btnGps.textContent='حفظ مكاني الحالي';
-    if(save&&b){const rec={siteId:s.id,...b};await dbPut('geo',rec);S.geo[s.id]=rec;
-      if(S.role==='manager'){const cur=site(s.id)||s;await saveSite({...cur,geo:{lat:b.lat,lng:b.lng,acc:b.acc,at:b.at}})}
-      else{try{await gcall({action:'geo-put',siteId:s.id,lat:b.lat,lng:b.lng,acc:b.acc},30000)}catch(e){}}
-      gpsSt.textContent=`تم الحفظ بدقة ${b.acc} متر.`;drawGeo()}else if(save)gpsSt.textContent='لم نلتقط إشارة. اطلع مكان مفتوح وجرب تاني.'};
-  const btnGps=h('button',{onclick:()=>{
-    if(watch){stopGps(true);return}
+  const btnGps=h('button',{onclick:async()=>{
     if(!navigator.geolocation){toast('الجهاز لا يدعم تحديد الموقع');return}
-    gpsSt.textContent='جاري التقاط الإشارة...';btnGps.textContent='إيقاف وحفظ الأفضل';
-    watch={best:null};
-    watch.id=navigator.geolocation.watchPosition(p=>{const c={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),at:Date.now()};if(!watch)return;if(!watch.best||c.acc<watch.best.acc)watch.best=c;gpsSt.textContent=`الدقة الحالية ${c.acc} متر`;if(c.acc<=12)stopGps(true)},
-      err=>{gpsSt.textContent=err.code===1?'الإذن مرفوض. فعّل الموقع للتطبيق من إعدادات المتصفح.':'تعذر التقاط الموقع، جرب مكان مفتوح.';if(watch){clearTimeout(watch.t);navigator.geolocation.clearWatch(watch.id);watch=null;btnGps.textContent='حفظ مكاني الحالي'}},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
-    watch.t=setTimeout(()=>stopGps(true),30000)}},'حفظ مكاني الحالي');
+    if(btnGps.disabled)return;
+    btnGps.disabled=true;const old=btnGps.textContent;btnGps.textContent='بنجيب الموقع…';
+    gpsSt.textContent='جاري التقاط الإشارة...';
+    const g=await geoBest(c=>{gpsSt.textContent='الدقة الحالية '+c.acc+' متر'});
+    btnGps.disabled=false;btnGps.textContent=old||'حفظ مكاني الحالي';
+    if(!g||g.err){gpsSt.textContent=geoMsg(g&&g.err);return}
+    const b={lat:g.lat,lng:g.lng,acc:g.acc,at:Date.now()};
+    const rec={siteId:s.id,...b};await dbPut('geo',rec);S.geo[s.id]=rec;
+    if(S.role==='manager'){const cur=site(s.id)||s;await saveSite({...cur,geo:{lat:b.lat,lng:b.lng,acc:b.acc,at:b.at}})}
+    else{try{await gcall({action:'geo-put',siteId:s.id,lat:b.lat,lng:b.lng,acc:b.acc},30000)}catch(e){}}
+    gpsSt.textContent='تم الحفظ بدقة '+b.acc+' متر.';drawGeo()
+  }},'حفظ مكاني الحالي');
   const btnMap=h('button',{class:'sec',onclick:()=>{const g=S.geo[s.id];if(!g){toast('احفظ الموقع الأول');return}window.open(mapLink(g),'_blank')}},'فتح الخريطة');
   /* v2.9.0: اختيار موقع الموقع من الخريطة يدويًا، من غير ما المدير يكون واقف فيه */
   const btnPick=h('button',{class:'sec',onclick:async()=>{
@@ -1843,22 +1866,25 @@ async function syncPunches(){
       if(S.view==='punch'&&S.punch.length!==before)render()}
   }catch(e){}}
 /* v2.7.16: قراءة الموقع بترجع سبب واضح بدل null، وبتفضل تحسّن الدقة لحد ١٥ ثانية */
-function punchGeo(){return new Promise(res=>{
+/* v2.7.21: قراءة موقع واحدة لكل الشاشات — نفس الطريقة للمدير والفني.
+   بنستنى لحد ٣٠ ثانية، بناخد أحسن قراءة، وبنعرض الدقة أول بأول، ومنرفضش عشان الدقة. */
+function geoBest(onTick){return new Promise(res=>{
   if(!navigator.geolocation)return res({err:'unsupported'});
   if(window.isSecureContext===false)return res({err:'insecure'});
-  let done=false,best=null,wid=null;
-  function fin(v){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);
-    try{if(wid!=null)navigator.geolocation.clearWatch(wid)}catch(e){}res(v)}
-  const t1=setTimeout(()=>fin(best||{err:'timeout'}),9000);
-  const t2=setTimeout(()=>fin(best||{err:'timeout'}),16000);
+  let done=false,best=null,wid=null,t1=null;
+  const fin=v=>{if(done)return;done=true;clearTimeout(t1);try{if(wid!=null)navigator.geolocation.clearWatch(wid)}catch(e){}res(v)};
   const take=p=>{const c={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)};
-    if(!best||c.acc<best.acc)best=c;if(c.acc<=35)fin(c)};
-  const bad=e=>{if(best)return fin(best);if(e&&e.code===1)return fin({err:'perm'});if(e&&e.code===2)return fin({err:'unavail'})};
+    if(!best||c.acc<best.acc)best=c;
+    try{onTick&&onTick(c)}catch(e){}
+    if(c.acc<=20)fin(c)};
+  const bad=e=>{if(best)return;if(e&&e.code===1)fin({err:'perm'})};
+  t1=setTimeout(()=>fin(best||{err:'timeout'}),30000);
   try{
-    navigator.geolocation.getCurrentPosition(take,bad,{enableHighAccuracy:true,maximumAge:0,timeout:15000});
-    wid=navigator.geolocation.watchPosition(take,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+    navigator.geolocation.getCurrentPosition(take,bad,{enableHighAccuracy:true,maximumAge:0,timeout:28000});
+    wid=navigator.geolocation.watchPosition(take,bad,{enableHighAccuracy:true,maximumAge:0,timeout:28000});
   }catch(e){fin({err:'unavail'})}
 })}
+function punchGeo(onTick){return geoBest(onTick)}
 /* v2.7.16: رسالة عربية لكل سبب رفض للموقع */
 /* v2.7.16: رسالة «بصمت خلاص» — بتفرق بين الفني نفسه والتليفون */
 function alreadyMsg(o){
@@ -1873,7 +1899,7 @@ function geoMsg(err){
     :err==='insecure'?'الصفحة مش مفتوحة على https، فالتليفون مش هيسمح بالموقع.'
     :err==='unavail'?'خدمة الموقع في التليفون مقفولة. افتح GPS وجرب تاني.'
     :err==='unsupported'?'التليفون ده مش بيدعم تحديد الموقع من المتصفح.'
-    :'مش قادر أحدد موقعك. اطلع مكان مفتوح، استنى ثانية، وجرب تاني.';
+    :'مفيش إشارة موقع خالص. اتأكد إن GPS مفتوح، وافتح مكان مفتوح، واستنى ثانية وجرب تاني.';
 }
 async function addPunchPhoto(pid,file){
   const f=await compressImage(file);
@@ -1887,11 +1913,13 @@ function pickInput(s,accept,capture,after){
   document.body.append(i);i.click();setTimeout(()=>i.remove(),60000);
 }
 /* كاميرا جوه التطبيق: بنجربها الأول، ولو مش متاحة (أو الإذن مرفوض) بنرجع لاختيار الملفات */
+/* v2.7.21: من غير طلب دقة الكاميرا بترجع 640×480 — ودي كانت أسباب البكسلة */
+function __camVC(){return {facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}}
 function camProbe(audio){
   return new Promise(res=>{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return res(null);
     let done=false;const fin=v=>{if(!done){done=true;res(v)}};
-    Promise.race([navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:!!audio}),
+    Promise.race([navigator.mediaDevices.getUserMedia({video:__camVC(),audio:!!audio}),
       new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('t'),{name:'TimeoutError'})),8000))])
       .then(st=>fin(st)).catch(()=>fin(null));
   });
@@ -1905,11 +1933,13 @@ async function shootPhoto(s,after){
   modal('تصوير الموقع',[vid],cl=>[
     h('button',{onclick:()=>{
       const cv=document.createElement('canvas');
-      const w=Math.min(1280,vid.videoWidth||1280),sc=w/(vid.videoWidth||1280);
-      cv.width=w;cv.height=Math.round((vid.videoHeight||720)*sc);
-      cv.getContext('2d').drawImage(vid,0,0,cv.width,cv.height);
+      /* v2.7.21: أكبر دقة الكاميرا بتديها، وبحد ٢٥٦٠ بكسل، وجودة ٠.٩٢ */
+      const SW=vid.videoWidth||1920,SH=vid.videoHeight||1080,sc=Math.min(1,2560/Math.max(SW,SH));
+      cv.width=Math.round(SW*sc);cv.height=Math.round(SH*sc);
+      const cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+      cx.drawImage(vid,0,0,cv.width,cv.height);
       stop();cl();
-      cv.toBlob(async b=>{if(!b)return;try{await addFiles(s,[new File([b],'photo-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.jpg',{type:'image/jpeg'})]);toast('تمت إضافة الصورة')}catch(e){toast('تعذر الحفظ')}(after||(()=>{}))()},'image/jpeg',0.8);
+      cv.toBlob(async b=>{if(!b)return;try{await addFiles(s,[new File([b],'photo-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.jpg',{type:'image/jpeg'})]);toast('تمت إضافة الصورة')}catch(e){toast('تعذر الحفظ')}(after||(()=>{}))()},'image/jpeg',0.92);
     }},'التقط الصورة'),
     h('button',{class:'sec',onclick:()=>{stop();cl()}},'إلغاء')],()=>{try{stop()}catch(e){}});
 }
@@ -1975,10 +2005,11 @@ async function doPunch(kind,btn){
     }catch(e){toast('مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت.');back();return}
   }
   btn.textContent='بنجيب الموقع…';
-  const g=await punchGeo();
+  const g=await punchGeo(c=>{btn.textContent='بنجيب الموقع… دقة '+c.acc+' متر'});
   /* الموقع شرط، مش تسجيل: لازم تكون جوه نطاق الموقع نفسه */
   if(!g||g.err){toast(geoMsg(g&&g.err));back();return}
-  if(g.acc>75){toast('مرفوض: إشارة الموقع ضعيفة (دقة '+g.acc+' متر). اطلع مكان مفتوح واستنى ثانية وجرب تاني.');back();return}
+  /* v2.7.21: مفيش رفض بسبب الدقة — السيرفر بيحكم بالمسافة. الدقة الضعيفة بتتنبّه بس */
+  if(g.acc>150)toast('إشارة الموقع ضعيفة (دقة '+g.acc+' متر) — لو اترفضت، استنى ثانية في مكان مفتوح وجرب تاني.');
   const home=pcfg().lat!=null?{lat:pcfg().lat,lng:pcfg().lng}:null;
   if(!home){toast('مكان البصمة الأساسي لسه مش متسجل. المدير يسجله من شاشة بصمة الأول.');back();return}
   const rad=Number(pcfg().radius)||PCFG_DEF.radius;
@@ -2195,16 +2226,14 @@ function renderPunch(){
 function renderTechs(){
   const box=h('div'),st=h('p',{class:'status'});
   let list=[];
-  const draw=()=>{box.replaceChildren(...(list.length?list.map(t=>h('div',{class:'punchrow'},
-      h('div',{class:'ptop'},h('b',{},t.name),h('span',{class:'chip'},t.code),
-        t.active===false?h('span',{class:'chip warn'},'موقوف'):null,
-        t.firstAt?h('span',{class:'chip'},'دخل'):h('span',{class:'chip warn'},'لسه ما دخلش')),
+  /* v2.7.21: سجل بسيط — اسم + كود + إيميل، وزرار تعديل وزراير حذف. مفيش أي كلام عن الدخول */
+  const draw=()=>{const rows=list.filter(t=>t.active!==false);
+    box.replaceChildren(...(rows.length?rows.map(t=>h('div',{class:'punchrow'},
+      h('div',{class:'ptop'},h('b',{},t.name),h('span',{class:'chip'},t.code)),
       h('div',{class:'muted'},t.email?t.email:'من غير إيميل — اضغط «تعديل» وحط إيميله'),
-      h('div',{class:'muted'},t.firstAt?('دخل أول مرة: '+fmtDate(t.firstAt)):'لسه ما دخلش ولا مرة — ابعتله إيميله وييجي يسجّل دخوله'),
       h('div',{class:'row'},
         h('button',{class:'sec',onclick:()=>editTech(t)},'تعديل'),
-        t.active!==false?h('button',{class:'bad',onclick:()=>delTech(t)},'إيقاف'):null,
-        t.email?h('button',{class:'sec',onclick:()=>unlockTech(t)},'فك القفل'):null)))
+        h('button',{class:'bad',onclick:()=>delTech(t)},'حذف'))))
     :[h('p',{class:'muted'},'مفيش فنيين لسه. اضغط «إضافة فني».')]))};
   const load=async()=>{st.textContent='بنجيب القايمة…';
     try{const r=await gcall({action:'techs-get'},30000);
@@ -2217,12 +2246,12 @@ function renderTechs(){
       list=(r.techs||next).slice();st.textContent='';draw();toast('تم حفظ الفنيين')}
     catch(e){st.textContent='تعذر الحفظ: '+((e&&e.message)||'')}};
   const delTech=async t=>{
-    if(!await ask('إيقاف '+t.name+'؟ مش هيقدر يدخل تاني، والجهاز اللي مسجل عليه هيتقفل فورًا.','إيقاف'))return;
-    st.textContent='بنوقف…';
+    if(!await ask('حذف '+t.name+'؟ مش هيقدر يدخل تاني، والجهاز اللي مسجل عليه هيتقفل فورًا. تقدر ترجّعه بنفس الكود في أي وقت.','حذف'))return;
+    st.textContent='بنحذف…';
     try{const r=await gcall({action:'tech-del',code:t.code},30000);
       if(!r||!r.ok)throw new Error((r&&r.error)||'');
-      list=(r.techs||[]).slice();st.textContent='';draw();toast('اتوقف '+t.name)}
-    catch(e){st.textContent='تعذر الإيقاف: '+((e&&e.message)||'')}};
+      list=(r.techs||[]).slice();st.textContent='';draw();toast('اتحذف '+t.name)}
+    catch(e){st.textContent='تعذر الحذف: '+((e&&e.message)||'')}};
   const unlockTech=async t=>{
     st.textContent='بنفك القفل…';
     try{const r=await gcall({action:'tech-unlock',code:t.code},30000);
@@ -2251,9 +2280,30 @@ function renderTechs(){
           list=(r.techs||[]).slice();st.textContent='';close();draw();toast('تم حفظ '+name)}
         catch(e){st.textContent='تعذر الحفظ: '+((e&&e.message)||'')}}},'حفظ'),
       h('button',{class:'sec',onclick:close},'إلغاء')])};
+  /* v2.7.21: تشخيص الإيميل — لو فني بيقول الكود مش واصل، السبب بيبان هنا */
+  const dSt=h('p',{class:'status'}),dBox=h('div');
+  const show=o=>{dBox.replaceChildren(
+    h('div',{class:'muted'},'بيتبعت من: '+(o.from||'—')),
+    h('div',{class:'muted'},'الحصة الباقية النهاردة: '+(o.quota<0?'مش معروف':o.quota)),
+    ...((o.tries||[]).slice(0,3).map(t=>h('div',{class:'muted'},(t.ok?'✔ ':'✖ ')+fmtDate(t.at)+' · '+(t.to||'')+(t.via?' · '+t.via:'')+(t.why?' · '+t.why:'')))),
+    ...((o.tries&&o.tries.length)?[]:[h('p',{class:'muted'},'مفيش محاولات مسجلة لسه.')]))};
+  const diag=async()=>{dSt.textContent='بنفحص…';
+    try{const r=await gcall({action:'mail-diag'},30000);
+      if(!r||!r.ok)throw new Error((r&&r.error)||'');
+      dSt.textContent='';show(r)}
+    catch(e){dSt.textContent='تعذر الفحص: '+((e&&e.message)||'')}};
+  const testMail=async()=>{dSt.textContent='بنبعت تجربة…';
+    try{const r=await gcall({action:'mail-test'},45000);
+      if(!r)throw new Error('');
+      dSt.textContent=r.ok?('اتبعتت تجربة على '+r.to+' — بص على صندوق الوارد والسبام.') :('فشلت: '+(r.why||r.error||''));
+      diag()}
+    catch(e){dSt.textContent='تعذر الإرسال: '+((e&&e.message)||'')}};
   load();
   return h('div',{},h('h2',{},'الفنيين'),
     h('div',{class:'card'},h('div',{class:'row'},h('button',{onclick:()=>editTech(null)},ico('plus'),'إضافة فني'),h('button',{class:'sec',onclick:load},'تحديث')),st,box),
+    h('div',{class:'card'},h('h3',{},'تشخيص الإيميل'),
+      h('p',{class:'muted'},'لو فني بيقول إن كود الدخول مش واصل، من هنا تعرف السبب الحقيقي وتجرب الإرسال على إيميلك.'),
+      dSt,dBox,h('div',{class:'row'},h('button',{class:'sec',onclick:diag},'افحص الإيميل'),h('button',{class:'sec',onclick:testMail},'ابعت تجربة عليّا'))),
     h('div',{class:'row'},h('button',{class:'sec',onclick:()=>go('punch')},'رجوع لبصمة')))}
 
 function renderSent(){
