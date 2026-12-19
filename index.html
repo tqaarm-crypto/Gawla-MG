@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#4f46e5">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <title>ملفات المواقع</title>
 <script>/* v3.2.4: المظهر بيتحدد قبل أول رسم — مفيش وميض أبيض قبل الليلي */
 try{var _tm=localStorage.getItem('sf_theme');if(_tm!=='light'&&_tm!=='dark')_tm=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-document.documentElement.setAttribute('data-theme',_tm);var _mc=document.querySelector('meta[name="theme-color"]');if(_mc)_mc.setAttribute('content',_tm==='dark'?'#0b0f17':'#ffffff')}catch(e){}</script>
+document.documentElement.setAttribute('data-theme',_tm);var _mc=document.querySelector('meta[name="theme-color"]');if(_mc)_mc.setAttribute('content',_tm==='dark'?'#0b0f17':'#4f46e5')}catch(e){}</script>
 <style>
 :root{--bg:#fff;--surf:#fff;--surf2:#f3f5fb;--line:#e5e8f1;--tx:#111827;--mute:#5b6478;--acc:#4f46e5;--acc-tx:#4f46e5;--acc-ink:#fff;--acc-soft:#eceeff;--warn:#b45309;--warn-bg:#fff4dc;--bad:#dc2626;--bad-ink:#fff;--ok:#047857;--ok-bg:#dcf8ee;--sh:0 1px 2px #1118270d,0 8px 24px #11182710;color-scheme:light;--scrim:#0009;--toast-bg:#111827;--toast-tx:#fff;--toast-line:transparent;--sh-nav:0 10px 32px #0003;--sh-float:0 6px 20px #0003;--sh-toast:0 10px 30px #0004;--hd-line:#eceef6;--sec-line:#d9deee;--site-line:#e5e8f1;--media:#000;--map:#e8eef2;--on-tint:#fff;--mark1:#4f46e5;--mark2:#7c3aed;--mark-sh:#4f46e540;--pin-bg:#fff8e1;--pin-line:#f5c451;--pin-tag-bg:#ffecb3;--pin-tag-tx:#a16207;--pin-tag-ic:#f59e0b;--em-bg:#fff1f2;--em-tx:#be123c;--em-line:#fecdd3;--emb:#e11d48;--g0:#2563eb;--gs0:#e7efff;--g1:#e11d48;--gs1:#ffe8ee;--g2:#d97706;--gs2:#fff1d6;--g3:#059669;--gs3:#dcf8ee;--t0:#2563eb;--ts0:#e7efff;--t1:#ea580c;--ts1:#ffedd5;--t2:#059669;--ts2:#dcf8ee;--t3:#7c3aed;--ts3:#f0e8ff;--tneg:#be123c;--tsneg:#ffe4e8}
 /* v3.2.4: الثيم الليلي — نفس المتغيرات بقيم غامقة، مفيش أي لون ثابت في أي مكان تاني */
@@ -193,11 +195,14 @@ select option{background:var(--surf);color:var(--tx)}
 .bsk-bar i{display:block;width:45%;height:100%;border-radius:4px;background:var(--acc);animation:bsk 1.05s ease-in-out infinite}
 .bsk-s{font-size:13px;color:var(--mute)}
 @keyframes bsk{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+/* v2.7.22: شريط الحالة — شريط رفيع بلون التطبيق تحت أيقونات النظام، فمتبقى أبيض على أبيض */
+body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:#4f46e5;z-index:9;pointer-events:none}
+[data-theme="dark"] body::before{background:#0b0f17}
 </style>
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.7';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.9';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -311,7 +316,7 @@ const THEME_KEY='sf_theme';
 function themePref(){try{const v=localStorage.getItem(THEME_KEY);return v==='light'||v==='dark'?v:'auto'}catch(e){return 'auto'}}
 function themeNow(){const p=themePref();if(p!=='auto')return p;try{return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){return 'light'}}
 function paintTheme(){const t=themeNow();document.documentElement.setAttribute('data-theme',t);
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0f17':'#ffffff');return t}
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0f17':'#4f46e5');return t}
 function setTheme(v){try{if(v==='auto')localStorage.removeItem(THEME_KEY);else localStorage.setItem(THEME_KEY,v)}catch(e){}
   paintTheme();try{render()}catch(e){}}
 function themeCtl(){
@@ -358,17 +363,32 @@ const dbFiles=vid=>tx('blobs','readonly',o=>o.index('visitId').getAll(vid));
 /* ---------- state ---------- */
 const S={role:null,name:'',cfg:null,mkey:null,orgLock:null,sec:'orgs',sitesRev:0,pendingSites:[],lib:{},pumping:false,upv:null,compress:true,view:'home',tab:'home',group:0,org:0,q:'',cat:'',siteId:null,visitId:null,sites:[],custom:[],visits:[],geo:{},urls:[],busy:false,secs:[],secsRev:0,punch:[],pcfg:null,punchUrl:'',punchDays:null,tch:null};
 async function loadAll(){
-  S.cfg=(window.__SF_URL?{url:window.__SF_URL,token:''}:(DRIVE_URL?{url:DRIVE_URL,token:''}:(await dbGet('kv','cfg')||null)));S.orgLock=(await dbGet('kv','orgLock'));if(typeof S.orgLock!=='number')S.orgLock=null;const _lk=lockOf();if(typeof _lk==='number'&&ORGS[_lk])S.org=_lk;else{const o=await dbGet('kv','org');S.org=typeof o==='number'&&ORGS[o]?o:0}S.role=await dbGet('kv','role')||null;S.tch=await dbGet('kv','tch')||null;S.name=await dbGet('kv','name')||'';S.compress=(await dbGet('kv','compress'))!==false;try{_spd=((await dbGet('kv','spd'))||{}).bps||0}catch(e){}
-  S.mkey=await dbGet('kv','mkey')||null;S.sitesRev=(await dbGet('kv','sitesRev'))||0;S.secs=(await dbGet('kv','secs'))||[];S.secsRev=(await dbGet('kv','secsRev'))||0;S.pendingSites=(await dbGet('kv','pendingSites'))||[];S.lib=(await dbGet('kv','lib'))||{};
-  S.punch=(await dbGet('kv','punch'))||[];S.pcfg=(await dbGet('kv','pcfg'))||null;
-  S.punchBy=await dbGet('kv','pname')||'';S.punchCode=await dbGet('kv','pcode')||'';
-  S.devid=await dbGet('kv','devid')||'';if(!S.devid){S.devid='D'+uid().slice(0,12);await dbPut('kv',S.devid,'devid')}
-  S.custom=await dbAll('sites');S.visits=await dbAll('visits');S.geo={};for(const g of await dbAll('geo'))S.geo[g.siteId]=g;
-  const tomb=new Set(await dbGet('kv','tomb')||[]);
-  const ov=new Map(S.custom.map(c=>[c.id,c]));
+  /* v2.7.22: كل القراءات مع بعض — كانت ٢٢ قراءة ورا بعضها قبل ما الشاشة تبقى جاهزة */
+  const g=k=>dbGet('kv',k);
+  const [cfg,orgLock,org,role,tch,name,compress,spd,mkey,sitesRev,secs,secsRev,pendingSites,lib,punch,pcfg,pname,pcode,devid,custom,visits,geoRows,tombArr]=await Promise.all([
+    g('cfg'),g('orgLock'),g('org'),g('role'),g('tch'),g('name'),g('compress'),g('spd'),g('mkey'),g('sitesRev'),g('secs'),g('secsRev'),g('pendingSites'),g('lib'),g('punch'),g('pcfg'),g('pname'),g('pcode'),g('devid'),dbAll('sites'),dbAll('visits'),dbAll('geo'),g('tomb')]);
+  S.cfg=(window.__SF_URL?{url:window.__SF_URL,token:''}:(DRIVE_URL?{url:DRIVE_URL,token:''}:(cfg||null)));
+  S.orgLock=(typeof orgLock==='number')?orgLock:null;
+  const _lk=lockOf();if(typeof _lk==='number'&&ORGS[_lk])S.org=_lk;else S.org=(typeof org==='number'&&ORGS[org])?org:0;
+  S.role=role||null;S.tch=tch||null;S.name=name||'';S.compress=compress!==false;
+  try{_spd=((spd||{}).bps)||0}catch(e){}
+  S.mkey=mkey||null;S.sitesRev=sitesRev||0;S.secs=secs||[];S.secsRev=secsRev||0;S.pendingSites=pendingSites||[];S.lib=lib||{};
+  S.punch=punch||[];S.pcfg=pcfg||null;
+  S.punchBy=pname||'';S.punchCode=pcode||'';
+  S.devid=devid||'';if(!S.devid){S.devid='D'+uid().slice(0,12);await dbPut('kv',S.devid,'devid')}
+  S.custom=custom||[];S.visits=visits||[];S.geo={};for(const gg of (geoRows||[]))S.geo[gg.siteId]=gg;
+  S.tomb=new Set(tombArr||[]);
+  rebuildSites_();
+}
+/* v2.7.22: بناء قايمة المواقع من غير إعادة قراءة كل حاجة، ومع استبعاد أي موقع عليه شاهد حذف */
+function rebuildSites_(){
+  S.geo=S.geo||{};
+  const tomb=S.tomb||new Set();
+  const custom=(S.custom||[]).filter(c=>c&&!tomb.has(c.id));
+  const ov=new Map(custom.map(c=>[c.id,c]));
   const base=SITES.filter(s=>!tomb.has(s.id)).map(s=>({id:s.id,category:s.c,label:s.l,code:s.k,months:s.m,group:s.g,org:typeof s.o==='number'?s.o:0,pin:!!s.p,review:!!s.r}));
-  S.sites=base.map(b=>ov.has(b.id)?{...b,...ov.get(b.id)}:b).concat(S.custom.filter(c=>!base.some(b=>b.id===c.id)));S.sites.forEach(x=>{if(typeof x.org!=='number')x.org=0});
-  /* v2.8.2: موقع الموقع الجغرافي بيتزامن مع بيانات الموقع، فالمدير يسجله مرة وكل الأجهزة تشوفه */
+  S.sites=base.map(b=>ov.has(b.id)?{...b,...ov.get(b.id)}:b).concat(custom.filter(c=>!base.some(b=>b.id===c.id)));
+  S.sites.forEach(x=>{if(typeof x.org!=='number')x.org=0});
   for(const x of S.sites)if(x.geo&&x.geo.lat!=null&&(!S.geo[x.id]||(x.geo.at||0)>(S.geo[x.id].at||0)))S.geo[x.id]={siteId:x.id,...x.geo};
 }
 const site=id=>S.sites.find(s=>s.id===id);
@@ -446,16 +466,17 @@ function summaryText(v){
 /* ---------- files ---------- */
 async function compressImage(file){
   if(!S.compress||!file.type.startsWith('image/')||file.type==='image/gif')return file;
-  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const sc=Math.min(1,2048/Math.max(bmp.width,bmp.height));
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const sc=Math.min(1,1920/Math.max(bmp.width,bmp.height));
     if(sc===1&&file.size<1.5e6){bmp.close&&bmp.close();return file}
     const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();
-    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
     if(b&&b.size<file.size)return new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'})}catch(e){}
   return file}
 
 /* ---------- v2.7.3: ضغط فيديو الكاميرا على الجهاز قبل الرفع ---------- */
 /* v2.7.7: جودة عالية للكل — 1080p / 5 ميجابت / 24 إطار / صوت 128 كيلوبت */
-const COMP_MAX_SEC=300, COMP_MIN_BYTES=2500000, COMP_LONG=1920, COMP_BPS=5000000, COMP_ABPS=128000, COMP_FPS=24;
+/* v2.7.22: 720p وحوالي ١.٦ ميجابت — فيديو عادي بحجم معقول (٣ ميجا في ١٥-٢٠ ثانية) بدل ٣٧ ميجا في الدقيقة */
+const COMP_MAX_SEC=300, COMP_MIN_BYTES=2500000, COMP_LONG=1280, COMP_BPS=1600000, COMP_ABPS=96000, COMP_FPS=24;
 function outDims(sw,sh){const sc=Math.min(1,COMP_LONG/Math.max(sw||COMP_LONG,sh||COMP_LONG));return [Math.max(2,Math.round((sw||COMP_LONG)*sc/2)*2),Math.max(2,Math.round((sh||COMP_LONG)*sc/2)*2)]}
 function outBps(W,H){return Math.min(COMP_BPS,Math.max(800000,Math.round(W*H*COMP_FPS*0.1)))} /* 1080p24 = 5 ميجابت بالظبط، وأقل للدقات الأصغر */
 const DEF_UP_BPS=80000;                 /* تقدير سرعة الرفع لحد ما تتقاس الحقيقية */
@@ -944,22 +965,28 @@ function niceErr(m){const s=String((m&&m.message)||m||'');return SCOPERX.test(s)
 async function mergeCatalog(serverSites){
   let changed=false;const tombs=new Set(await dbGet('kv','tomb')||[]);
   for(const r of serverSites||[]){
-    if(r.deleted){tombs.add(r.id);if(S.custom.some(c=>c.id===r.id)){await dbDel('sites',r.id);changed=true}continue}
+    if(r.deleted){tombs.add(r.id);if((S.custom||[]).some(c=>c.id===r.id)){await dbDel('sites',r.id);S.custom=S.custom.filter(c=>c.id!==r.id);changed=true}continue}
     /* v2.7.21: موقع اتمسح على الجهاز مايرجعش من السيرفر، وبنعيد طلب الحذف لحد ما يتسجل هناك */
     if(tombs.has(r.id)){if(S.role==='manager'&&!S.pendingSites.some(x=>x.id===r.id)){S.pendingSites=[...S.pendingSites,{id:r.id,deleted:true,updatedAt:Date.now()}];await dbPut('kv',S.pendingSites,'pendingSites')}continue}
     tombs.delete(r.id);
     const loc=S.custom.find(c=>c.id===r.id);
     const clean={id:r.id,label:r.label,code:r.code,category:r.category,group:r.group,org:r.org,months:r.months||[],review:!!r.review,archived:!!r.archived,sec:r.sec||(loc&&loc.sec)||'',tech:r.tech||(loc&&loc.tech)||'',updatedAt:r.updatedAt||0};
-    if(!loc||JSON.stringify({...loc,updatedAt:0})!==JSON.stringify({...clean,updatedAt:0})){await dbPut('sites',clean);changed=true}}
-  await dbPut('kv',[...tombs],'tomb');
-  if(changed)await loadAll()}
+    if(!loc||JSON.stringify({...loc,updatedAt:0})!==JSON.stringify({...clean,updatedAt:0})){await dbPut('sites',clean);
+      const j=(S.custom||[]).findIndex(c=>c.id===clean.id);
+      if(j<0)S.custom=[...(S.custom||[]),clean];else S.custom[j]={...S.custom[j],...clean};
+      changed=true}}
+  S.tomb=tombs;await dbPut('kv',[...tombs],'tomb');
+  if(changed)rebuildSites_()}
 async function pushSites(){
   if(S.role!=='manager'||!S.mkey||!S.pendingSites.length)return;
   const r=await gcall({action:'sites-put',sites:S.pendingSites});
   if(!r.ok)throw new Error(r.error||'فشل رفع قائمة المواقع');
   S.pendingSites=[];await dbPut('kv',[],'pendingSites');
   S.sitesRev=r.rev||S.sitesRev;await dbPut('kv',S.sitesRev,'sitesRev');
-  await mergeCatalog(r.sites)}
+  await mergeCatalog(r.sites);
+  /* v2.7.22: لو السيرفر رجّع موقع لسه حيّ وعندنا شاهد حذفه، بنطلب الحذف تاني */
+  for(const x of (r.sites||[])){if(x&&!x.deleted&&S.tomb&&S.tomb.has(x.id)&&!S.pendingSites.some(p=>p.id===x.id))S.pendingSites=[...S.pendingSites,{id:x.id,deleted:true,updatedAt:Date.now()}]}
+  if(S.pendingSites.length)await dbPut('kv',S.pendingSites,'pendingSites')}
 /* ===== v2.7.19: تطبيق ردود السيرفر — نفس الكود اللي كان جوه دوال المزامنة، عشان
    النداء الواحد (boot) والمزامنة العادية يمروا من نفس المكان ===== */
 async function applySites_(r){
@@ -1022,14 +1049,19 @@ async function syncSites(){
 async function queueSite(rec){
   S.pendingSites=[...S.pendingSites.filter(r=>r.id!==rec.id),rec];await dbPut('kv',S.pendingSites,'pendingSites');
   if(navigator.onLine){try{await pushSites()}catch(e){if(!e.fatal)toast('هيتزامن أول ما النت يرجع');else throw e}}}
-async function saveSite(rec){rec.updatedAt=Date.now();await dbPut('sites',rec);await loadAll();if(S.role==='manager'&&S.mkey)await queueSite(rec)}
+async function saveSite(rec){rec.updatedAt=Date.now();await dbPut('sites',rec);
+  /* v2.7.22: تحديث الموقع في القايمة بس — مش إعادة تحميل كل حاجة من جديد */
+  const i=(S.custom||[]).findIndex(c=>c.id===rec.id);
+  if(i<0)S.custom=[...(S.custom||[]),rec];else S.custom[i]={...S.custom[i],...rec};
+  rebuildSites_();
+  if(S.role==='manager'&&S.mkey)await queueSite(rec)}
 async function deleteSite(rec){
   await dbDel('sites',rec.id);
   /* v2.7.21: الشيل بيتسجل على الجهاز على طول، ويتطالب بيه السيرفر كل مرة لحد ما يستقبله —
      قبل كده لو المفتاح مش موجود وقت الحذف، الموقع كان بيرجع تاني مع أول مزامنة */
-  const tombs=new Set(await dbGet('kv','tomb')||[]);tombs.add(rec.id);await dbPut('kv',[...tombs],'tomb');
-  S.custom=S.custom.filter(c=>c.id!==rec.id);
-  await loadAll();
+  const tombs=new Set(S.tomb||await dbGet('kv','tomb')||[]);tombs.add(rec.id);S.tomb=tombs;await dbPut('kv',[...tombs],'tomb');
+  S.custom=(S.custom||[]).filter(c=>c.id!==rec.id);
+  rebuildSites_();
   if(S.role==='manager')await queueSite({id:rec.id,deleted:true,updatedAt:Date.now()})}
 
 /* ---------- مكتبة الموقع (مرفقات المدير) ---------- */
@@ -1333,7 +1365,8 @@ async function queueVisit(v){v.status='queued';v.queuedAt=Date.now();v.lastErr='
 async function recVideo(s,done){
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('التسجيل داخل التطبيق غير مدعوم هنا. استخدم "فيديو الكاميرا".');return}
   if(S.rec){toast('فيه تسجيل شغال');return}
-  let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},aspectRatio:{ideal:16/9},frameRate:{ideal:24}},audio:{channelCount:1,sampleRate:48000,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('الكاميرا أو الميكروفون غير متاحين (الإذن؟)');return}
+  let stream=null;try{stream=await openCam(true)}catch(e){} /* v2.7.22: الخلفية الأول */
+  if(!stream){toast('الكاميرا أو الميكروفون غير متاحين (الإذن؟)');return}
   const vid=h('video',{autoplay:true,muted:true,playsinline:true,style:'width:100%;border-radius:12px;background:#000;max-height:50vh'});vid.srcObject=stream;
   const vs=(stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].getSettings&&stream.getVideoTracks()[0].getSettings())||{};const W=vs.width||1280,H=vs.height||720,F=Math.round(vs.frameRate||24);const VB=Math.max(1500000,Math.min(2500000,Math.round(W*H*F*0.08)));
   const mt=recMime(); /* v2.7.21: MP4 الأول لو الجهاز بيدعمه */
@@ -1561,7 +1594,7 @@ function renderSite(){
     gpsSt.textContent='جاري التقاط الإشارة...';
     const g=await geoBest(c=>{gpsSt.textContent='الدقة الحالية '+c.acc+' متر'});
     btnGps.disabled=false;btnGps.textContent=old||'حفظ مكاني الحالي';
-    if(!g||g.err){gpsSt.textContent=geoMsg(g&&g.err);return}
+    if(!g||g.err){gpsSt.textContent=await geoFailMsg(g&&g.err);return}
     const b={lat:g.lat,lng:g.lng,acc:g.acc,at:Date.now()};
     const rec={siteId:s.id,...b};await dbPut('geo',rec);S.geo[s.id]=rec;
     if(S.role==='manager'){const cur=site(s.id)||s;await saveSite({...cur,geo:{lat:b.lat,lng:b.lng,acc:b.acc,at:b.at}})}
@@ -1866,25 +1899,41 @@ async function syncPunches(){
       if(S.view==='punch'&&S.punch.length!==before)render()}
   }catch(e){}}
 /* v2.7.16: قراءة الموقع بترجع سبب واضح بدل null، وبتفضل تحسّن الدقة لحد ١٥ ثانية */
-/* v2.7.21: قراءة موقع واحدة لكل الشاشات — نفس الطريقة للمدير والفني.
-   بنستنى لحد ٣٠ ثانية، بناخد أحسن قراءة، وبنعرض الدقة أول بأول، ومنرفضش عشان الدقة. */
-function geoBest(onTick){return new Promise(res=>{
+/* v2.7.22: قراءة موقع سريعة — أول قراءة معقولة ترجع فورًا، والدقة تتحسن في الخلفية
+   من غير ما الزرار يستنى. maximumAge دقيقة: لو الجهاز لسه قارئ مكانه، بناخده على طول. */
+let _geoWid=null,_geoLast=null;
+function geoFresh(maxAge){return (_geoLast&&(Date.now()-_geoLast.at)<(maxAge||120000))?_geoLast:null}
+function geoWatch(){if(_geoWid!=null||!navigator.geolocation)return;
+  try{_geoWid=navigator.geolocation.watchPosition(p=>{_geoLast={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0),at:Date.now()}},()=>{},{enableHighAccuracy:true,maximumAge:60000,timeout:60000})}catch(e){_geoWid=null}}
+function geoFast(onTick){return new Promise(res=>{
   if(!navigator.geolocation)return res({err:'unsupported'});
   if(window.isSecureContext===false)return res({err:'insecure'});
+  const warm=geoFresh(90000);
+  if(warm)return res({...warm});
   let done=false,best=null,wid=null,t1=null;
-  const fin=v=>{if(done)return;done=true;clearTimeout(t1);try{if(wid!=null)navigator.geolocation.clearWatch(wid)}catch(e){}res(v)};
+  const fin=v=>{if(done)return;done=true;clearTimeout(t1);
+    try{if(wid!=null)navigator.geolocation.clearWatch(wid)}catch(e){}
+    if(v&&!v.err)_geoLast={...v,at:Date.now()};
+    res(v)};
   const take=p=>{const c={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)};
     if(!best||c.acc<best.acc)best=c;
     try{onTick&&onTick(c)}catch(e){}
-    if(c.acc<=20)fin(c)};
+    if(c.acc<=150)fin(c)};
   const bad=e=>{if(best)return;if(e&&e.code===1)fin({err:'perm'})};
-  t1=setTimeout(()=>fin(best||{err:'timeout'}),30000);
+  t1=setTimeout(()=>fin(best||{err:'timeout'}),9000);
   try{
-    navigator.geolocation.getCurrentPosition(take,bad,{enableHighAccuracy:true,maximumAge:0,timeout:28000});
-    wid=navigator.geolocation.watchPosition(take,bad,{enableHighAccuracy:true,maximumAge:0,timeout:28000});
+    navigator.geolocation.getCurrentPosition(take,bad,{enableHighAccuracy:true,maximumAge:60000,timeout:8000});
+    wid=navigator.geolocation.watchPosition(take,bad,{enableHighAccuracy:true,maximumAge:60000,timeout:20000});
   }catch(e){fin({err:'unavail'})}
 })}
-function punchGeo(onTick){return geoBest(onTick)}
+function geoBest(onTick){return geoFast(onTick)}
+function punchGeo(onTick){return geoFast(onTick)}
+async function geoPermState(){try{if(!navigator.permissions||!navigator.permissions.query)return '';const p=await navigator.permissions.query({name:'geolocation'});return p&&p.state||''}catch(e){return ''}}
+async function geoFailMsg(err){
+  if(err==='perm'){const st=await geoPermState();
+    if(st==='denied')return 'المتصفح رافض إذن الموقع للصفحة دي. اضغط علامة القفل جنب العنوان ← الأذونات ← الموقع ← سماح، وبعدين جرب تاني — أو استخدم «إحداثيات يدويًا».';
+    return 'محتاج إذن الموقع: اضغط «سماح» لما المتصفح يسألك، ولو مش سأل افتح علامة القفل جنب العنوان ← الأذونات ← الموقع ← سماح.'}
+  return geoMsg(err)}
 /* v2.7.16: رسالة عربية لكل سبب رفض للموقع */
 /* v2.7.16: رسالة «بصمت خلاص» — بتفرق بين الفني نفسه والتليفون */
 function alreadyMsg(o){
@@ -1914,17 +1963,28 @@ function pickInput(s,accept,capture,after){
 }
 /* كاميرا جوه التطبيق: بنجربها الأول، ولو مش متاحة (أو الإذن مرفوض) بنرجع لاختيار الملفات */
 /* v2.7.21: من غير طلب دقة الكاميرا بترجع 640×480 — ودي كانت أسباب البكسلة */
-function __camVC(){return {facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}}
-function camProbe(audio){
-  return new Promise(res=>{
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return res(null);
-    let done=false;const fin=v=>{if(!done){done=true;res(v)}};
-    Promise.race([navigator.mediaDevices.getUserMedia({video:__camVC(),audio:!!audio}),
-      new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('t'),{name:'TimeoutError'})),8000))])
-      .then(st=>fin(st)).catch(()=>fin(null));
-  });
+/* v2.7.22: الكاميرا الخلفية بالضبط الأول، وبعدها الخلفية بأي شكل، وبعدها أي كاميرا.
+   قبل كده كان الطلب «ideal» فلو الجهاز ما لقالهاش بيفتح الأمامية. */
+function __camVC(exact){const v={width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}};
+  v.facingMode=exact?{exact:'environment'}:{ideal:'environment'};return v}
+function __camTries(audio){return [
+  {video:__camVC(true),audio:!!audio},
+  {video:__camVC(false),audio:!!audio},
+  {video:{width:{ideal:1920},height:{ideal:1080}},audio:!!audio}]}
+async function openCam(audio){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return null;
+  for(const c of __camTries(!!audio)){
+    try{const st=await Promise.race([navigator.mediaDevices.getUserMedia(c),
+      new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('t'),{name:'TimeoutError'})),12000))]);
+      if(st)return st}catch(e){}
+  }
+  return null;
 }
+function camProbe(audio){return openCam(!!audio).then(st=>st||null).catch(()=>null)}
 async function shootPhoto(s,after){
+  /* v2.7.22: كاميرا التليفون نفسها — زرار الغالق والزوم وتبديل الكاميرا بتاعها،
+     وبترجع الصورة كاملة الدقة والتطبيق هو اللي يضغطها. الكاميرا جوه الصفحة اتشالت من هنا. */
+  pickInput(s,'image/*',true,after);return;
   const st=await camProbe(false);
   if(!st){pickInput(s,'image/*',true,after);return}
   const vid=h('video',{autoplay:true,playsinline:true,muted:true,style:'width:100%;border-radius:12px;background:#000'});
@@ -1944,6 +2004,8 @@ async function shootPhoto(s,after){
     h('button',{class:'sec',onclick:()=>{stop();cl()}},'إلغاء')],()=>{try{stop()}catch(e){}});
 }
 async function shootVideo(s,after){
+  /* v2.7.22: كاميرا الفيديو بتاعة التليفون — مش تسجيل جوه الصفحة ومش اختيار ملفات */
+  pickInput(s,'video/*',true,after);return;
   if(!window.MediaRecorder){pickInput(s,'video/*',true,after);return}
   const st=await camProbe(true);
   if(!st){pickInput(s,'video/*',true,after);return}
@@ -1991,23 +2053,24 @@ async function doPunch(kind,btn){
     const p0=mine.slice().sort((a,b)=>punchAt(a)-punchAt(b))[0];
     toast('انت بصمت '+kLbl+' النهاردة الساعة '+(p0.cairo||hhmm(punchAt(p0)))+'. مسموح بصمة واحدة من كل نوع في اليوم.');
     back();return}
-  /* فحص سريع على السيرفر قبل الكاميرا: الكود، التليفون، وبصمة النهاردة */
-  if(S.cfg&&navigator.onLine){
-    try{const chk=await gcall({action:'punch-put',dry:true,by:by,techCode:techCode,devId:S.devid||'',kind},20000);
-      if(chk&&chk.ok===false){
-        toast(chk.error==='badcode'?'كود الفني غلط. اتأكد من الكود وجرب تاني.'
-          :chk.error==='badname'?'الاسم مش مطابق للكود. اكتب الاسم زي ما هو مسجل عند المدير.'
-          :chk.error==='devbound'?'التليفون ده مربوط بالفني «'+((chk.by||'').trim()||'تاني')+'». مينفعش تبصم بكود تاني من نفس التليفون لحد ما المدير يفك الربط.'
-          :chk.error==='device'?'الكود ده مربوط بتليفون تاني. المدير لازم يفك الربط من شاشة بصمة.'
-          :chk.error==='already'?alreadyMsg(chk)
-          :'مش قادر أتأكد من البصمة دلوقتي. جرب تاني.');
-        back();return}
-    }catch(e){toast('مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت.');back();return}
-  }
+  /* v2.7.22: فحص السيرفر وقراءة الموقع بيجروا مع بعض — مش واحد ورا التاني */
   btn.textContent='بنجيب الموقع…';
+  const __dry=(S.cfg&&navigator.onLine)
+    ? gcall({action:'punch-put',dry:true,by:by,techCode:techCode,devId:S.devid||'',kind},20000).catch(()=>({__net:1}))
+    : null;
   const g=await punchGeo(c=>{btn.textContent='بنجيب الموقع… دقة '+c.acc+' متر'});
+  const chk=__dry?await __dry:null;
+  if(chk&&chk.__net){toast('مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت.');back();return}
+  if(chk&&chk.ok===false){
+    toast(chk.error==='badcode'?'كود الفني غلط. اتأكد من الكود وجرب تاني.'
+      :chk.error==='badname'?'الاسم مش مطابق للكود. اكتب الاسم زي ما هو مسجل عند المدير.'
+      :chk.error==='devbound'?'التليفون ده مربوط بالفني «'+((chk.by||'').trim()||'تاني')+'». مينفعش تبصم بكود تاني من نفس التليفون لحد ما المدير يفك الربط.'
+      :chk.error==='device'?'الكود ده مربوط بتليفون تاني. المدير لازم يفك الربط من شاشة بصمة.'
+      :chk.error==='already'?alreadyMsg(chk)
+      :'مش قادر أتأكد من البصمة دلوقتي. جرب تاني.');
+    back();return}
   /* الموقع شرط، مش تسجيل: لازم تكون جوه نطاق الموقع نفسه */
-  if(!g||g.err){toast(geoMsg(g&&g.err));back();return}
+  if(!g||g.err){toast(await geoFailMsg(g&&g.err));back();return}
   /* v2.7.21: مفيش رفض بسبب الدقة — السيرفر بيحكم بالمسافة. الدقة الضعيفة بتتنبّه بس */
   if(g.acc>150)toast('إشارة الموقع ضعيفة (دقة '+g.acc+' متر) — لو اترفضت، استنى ثانية في مكان مفتوح وجرب تاني.');
   const home=pcfg().lat!=null?{lat:pcfg().lat,lng:pcfg().lng}:null;
@@ -2111,12 +2174,29 @@ function renderPunch(){
     toast(ok?'تم حفظ مكان البصمة الأساسي':'اتحفظ على الجهاز ده بس. السكريبت محتاج تحديث.');
     render()};
   /* v2.7.10: مفيش مكان مسجل؟ «حفظ مكاني الحالي» هو الزرار الأساسي، والخريطة للضبط بعدين */
-  const locHereBtn=h('button',{class:loc.lat!=null?'sec':'',onclick:()=>{
+  /* v2.7.22: نفس قارئ الموقع السريع، ورسالة بتقول بالظبط إيه الإذن الناقص،
+     و«إحداثيات يدويًا» عشان ما يقفش لو المتصفح رافض الموقع */
+  const locHereBtn=h('button',{class:loc.lat!=null?'sec':'',onclick:async()=>{
     if(!navigator.geolocation){toast('الجهاز لا يدعم تحديد الموقع');return}
-    toast('بنجيب مكانك الحالي…');
-    navigator.geolocation.getCurrentPosition(p=>saveLoc(p.coords.latitude,p.coords.longitude),
-      ()=>toast('تعذر التقاط الموقع. فعّل إذن الموقع وجرب تاني.'),
-      {enableHighAccuracy:true,maximumAge:0,timeout:15000})}},'حفظ مكاني الحالي');
+    if(locHereBtn.disabled)return;
+    locHereBtn.disabled=true;const old=locHereBtn.textContent;locHereBtn.textContent='بنجيب مكانك…';
+    const g=await geoFast();
+    locHereBtn.disabled=false;locHereBtn.textContent=old;
+    if(!g||g.err){toast(await geoFailMsg(g&&g.err));return}
+    await saveLoc(g.lat,g.lng)}},'حفظ مكاني الحالي');
+  const locManualBtn=h('button',{class:'sec',onclick:()=>{
+    const la=h('input',{id:'mla',dir:'ltr',inputmode:'decimal',value:loc.lat!=null?String(loc.lat):'',placeholder:'30.0444'});
+    const ln=h('input',{id:'mln',dir:'ltr',inputmode:'decimal',value:loc.lng!=null?String(loc.lng):'',placeholder:'31.2357'});
+    const st=h('p',{class:'status'},'');
+    modal('إحداثيات مكان البصمة',[
+      h('p',{class:'muted'},'لو المتصفح مش سامح بالموقع، اكتب الإحداثيات هنا أو اختارها من الخريطة. تجيبها من خرائط جوجل بالضغط على المكان بالزر اليمين ثم نسخ الرقمين.'),
+      h('label',{for:'mla'},'خط العرض (lat)'),la,
+      h('label',{for:'mln'},'خط الطول (lng)'),ln,st],c=>[
+      h('button',{onclick:async()=>{
+        const a=parseFloat(String(la.value).trim()),b=parseFloat(String(ln.value).trim());
+        if(!isFinite(a)||a<-90||a>90||!isFinite(b)||b<-180||b>180){st.textContent='الإحداثيات مش صح: خط العرض بين -90 و90، وخط الطول بين -180 و180.';return}
+        c();await saveLoc(a,b)}},'حفظ'),
+      h('button',{class:'sec',onclick:c},'إلغاء')])}},'إحداثيات يدويًا');
   const locMapBtn=h('button',{class:'sec',onclick:async()=>{
     const cur=pcfg().lat!=null?{lat:pcfg().lat,lng:pcfg().lng}:null;
     const mapDiv=h('div',{style:'height:340px;border-radius:12px;overflow:hidden;background:var(--map)'});
@@ -2208,7 +2288,7 @@ function renderPunch(){
       h('label',{},'نطاق البصمة بالمتر'),rdIn,
       h('label',{for:'plocname'},'اسم مكان البصمة الأساسي'),locNameIn,
       h('p',{class:'muted'},loc.lat!=null?['المكان المسجل: '+(loc.locLabel||'')+' · ',h('bdi',{dir:'ltr'},Number(loc.lat).toFixed(6)+', '+Number(loc.lng).toFixed(6))]:'لسه مفيش مكان مسجل. قف في مكان البصمة واضغط «حفظ مكاني الحالي»، والخريطة للضبط بعدين.'),
-      h('div',{class:'row'},locHereBtn,locMapBtn),
+      h('div',{class:'row'},locHereBtn,locMapBtn,locManualBtn),
       h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{
         S.pcfg={...pcfg(),start:stIn.value||PCFG_DEF.start,leave:lvIn.value||PCFG_DEF.leave,radius:Math.max(10,Math.min(1000,Number(rdIn.value)||PCFG_DEF.radius)),locLabel:locNameIn.value.trim()||pcfg().locLabel||'موقع الشركة'};
         await dbPut('kv',S.pcfg,'pcfg');
