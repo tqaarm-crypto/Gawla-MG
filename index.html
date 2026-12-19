@@ -202,7 +202,7 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.13';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.14';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
@@ -2085,7 +2085,6 @@ async function doPunch(kind,btn){
   const techCode=(cdEl?cdEl.value.trim():'')||(S.tch&&S.tch.code)||'';
   if(!by){toast('اكتب اسمك في خانة «اسم الفني» الأول');if(byEl){byEl.focus();try{byEl.scrollIntoView({block:'center'})}catch(e){}}return}
   if(!/^\d{3}$/.test(techCode)){toast('اكتب كود الفني (٣ أرقام) في الخانة اللي تحت اسمك');if(cdEl){cdEl.focus();try{cdEl.scrollIntoView({block:'center'})}catch(e){}}return}
-  S.punchBy=by;S.punchCode=techCode;try{await dbPut('kv',by,'pname');await dbPut('kv',techCode,'pcode')}catch(e){}
   const old=btn.textContent;btn.disabled=true;btn.textContent='بنتأكد…';
   const back=()=>{btn.disabled=false;btn.textContent=old};
   /* v3.2.2: بصمة واحدة من كل نوع في اليوم — بنقوله قبل ما الكاميرا تفتح */
@@ -2095,6 +2094,14 @@ async function doPunch(kind,btn){
     const p0=mine.slice().sort((a,b)=>punchAt(a)-punchAt(b))[0];
     toast('انت بصمت '+kLbl+' النهاردة الساعة '+(p0.cairo||hhmm(punchAt(p0)))+'. مسموح بصمة واحدة من كل نوع في اليوم.');
     back();return}
+  /* v2.7.27: الكاميرا بتتفتح في نفس لحظة الضغط — قبل أي انتظار.
+     قبل كده كان الموقع بيتجاب الأول (ثواني)، فإيماءة الضغط بتخلص وفتح الكاميرا
+     بيتجاهل بصمت، والزرار يفضل واقف على «افتح الكاميرا…» للأبد.
+     دلوقتي: المدخل بيتفتح هنا فورًا، والموقع وفحص السيرفر بيجروا والكاميرا مفتوحة. */
+  const cam=pickSelfie();
+  const shotP=cam.done;
+  S.punchBy=by;S.punchCode=techCode;
+  try{dbPut('kv',by,'pname').catch(()=>{});dbPut('kv',techCode,'pcode').catch(()=>{})}catch(e){}
   /* v2.7.22: فحص السيرفر وقراءة الموقع بيجروا مع بعض — مش واحد ورا التاني */
   btn.textContent='بنجيب الموقع…';
   const __dry=(S.cfg&&navigator.onLine)
@@ -2102,8 +2109,9 @@ async function doPunch(kind,btn){
     : null;
   const g=await punchGeo(c=>{btn.textContent='بنجيب الموقع… دقة '+c.acc+' متر'});
   const chk=__dry?await __dry:null;
-  if(chk&&chk.__net){toast('مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت.');back();return}
+  if(chk&&chk.__net){cam.cancel();toast('مش قادر أوصل للسيرفر. البصمة مش بتتسجل غير لما السيرفر يختم الوقت.');back();return}
   if(chk&&chk.ok===false){
+    cam.cancel();
     toast(chk.error==='badcode'?'كود الفني غلط. اتأكد من الكود وجرب تاني.'
       :chk.error==='badname'?'الاسم مش مطابق للكود. اكتب الاسم زي ما هو مسجل عند المدير.'
       :chk.error==='devbound'?'التليفون ده مربوط بالفني «'+((chk.by||'').trim()||'تاني')+'». مينفعش تبصم بكود تاني من نفس التليفون لحد ما المدير يفك الربط.'
@@ -2112,14 +2120,14 @@ async function doPunch(kind,btn){
       :'مش قادر أتأكد من البصمة دلوقتي. جرب تاني.');
     back();return}
   /* الموقع شرط، مش تسجيل: لازم تكون جوه نطاق الموقع نفسه */
-  if(!g||g.err){toast(await geoFailMsg(g&&g.err));back();return}
+  if(!g||g.err){cam.cancel();toast(await geoFailMsg(g&&g.err));back();return}
   /* v2.7.21: مفيش رفض بسبب الدقة — السيرفر بيحكم بالمسافة. الدقة الضعيفة بتتنبّه بس */
   if(g.acc>150)toast('إشارة الموقع ضعيفة (دقة '+g.acc+' متر) — لو اترفضت، استنى ثانية في مكان مفتوح وجرب تاني.');
   const home=pcfg().lat!=null?{lat:pcfg().lat,lng:pcfg().lng}:null;
-  if(!home){toast('مكان البصمة الأساسي لسه مش متسجل. المدير يسجله من شاشة بصمة الأول.');back();return}
+  if(!home){cam.cancel();toast('مكان البصمة الأساسي لسه مش متسجل. المدير يسجله من شاشة بصمة الأول.');back();return}
   const rad=Number(pcfg().radius)||PCFG_DEF.radius;
   const d=distM(g.lat,g.lng,home.lat,home.lng);
-  if(d>rad){toast('مرفوض: أنت بعيد عن «'+s.label+'» بحوالي '+Math.round(d)+' متر. البصمة بتتحسب جوه '+rad+' متر بس.');back();return}
+  if(d>rad){cam.cancel();toast('مرفوض: أنت بعيد عن «'+s.label+'» بحوالي '+Math.round(d)+' متر. البصمة بتتحسب جوه '+rad+' متر بس.');back();return}
   btn.textContent='صوّر نفسك';
   /* v2.7.23: كل خطوة ليها مهلة — مفيش await بيعلّق الشاشة على «بنحفظ…» للأبد */
   const withT=(pr,ms,label)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error(label+' خد وقت طويل'),{code:'timeout'})),ms))]);
@@ -2165,10 +2173,14 @@ async function doPunch(kind,btn){
     }
     finally{back()}
   };
-  /* v2.7.24: الصورة بقت بكاميرا التليفون نفسها — نفس طريق صور الموقع اللي شغال عنده.
-     الكاميرا جوه الصفحة بقت آخر حل بس، ولو الاتنين ما جابوش صورة البصمة بتتمم من غيرها. */
-  btn.textContent='افتح الكاميرا…';
-  const shot=await pickSelfie();
+  /* v2.7.24: الصورة بكاميرا التليفون نفسها — نفس طريق صور الموقع اللي شغال عنده.
+     v2.7.27: المدخل اتفتح فوق قبل أي انتظار، فمش بنفتحه تاني هنا — بنستنى الصورة بس.
+     الكاميرا جوه الصفحة آخر حل، ولو الاتنين ما جابوش صورة البصمة بتتمم من غيرها. */
+  btn.textContent='صوّر نفسك';
+  /* لو الصورة اتأخرت، الزرار يقول السبب بدل ما يبان واقف */
+  const waitHint=setTimeout(()=>{try{if(!finished)btn.textContent='مستنيين الصورة… صوّر وارجع للتطبيق'}catch(e){}},20000);
+  const shot=await shotP;
+  clearTimeout(waitHint);
   if(shot){await finish(shot);return}
   if(shot===null)toast('رجعت من غير صورة — بنجرب كاميرا التطبيق.');
   const inApp=await selfieCam();
@@ -2176,17 +2188,24 @@ async function doPunch(kind,btn){
   toast('مش قادر أفتح الكاميرا — البصمة هتتسجل من غير صورة.');
   await finish(null);
 }
-/* v2.7.24: كاميرا التليفون عن طريق capture input. بترجع: ملف لو اتاخدت صورة،
-   null لو المستخدم رجع من غير صورة، undefined لو مفيش حدث خالص (مهلة). */
+/* v2.7.24: كاميرا التليفون عن طريق capture input.
+   v2.7.27: بترجع {done, cancel} عشان تتفتح في نفس لحظة الضغط قبل أي انتظار، وتتقفل
+   لو الفحص رفض البصمة. done بيتحل بملف لو اتاخدت صورة، null لو رجع من غير صورة،
+   undefined لو مفيش حدث خالص (مهلة) أو اتقفلت بـ cancel. */
 function pickSelfie(){
-  return new Promise(res=>{
-    let done=false;
-    const inp=h('input',{type:'file',accept:'image/*',capture:'user',style:'display:none'});
-    const fin=v=>{if(done)return;done=true;try{inp.remove()}catch(e){}res(v)};
+  let done=false,res=null,inp=null,tm=0;
+  const p=new Promise(r=>{res=r});
+  const fin=v=>{if(done)return;done=true;clearTimeout(tm);try{inp.remove()}catch(e){}try{res(v)}catch(e){}};
+  try{
+    inp=h('input',{type:'file',accept:'image/*',capture:'user',style:'display:none'});
     inp.onchange=()=>fin(inp.files&&inp.files[0]?inp.files[0]:null);
-    document.body.append(inp);inp.click();
-    setTimeout(()=>fin(undefined),120000);
-  })}
+    document.body.append(inp);
+    /* الفتحة دي لازم تكون جوه نفس إيماءة الضغط، من غير أي await قبلها */
+    inp.click();
+    tm=setTimeout(()=>fin(undefined),120000);
+  }catch(e){fin(undefined)}
+  return {done:p,cancel:()=>fin(undefined)};
+}
 
 function editPunch(p){
   const stt=h('select',{},[['auto','تلقائي ('+PSTAT[punchStatus(p.kind,p.cairo)]+')'],['ontime',PSTAT.ontime],['late',PSTAT.late],['early',PSTAT.early],['ok',PSTAT.ok]]
