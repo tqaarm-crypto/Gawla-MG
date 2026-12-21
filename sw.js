@@ -1,7 +1,7 @@
 /* جولة — service worker بسيط: بيكاش الشاشة والأيقونات عشان البرنامج يفتح بسرعة
    ويفتح كمان من غير نت. مبيلمسش أي نداء للسكريبت: كل طلبات /exec على أصل تاني
    وكل الطلبات اللي مش GET بتعدي للشبكة زي ما هي. */
-const CACHE = 'jawla-shell-v5';
+const CACHE = 'jawla-shell-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const NAV_TIMEOUT = 2500;
 
