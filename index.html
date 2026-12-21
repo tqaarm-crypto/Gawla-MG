@@ -202,17 +202,35 @@ body::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 </head>
 <body>
 <div id='app'><div id='bootsk'><div class='bsk-logo'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><path d='M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></div><div class='bsk-t'>جولة</div><div class='bsk-bar'><i></i></div><div class='bsk-s'>بنجهّز الشاشة…</div></div></div>
-<script>window.__MG=1;const SITES=[];const APP_VERSION='3.4.20';
+<script>window.__MG=1;const SITES=[];const APP_VERSION='3.5.0';
 /* ===== رابط مستقبل Google Drive (يتحط مرة واحدة هنا، من غير رمز سري) =====
    الفنيين بيرفعوا عليه علطول ومش بيشوفوا أي إعدادات. */
 var __SF_PH='';window.__SF_URL=(/^https?:\/\//.test(__SF_PH)?__SF_PH:'');
-const WRAP_BASE=''; /* v2.7.9: بيتحط من السكريبت وقت التقديم (موقع اللف) — فاضي = لينك /exec زي ما هو */
-const DRIVE_URL=''; /* v3.3.3: مفيش لينك سكريبت محفوظ جوه الصفحة — التطبيق بيمرّره في الهاش */ /* ← رابط السكريبت الجديد: الصقه بين العلامتين (يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec) */
+/* ===== v3.5.0 — عنوان السيرفر محقون جوّه النسخة وقت البناء =====
+   build.py بيحوّل __SRV_URL__ لِلينك /exec. مفيش لينك بيتلزق على التليفون ولا شاشة ربط.
+   لو اتساب زي ما هو، الصفحة بتحاول تقرا srv.json من جنبها (ملف واحد على الاستضافة). */
+const SRV_URL='https://script.google.com/macros/s/AKfycbyDDB7pipm-dpNJhzsekyw9crqW0V20yt3OAFcDKGqFhCrwdYIbaN9TtJgtotBVljArwg/exec';
+const SRV_FILE='srv.json';
 const ONESIGNAL_APP_ID=''; /* ← إشعارات التطبيق: الصق OneSignal App ID بتاع العميل هنا (فاضي = الإشعارات مقفولة) */
 const FACTORY=true; /* نسخة مصنع للتجربة: منطقة واحدة + بيانات جاهزة */
 const LOCK=null;
 const lockOf=()=>typeof LOCK==='number'?LOCK:(typeof S!=='undefined'&&typeof S.orgLock==='number'?S.orgLock:null); /* قفل النسخة على منظمة واحدة: 0 بني سويف، 1 الواسطي، 2 الفشن — نسخة الجذر (المدير) تفضل null */
-const ORGS=['المصنع'];</script>
+const ORGS=['المصنع'];
+window.addEventListener('error',function(ev){try{
+  if(document.getElementById('sferr'))return;
+  var a=document.getElementById('app');if(!a)return;
+  var d=document.createElement('div');d.id='sferr';
+  d.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#111;font-family:system-ui;padding:18px;overflow:auto;direction:rtl';
+  var t=String(((ev&&ev.message)||'')+' '+((ev&&ev.filename)||'')+':'+((ev&&ev.lineno)||'')).replace(/</g,'&lt;');
+  d.innerHTML='<h3 style="margin:0 0 8px">حصل خطأ في الشاشة</h3>'+
+    '<p style="margin:0 0 10px;font-size:14px;opacity:.75">دوس إعادة المحاولة. لو اتكرر، ابعت الرسالة اللي تحت للمدير.</p>'+
+    '<pre style="white-space:pre-wrap;font-size:12px;opacity:.65;direction:ltr;text-align:left">'+t+'</pre>';
+  var b=document.createElement('button');b.textContent='إعادة المحاولة';
+  b.style.cssText='margin-top:12px;padding:10px 16px;border:0;border-radius:10px;background:#0a7d5a;color:#fff;font-size:16px';
+  b.onclick=function(){location.reload()};
+  d.appendChild(b);document.body.appendChild(d);
+}catch(e){}});
+</script>
 <script>
 'use strict';
 /* ---------- helpers ---------- */
@@ -383,7 +401,7 @@ async function loadAll(){
   const g=k=>dbGet('kv',k);
   const [cfg,orgLock,org,role,tch,name,compress,spd,mkey,sitesRev,secs,secsRev,pendingSites,lib,punch,pcfg,pname,pcode,devid,custom,visits,geoRows,tombArr,plock]=await Promise.all([
     g('cfg'),g('orgLock'),g('org'),g('role'),g('tch'),g('name'),g('compress'),g('spd'),g('mkey'),g('sitesRev'),g('secs'),g('secsRev'),g('pendingSites'),g('lib'),g('punch'),g('pcfg'),g('pname'),g('pcode'),g('devid'),dbAll('sites'),dbAll('visits'),dbAll('geo'),g('tomb'),g('plock')]);
-  S.cfg=(window.__SF_URL?{url:window.__SF_URL,token:''}:(DRIVE_URL?{url:DRIVE_URL,token:''}:(cfg||null)));
+  S.cfg=(srvCfg_()||cfg||null); /* v3.5.0: المحقون وقت البناء بيكسب، وبعده المحفوظ على الجهاز */
   S.orgLock=(typeof orgLock==='number')?orgLock:null;
   const _lk=lockOf();if(typeof _lk==='number'&&ORGS[_lk])S.org=_lk;else S.org=(typeof org==='number'&&ORGS[org])?org:0;
   S.role=role||null;S.tch=tch||null;S.name=name||'';S.compress=compress!==false;
@@ -477,7 +495,23 @@ async function importZip(file){
     for(const g of m.geo||[])if(!S.geo[g.siteId])await dbPut('geo',g);
     if(S.role==='manager'&&S.mkey)for(const s of m.sites||[])await queueSite({...s,updatedAt:Date.now()})}
   return{added,dup,kind:m.kind}}
-function download(blob,name){const u=URL.createObjectURL(blob);const a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function download(blob,name){
+  /* v3.5.0: جوّه الـAPK مفيش تنزيل من <a download> — بنحفظ الملف من جسر التطبيق في «التنزيلات» */
+  try{
+    if(window.JawlaNative&&window.JawlaNative.saveBase64){
+      const rd=new FileReader();
+      rd.onload=()=>{try{
+        const raw=String(rd.result||'');
+        const b64=raw.indexOf(',')>=0?raw.slice(raw.indexOf(',')+1):raw;
+        const r=String(window.JawlaNative.saveBase64(String(name||'jawla-file'),b64,blob.type||'application/octet-stream')||'');
+        toast(String(r).indexOf('ok')===0?'اتحفظ في «التنزيلات» على التليفون':'تعذر حفظ الملف على التليفون');
+      }catch(e){toast('تعذر حفظ الملف على التليفون')}};
+      rd.onerror=()=>toast('تعذر تجهيز الملف');
+      rd.readAsDataURL(blob);
+      return;
+    }
+  }catch(e){}
+  const u=URL.createObjectURL(blob);const a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 function summaryText(v){
   const geo=v.coords||(v.attachGeo!==false?(S.geo[v.siteId]||(site(v.siteId)||{}).geo):null);
   return[`تقرير زيارة`,`المنظمة: ${site(v.siteId)?.em||ORGS[v.org??site(v.siteId)?.org??0]}`,`الموقع: ${v.siteLabel} (${v.siteCode})`,`الفني: ${v.tech||'-'}`,`التاريخ: ${fmtDate(v.at)}`,v.maint?`الصيانة: ${mlab(v.maint)}`:'',v.note?'ملاحظات الفني: '+v.note:'',geo?`الموقع الجغرافي: ${Number(geo.lat).toFixed(6)}, ${Number(geo.lng).toFixed(6)}\n${mapLink(geo)}`:''].filter(Boolean).join('\n')}
@@ -775,71 +809,43 @@ function directStatusEl(){
 /* v2.7.20: الصفحة على استضافة تانية — بنعرف من العنوان نفسه */
 function staticPage_(){try{return !/^https:\/\/script\.google\.com\//.test(location.href)&&!/googleusercontent\.com/.test(location.href)}catch(e){return false}}
 /* ربط الصفحة بالسكريبت مرة واحدة على كل تليفون */
-function linkGate(msg){
-  if(document.getElementById('sflink'))return;
-  const u=h('input',{id:'sfu',dir:'ltr',inputmode:'url',autocomplete:'off',placeholder:'الصق لينك التطبيق هنا'});
-  const st=h('p',{class:'status'},msg||'');
-  const wrap=h('div',{class:'gate',id:'sflink'});
-  wrap.append(h('div',{class:'hd'},h('span',{class:'mark'},ico('pin')),h('div',{class:'ttl'},h('h1',{},'جولة'),h('p',{},'ربط البرنامج بالسكريبت'))));
-  wrap.append(h('div',{class:'gcard'},
-    h('label',{for:'sfu'},'لينك التطبيق'),
-    u,
-    h('p',{class:'muted'},'الصق اللينك اللي جالك من المدير زي ما هو — لينك التطبيق اللي فيه #cfg=، أو لينك السكريبت اللي بيبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec. مرة واحدة على كل تليفون.'),
-    st,
-    h('button',{class:'go',onclick:async()=>{
-      const v=u.value.trim();
-      if(!v){st.textContent='الصق اللينك الأول.';return}
-      /* v2.7.30: اللينك الجاهز من «لينك الفنيين» مقبول زي لينك /exec بالظبط */
-      const c=cfgFromLink(v);
-      if(!c){st.textContent='اللينك مش مفهوم. الصق لينك التطبيق اللي جالك من «لينك الفنيين» (بيبقى فيه #cfg=)، أو لينك السكريبت اللي بيبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec.';return}
-      st.textContent='بنحفظ…';
-      try{await dbPut('kv',c,'cfg');S.cfg=c;location.reload()}catch(e){st.textContent='تعذر الحفظ: '+((e&&e.message)||'')}
-    }},'ربط')));
-  document.body.append(wrap)}
-
-function parseCfgLink(str){try{const m=String(str).match(/#cfg=([^&\s]+)/);const raw=m?m[1]:String(str).trim();const j=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(raw)))));if(j&&/^https:\/\//.test(j.u))return{url:j.u,token:j.t||''}}catch(e){}return null}
-const makeCfgLink=(c,base)=>String(base||location.href).split('#')[0]+'#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,t:c.token})))));
-/* v2.7.31: عنوان الصفحة بييجي من البوابة (APP_URL / APP_MG) مش من العنوان اللي الجهاز واقف عليه.
-   السيرفر بيكسب؛ والعنوان المحفوظ احتياطي لما السيرفر ما يردّش. */
-/* v2.7.34: العنوانين ثابتين — مفيش تعديل من الواجهة ولا من السيرفر */
+/* v3.5.0: عنوانى النسختين ثابتين — نسختين منفصلتين على الاستضافة */
 const SF_APP_URL='https://tqaarm-crypto.github.io/Gawla/';
 const SF_MG_URL='https://tqaarm-crypto.github.io/Gawla-MG/';
 const sfAppBase=()=>SF_APP_URL;
 const sfMgBase=()=>SF_MG_URL;
-/* v2.7.30: كل شكل لينك التطبيق بيرجّعه بيتحل هنا — اللينك الجاهز (#cfg=) زي لينك /exec،
-   وكذلك #s=<id> لو موقع اللف مستخدم. قبل كده خانة الربط كانت بترفض اللينك اللي إحنا بنبعته للفني. */
+
+/* ===== v3.5.0: مكان السيرفر — من البناء أو من srv.json. مفيش خانة لينك في أي شاشة ===== */
 const SF_EXEC_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
-function cfgFromLink(v){
-  const s=String(v==null?'':v).trim();
-  if(!s)return null;
-  if(/[#&?]cfg=/.test(s)){const c=parseCfgLink(s.replace(/[&?]cfg=/,'#cfg='));return (c&&c.url)?c:null}
-  if(SF_EXEC_RE.test(s))return {url:s,token:''};
-  const m=s.match(/#s=([A-Za-z0-9_-]+)/);
-  if(m)return {url:'https://script.google.com/macros/s/'+m[1]+'/exec',token:''};
+function srvClean_(u){const s=String(u==null?'':u).trim();return SF_EXEC_RE.test(s)?s:''}
+function srvCfg_(){const u=srvClean_(SRV_URL);return u?{url:u,token:''}:null}
+async function srvResolve_(){
+  const baked=srvCfg_();
+  if(baked)return baked;
+  try{
+    const r=await fetch(SRV_FILE+'?t='+Date.now(),{cache:'no-store'});
+    if(r&&r.ok){const j=await r.json();const u=srvClean_((j&&(j.url||j.exec||j.srv))||'');if(u){const c={url:u,token:''};try{await dbPut('kv',c,'cfg')}catch(e){}return c}}
+  }catch(e){}
   return null;
 }
+/* الشاشة دي للبناء بس — مفيش خانة لصق. معناها النسخة اتبنت من غير لينك السيرفر */
+function notBuiltGate(msg){
+  if(document.getElementById('sfnb'))return;
+  const wrap=h('div',{class:'gate',id:'sfnb'});
+  wrap.append(h('div',{class:'hd'},h('span',{class:'mark'},ico('pin')),h('div',{class:'ttl'},h('h1',{},'جولة'),h('p',{},'النسخة محتاجة بناء'))));
+  wrap.append(h('div',{class:'gcard'},
+    h('p',{class:'muted'},msg||'النسخة اللي على الجهاز مش متظبطة على السيرفر. مفيش حاجة تتكتب هنا — السيرفر بيتحدد وقت بناء النسخة.'),
+    h('button',{class:'go',onclick:()=>location.reload()},'إعادة المحاولة')));
+  document.body.append(wrap);
+}
+
 const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e2){return false}}};
 /* v2.7.9: اللينك الجاهز = موقع اللف + رقم السكريبت. مفيش لينك نص-نص:
    لو موقع اللف فاضي أو العنوان مش /macros/s/<id>/exec بيرجع لينك /exec زي ما هو. */
-function appLink(){
-  /* v2.7.20: الصفحة على استضافة تانية — لينك المشاركة = لينك الصفحة + إعداد السكريبت
-     v2.7.31: الصفحة بقت من البوابة (APP_URL)، والعنوان الحالي احتياطي بس */
-  if(staticPage_()&&S.cfg&&S.cfg.url)return makeCfgLink(S.cfg,sfAppBase()||location.href);
-  const raw=String((window.__SF_URL||(S.cfg&&S.cfg.url)||'')||'').replace(/[?#].*$/,'');
-  const base=/^https:\/\/[^\s]+$/.test(String(WRAP_BASE||''))?String(WRAP_BASE).replace(/[?#].*$/,''):'';
-  const m=raw.match(/^https:\/\/script\.google\.com\/macros\/s\/([A-Za-z0-9_-]+)\/exec$/);
-  if(!base||!m)return raw;
-  return base.replace(/\/?$/,'/')+'#s='+m[1];
-}
+/* v3.5.0: لينك التطبيق = صفحة النسخة الثابتة. مفيش #cfg ومفيش mg=1 */
+function appLink(){return SF_APP_URL}
 /* v2.7.11: لينك المدير = نفس اللينك الجاهز + mg=1، ولينك الفنيين = اللينك الجاهز من غير أي علامة */
-function mgrLink(){
-  /* v2.7.31: لينك المدير = لينك نسخة المدير (APP_MG، ولو فاضي نسخة الفني) + cfg + mkey + mg=1 */
-  const tail=()=>{const q=[];if(S.mkey)q.push('mkey='+encodeURIComponent(S.mkey));q.push('mg=1');return q.join('&')};
-  if(staticPage_()&&S.cfg&&S.cfg.url)return makeCfgLink(S.cfg,sfMgBase()||location.href)+'&'+tail();
-  const u=appLink();
-  if(!u)return '';
-  return u+(u.indexOf('#')>=0?'&':'#')+tail();
-}
+function mgrLink(){return SF_MG_URL}
 function programLinkSheet(){
   const u=mgrLink();
   if(!u){toast('مفيش لينك مربوط على الجهاز ده');return}
@@ -869,8 +875,7 @@ function linksCard(){
 
 /* v3.4.3: لينك الفنيين — رسالة جاهزة للمدير يبعتها للفني */
 function techMsg(){
-  const u=appLink();
-  return 'افتح تطبيق جولة، وفي أول شاشة الصق اللينك ده:\n'+u+'\n\nوبعدها سجّل دخولك بإيميلك، وهيوصلك كود عليه تكتبه وتدخل.';
+  return 'تطبيق جولة (نسخة الفني):\n'+SF_APP_URL+'\n\nنزّل النسخة وافتحها، واكتب إيميلك اللي المدير سجّله عندي. هيوصلك كود ٦ أرقام على نفس الإيميل، اكتبه وادخل — مفيش باسورد ومفيش لينك يتلزق.';
 }
 function techLinkSheet(){
   const u=appLink();
@@ -982,7 +987,8 @@ function mgrGate(msg){
   wrap.append(h('div',{class:'gcard'},
     h('label',{for:'mkin2'},'مفتاح المدير'),inp,st,
     h('button',{class:'go',onclick:submit},'دخول'),
-    h('button',{type:'button',onclick:toTech,style:'display:block;width:100%;margin:12px 0 0;padding:8px 0 2px;background:none;border:0;font:inherit;font-size:13px;font-weight:400;color:var(--mute);text-align:center;cursor:pointer'},'رجوع')));
+    /* v3.5.0: نسخة المدير ملهاش «رجوع» لوضع الفني — النسخة دي مدير من أول لحظة */
+    S.mgbuild?null:h('button',{type:'button',onclick:toTech,style:'display:block;width:100%;margin:12px 0 0;padding:8px 0 2px;background:none;border:0;font:inherit;font-size:13px;font-weight:400;color:var(--mute);text-align:center;cursor:pointer'},'رجوع')));
   document.body.append(wrap);
   setTimeout(()=>{try{inp.focus()}catch(e){}},300);
 }
@@ -1857,7 +1863,7 @@ function keyGate(msg){
   const submit=async()=>{
     const k=inp.value.trim();
     if(!k){st.textContent='اكتب المفتاح الأول.';return}
-    if(!S.cfg){st.textContent='اربط رابط السكريبت الأول من "المزيد"، وبعدين اكتب المفتاح.';return}
+    if(!S.cfg){st.textContent='النسخة مش متظبطة على السيرفر. كلّم اللي بيبني النسخة.';return}
     st.textContent='جاري التأكد…';
     let ok=false,fatal=false;
     try{ok=await checkKey(k)}catch(e){fatal=!!(e&&e.fatal)}
@@ -2660,7 +2666,7 @@ function renderMore(){
       h('label',{for:'nm2'},'الاسم (اختياري)'),h('input',{id:'nm2',value:S.name,onchange:async e=>{S.name=e.target.value.trim();await dbPut('kv',S.name,'name')}}),
       h('label',{for:'cmp'},h('input',{id:'cmp',type:'checkbox',checked:S.compress,style:'display:inline-block;width:auto;margin-inline-end:8px',onchange:async e=>{S.compress=e.target.checked;await dbPut('kv',S.compress,'compress')}}),'تصغير الصور تلقائيًا'),
       h('div',{class:'row'},h('button',{class:'sec',onclick:async()=>{const ok=await navigator.storage?.persist?.();toast(ok?'التخزين محمي من المسح التلقائي':'المتصفح لم يمنح الحماية. ثبّت التطبيق على الشاشة الرئيسية.')}},'حماية التخزين'),
-    S.role==='manager'?h('button',{class:'sec',onclick:async()=>{await dbPut('kv','tech','role');S.role='tech';S.tab='home';go('home')}},'الرجوع لوضع الفني'):null,
+    (S.role==='manager'&&!S.mgbuild)?h('button',{class:'sec',onclick:async()=>{await dbPut('kv','tech','role');S.role='tech';S.tab='home';go('home')}},'الرجوع لوضع الفني'):null, /* v3.5.0: نسخة المدير مبترجعش لوضع الفني */
     S.tch?h('button',{class:'sec',onclick:()=>techSignOut('اتقفل الدخول. سجّل تاني لما تحب.')},'تسجيل خروج الفني ('+(S.tch.name||'')+')'):h('button',{class:'sec',onclick:()=>techGate()},'تسجيل الدخول')),usage),
     arch.length&&S.role==='manager'?h('div',{class:'card'},h('h3',{},'المواقع المؤرشفة'),...arch.map(s=>h('div',{class:'row'},h('span',{style:'flex:2 1 160px'},s.label),h('button',{class:'sec',onclick:async()=>{const rec={...(S.custom.find(c=>c.id===s.id)||{id:s.id}),archived:false};await saveSite(rec);render()}},'استرجاع')))):null,
     h('p',{class:'muted'},'أشهر السجل بيانات من السجل وليست مواعيد مؤكدة.'),
@@ -2738,15 +2744,16 @@ function sfLoc_(){
   const __MGREQ=window.__MG===1||(_pv('mg')==='1')||/(^|[&#?])mg=1(&|$)/.test(__srcH)||/(^|[&#?])mg=1(&|$)/.test(__srcQ);
   try{_db=await openDB();await loadAll();try{await seedApply()}catch(e){}
     let __mgBuild=__MGREQ;
-    if(__MGREQ){try{await dbPut('kv','1','mgbuild')}catch(e){}}
+    if(__MGREQ){try{await dbPut('kv','1','mgbuild')}catch(e){}
+      /* v3.5.0: نسخة المدير بتفضل مدير من أول لحظة — مفيش نزول لوضع الفني */
+      if(S.role!=='manager'){S.role='manager';try{await dbPut('kv','manager','role')}catch(e){}}}
     else{try{__mgBuild=(String(await dbGet('kv','mgbuild')||'')==='1')}catch(e){}}
     /* v3.3.3: التطبيق بيمرّر cfg + mkey + dir في الهاش، بأي ترتيب */
     /* v2.7.2: وبيقبلهم من الاستعلام كمان — نسخة المدير بتبعت المفتاح في الاستعلام */
     /* v2.7.6: المصدر بقى __srcH/__srcQ (لينك /exec الحقيقي) بدل location */
     let __hk='';
     {const _rmSearch=k=>{try{const _u=new URL(location.href);_u.searchParams.delete(k);history.replaceState(null,'',_u.pathname+_u.search+(_u.hash||''))}catch(e){}};
-     const _cfg=_pv('cfg');
-     if(_cfg){const c=parseCfgLink('#cfg='+_cfg);if(c){await dbPut('kv',c,'cfg');S.cfg=c;setTimeout(()=>toast('تم ربط التطبيق بـ Google Drive'),400);if(_sp.get('cfg'))_rmSearch('cfg')}}
+     /* v3.5.0: مفيش cfg في الهاش — اللينك بقى جوّه النسخة */
      const _mk=_pv('mkey');
      if(_mk){__hk=String(_mk).trim();
        if(__hk){try{const _r=await gcall({action:'verify',mkey:__hk},30000);
@@ -2758,16 +2765,12 @@ function sfLoc_(){
     }
     /* v2.7.8: مفيش لينك بيتكتب بالإيد. البرنامج بياخد عنوانه من لينك النشر اللي الصفحة اتفتحت بيه
        وبيحفظه كإعداد التطبيق لو مفيش إعداد محفوظ. أي إعداد موجود (ملصوق أو من لينك تثبيت) بيكسب. */
+    /* v3.5.0: السيرفر بييجي من البناء (أو srv.json) — مفيش أي إدخال من الفني */
     try{
       const __cfgSaved=await dbGet('kv','cfg');
-      if(!__cfgSaved){
-        const __own=String(window.__SF_URL||DRIVE_URL||'').replace(/[?#].*$/,'');
-        if(/^https:\/\/[^\s]+/.test(__own)){
-          const __c={url:__own,token:''};
-          await dbPut('kv',__c,'cfg');
-          if(!S.cfg)S.cfg=__c;
-        }
-      }
+      const __cfgNow=await srvResolve_();
+      if(__cfgNow){if(!__cfgSaved||__cfgSaved.url!==__cfgNow.url)await dbPut('kv',__cfgNow,'cfg');S.cfg=__cfgNow}
+      else if(__cfgSaved&&__cfgSaved.url)S.cfg=__cfgSaved;
     }catch(e){}
     if(__srcH.indexOf('org=')===0){const n=parseInt(__srcH.slice(4),10);
       if(!isNaN(n)&&ORGS[n]){S.orgLock=n;S.org=n;await dbPut('kv',n,'orgLock');await dbPut('kv',n,'org');setTimeout(()=>toast('تم تثبيت النسخة على '+ORGS[n]),400)}
@@ -2786,7 +2789,7 @@ function sfLoc_(){
     }else if(__sk){S.mkey=__sk;S.role='manager';await dbPut('kv','manager','role')}
     if(!S.role){S.role='tech';await dbPut('kv','tech','role')}
     /* v2.7.2: المدير من غير مفتاح بيفضل مدير — شاشة المفتاح هي اللي تظهر، ومفيش نزول لدور الفني */
-    if(S.role==='manager'&&!S.mkey){__gateMsg=__gateMsg||'المفتاح المحفوظ على الجهاز مش موجود. الصقه هنا.';__mgBuild=true;try{await dbPut('kv','1','mgbuild')}catch(e){}}
+    if(S.role==='manager'&&!S.mkey){__gateMsg=__gateMsg||(__MGREQ?'اكتب مفتاح المدير عشان تفتح وضع المدير على الجهاز ده.':'المفتاح المحفوظ على الجهاز مش موجود. اكتبه هنا.');__mgBuild=true;try{await dbPut('kv','1','mgbuild')}catch(e){}}
     /* v2.7.2: مفتاح مدير محفوظ على الجهاز = وضع مدير، حتى لو الدور المتخزن كان فني */
     if(S.mkey&&S.role!=='manager'){S.role='manager';try{await dbPut('kv','manager','role')}catch(e){}}
     /* v2.7.11: شاشة الفني بتعرف إذا كان الجهاز ده نسخة مدير ولا لأ */
@@ -2803,7 +2806,7 @@ function sfLoc_(){
     const __mgrFirst=!__haveKey&&(S.role==='manager'||__mgBuild);
     render();
     /* v2.7.20: لو الصفحة مش مربوطة بسكريبت، بنطلب اللينك مرة واحدة بدل ما نقف مكاننا */
-    if(!S.cfg&&staticPage_()){setTimeout(()=>{if(!document.getElementById('sflink'))linkGate('')},400)}
+    if(!S.cfg){setTimeout(()=>{if(!document.getElementById('sfnb'))notBuiltGate('')},400)}
     else{
     if(__gateMsg&&!__mgrFirst)setTimeout(()=>keyGate(__gateMsg),600);
     if(__mgrFirst)setTimeout(()=>{if(!document.getElementById('sfmg'))mgrGate(__gateMsg||'')},500);
