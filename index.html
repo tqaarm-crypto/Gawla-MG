@@ -2121,6 +2121,10 @@ function pickInput(s,accept,capture,after){
   i.onchange=async()=>{if(!i.files.length)return;toast('جاري الحفظ...');try{const n=await addFiles(s,[...i.files]);toast(`تمت إضافة ${n} ملف`)}catch(e){toast('تعذر الحفظ: '+e.message)}(after||(()=>{}))()};
   document.body.append(i);i.click();setTimeout(()=>i.remove(),60000);
 }
+/* v3.4.24: جوه نسخة الـAPK الجديدة (الـUser-Agent فيه JawlaCam/2) بنفتح كاميرا التليفون الأصلية
+   عن طريق file input بـcapture. النسخة القديمة (1.5) ما بتعرفش تتعامل مع file input،
+   فبتفضل على كاميرا الويب — عشان ما نرجّعش الكراش. */
+const __NATIVE_CAM=/(^|\s)JawlaCam\/2(\s|$)/.test(navigator.userAgent||'');
 /* كاميرا جوه التطبيق: بنجربها الأول، ولو مش متاحة (أو الإذن مرفوض) بنرجع لاختيار الملفات */
 /* v2.7.21: من غير طلب دقة الكاميرا بترجع 640×480 — ودي كانت أسباب البكسلة */
 /* v2.7.22: الكاميرا الخلفية بالضبط الأول، وبعدها الخلفية بأي شكل، وبعدها أي كاميرا.
@@ -2142,6 +2146,7 @@ async function openCam(audio){
 }
 function camProbe(audio){return openCam(!!audio).then(st=>st||null).catch(()=>null)}
 async function shootPhoto(s,after){
+  if(__NATIVE_CAM){return pickInput(s,'image/*',true,after)}
   /* v3.4.22: صورة الموقع بكاميرا التطبيق نفسها (getUserMedia + canvas).
      قبل كده كانت بتفتح file input، وداخل الـAPK ده بيقفل التطبيق (onShowFileChooser).
      مفيش أي file input هنا خلاص. */
@@ -2164,6 +2169,7 @@ async function shootPhoto(s,after){
     h('button',{class:'sec',onclick:()=>{stop();cl()}},'إلغاء')],()=>{try{stop()}catch(e){}});
 }
 async function shootVideo(s,after){
+  if(__NATIVE_CAM){return pickInput(s,'video/*',true,after)}
   /* v3.4.22: فيديو الكاميرا بيتسجل جوه التطبيق (MediaRecorder) — مفيش file input.
      داخل الـAPK أي file input بيقفل التطبيق. */
   if(!window.MediaRecorder){toast('تسجيل الفيديو جوه التطبيق مش مدعوم على الجهاز ده.');return}
