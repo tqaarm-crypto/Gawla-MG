@@ -1,7 +1,9 @@
-/* جولة — service worker بسيط: بيكاش الشاشة والأيقونات عشان البرنامج يفتح بسرعة
-   ويفتح كمان من غير نت. مبيلمسش أي نداء للسكريبت: كل طلبات /exec على أصل تاني
-   وكل الطلبات اللي مش GET بتعدي للشبكة زي ما هي. */
-const CACHE = 'jawla-shell-v6';
+/* جولة — service worker v7 (21 ديسمبر 2026)
+   - بيكاش الشاشة والأيقونات: البرنامج بيفتح بسرعة ويفتح من غير نت.
+   - srv.json مبيتخزنش أبدًا (ده إعداد السيرفر، لازم يتقرا من الشبكة كل مرة).
+   - أي طلب مش GET، وأي طلب على أصل تاني، بيعدي للشبكة زي ما هو.
+   - الشاشة: الشبكة الأول بمهلة قصيرة، ولو مفيش نت بيفتح آخر نسخة محفوظة. */
+const CACHE = 'jawla-shell-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const NAV_TIMEOUT = 2500;
 
@@ -37,18 +39,15 @@ function refreshShell(req) {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  /* أي حاجة مش GET (يعني كل نداءات البيانات) بتعدي على طول */
   if (req.method !== 'GET') return;
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
-  /* السكريبت و أي حاجة على أصل تاني: ممنوع نتدخل */
   if (url.origin !== self.location.origin) return;
-  /* ملف الـservice worker نفسه ما يتكاشش */
+  /* إعداد السيرفر: شبكة بس — ممنوع يتخزن */
+  if (/\/srv\.json$/i.test(url.pathname)) return;
   if (url.pathname.endsWith('/sw.js')) return;
 
   if (req.mode === 'navigate') {
-    /* الشاشة: الشبكة الأول (بمهلة قصيرة) عشان ما يبقاش فيه نسخة قديمة،
-       ولو مفيش نت نفتح آخر نسخة محفوظة */
     e.respondWith(new Promise(resolve => {
       let done = false;
       const finish = r => { if (!done) { done = true; resolve(r); } };
@@ -60,7 +59,6 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  /* الأيقونات والملفات الصغيرة: من الكاش فورًا، وبنحدّثها في الخلفية */
   e.respondWith(
     caches.match(req).then(hit => {
       const net = fetch(req).then(res => {
