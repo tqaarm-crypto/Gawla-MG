@@ -239,11 +239,12 @@ const secPathLabel=id=>secPath(id).map(x=>x.name).join(' › ');
 const secHead=()=>S.view==='techs'?'الفنيين · '+ORGS[S.org]:S.view==='punch'?'بصمة · '+ORGS[S.org]:String(S.sec).startsWith('c:')?(((secById(String(S.sec).slice(2))||{}).name)||'قسم')+' · '+ORGS[S.org]:(S.sec==='orgs'?(FACTORY?'كل المواقع':'منظمات '+ORGS[S.org]):SECN[S.sec]+(S.sec==='proj'?'':' · '+ORGS[S.org]));
 let secsOff=false,secsBusy=false,secsTreeOff=false;
 async function syncSecs(){
-  if(!S.cfg||!navigator.onLine||secsBusy)return;secsBusy=true;
+  if(!S.cfg||!navigator.onLine||secsBusy)return false;secsBusy=true;
   try{const r=await gcall({action:'secs-get'},30000);
-    if(r&&r.ok&&Array.isArray(r.sections)){await applySecs_(r)}
+    if(r&&r.ok&&Array.isArray(r.sections)){await applySecs_(r);return true}
     else if(r&&/unknown action/i.test(r.error||''))secsOff=true;
-  }catch(e){}finally{secsBusy=false}}
+  }catch(e){}finally{secsBusy=false}
+  return false}
 async function secsSave(keep){
   const sent=S.secs||[];
   const r=await gcall({action:'secs-put',sections:sent,rev:S.secsRev||0},30000);
@@ -1556,6 +1557,17 @@ function openDrawer(){
           S.role==='manager'?h('button',{class:'sec',style:'padding:0 12px;min-height:auto',onclick:()=>secDialog(c)},'تعديل'):null)};
       const box=h('div',{id:'seclist'});
       box.append(...secKids('',cur).map(secRow));
+      /* v3.4.21: لو الأقسام مش محمّلة على الجهاز، القايمة كانت بتطلع فاضية تمامًا
+         ومفيش أي طريقة للوصول للأقسام. دلوقتي بنجيبها وقت فتح القائمة وبنرسمها. */
+      if(!(S.secs||[]).length){
+        const note=h('p',{class:'muted'},'بنجيب الأقسام…');
+        box.append(note);
+        syncSecs().then(ok=>{
+          try{note.remove()}catch(e){}
+          try{if((S.secs||[]).length)box.append(...secKids('',cur).map(secRow))}catch(e){}
+          if(!(S.secs||[]).length){try{box.append(h('p',{class:'muted'},ok?'مفيش أقسام متسجلة لسه — المدير يضيفها من «+ قسم جديد».':'مش قادر أجيب الأقسام دلوقتي — اضغط «تحديث» وجرب تاني.'))}catch(e){}}
+        });
+      }
       /* v2.7.29: القسم الجديد بيتحط في القايمة دي على طول، من غير إعادة رسم */
       secAppend=rec=>{try{box.append(secRow(rec))}catch(e){}};
       return [box]})(),
