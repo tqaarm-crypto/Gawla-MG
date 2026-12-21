@@ -1457,9 +1457,14 @@ async function queueVisit(v){v.status='queued';v.queuedAt=Date.now();v.lastErr='
 async function recVideo(s,done){
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('التسجيل داخل التطبيق غير مدعوم هنا. استخدم "فيديو الكاميرا".');return}
   if(S.rec){toast('فيه تسجيل شغال');return}
-  let stream=null;try{stream=await openCam(true)}catch(e){} /* v2.7.22: الخلفية الأول */
+  /* v3.4.23: الفيديو أفقي 16:9. قبل كده مكناش بنحدد aspectRatio، فالكاميرا كانت
+     بترجع أبعاد الشاشة (طولية) والفيديو يطلع portrait. بنطلب 1280×720 أفقي الأول،
+     ولو الجهاز رفض نرجع للطلب القديم. */
+  let stream=null;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},aspectRatio:{ideal:16/9},frameRate:{ideal:30}},audio:true})}catch(e){}
+  if(!stream){try{stream=await openCam(true)}catch(e){}}
   if(!stream){toast('الكاميرا أو الميكروفون غير متاحين (الإذن؟)');return}
-  const vid=h('video',{autoplay:true,muted:true,playsinline:true,style:'width:100%;border-radius:12px;background:#000;max-height:50vh'});vid.srcObject=stream;
+  const vid=h('video',{autoplay:true,muted:true,playsinline:true,style:'width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000;max-height:50vh'});vid.srcObject=stream;
   const vs=(stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].getSettings&&stream.getVideoTracks()[0].getSettings())||{};const W=vs.width||1280,H=vs.height||720,F=Math.round(vs.frameRate||24);const VB=Math.max(1500000,Math.min(2500000,Math.round(W*H*F*0.08)));
   const mt=recMime(); /* v2.7.21: MP4 الأول لو الجهاز بيدعمه */
   const st=h('p',{class:'status'},`جاهز · \u2066${W}×${H}\u2069 · ${F} إطار/ث · ${(VB/1e6).toFixed(1)} ميجابت`);let rec=null,chunks=[],tick=null,t0=0;
