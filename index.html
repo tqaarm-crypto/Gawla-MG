@@ -2216,8 +2216,11 @@ async function doPunch(kind,btn){
      قبل كده كان الموقع بيتجاب الأول (ثواني)، فإيماءة الضغط بتخلص وفتح الكاميرا
      بيتجاهل بصمت، والزرار يفضل واقف على «افتح الكاميرا…» للأبد.
      دلوقتي: المدخل بيتفتح هنا فورًا، والموقع وفحص السيرفر بيجروا والكاميرا مفتوحة. */
-  const cam=pickSelfie();
-  const shotP=cam.done;
+  /* v3.4.21: الصورة بقت من كاميرا التطبيق نفسها الأول (getUserMedia + canvas).
+     قبل كده أول سطر كان بيفتح file input، وداخل الـAPK ده بيروح لمتصفح ملفات
+     أندرويد (الـAPK مفيهوش IMAGE_CAPTURE ولا FileProvider) فالتطبيق كان يبان كأنه طلع.
+     كاميرا/ملفات النظام بقت بديل بس لو كاميرا التطبيق نفسها مش متاحة. */
+  const cam={done:null,cancel:()=>{}};
   S.punchBy=by;S.punchCode=techCode;
   try{dbPut('kv',by,'pname').catch(()=>{});dbPut('kv',techCode,'pcode').catch(()=>{})}catch(e){}
   /* v2.7.22: فحص السيرفر وقراءة الموقع بيجروا مع بعض — مش واحد ورا التاني */
@@ -2301,15 +2304,17 @@ async function doPunch(kind,btn){
      v2.7.27: المدخل اتفتح فوق قبل أي انتظار، فمش بنفتحه تاني هنا — بنستنى الصورة بس.
      الكاميرا جوه الصفحة آخر حل، ولو الاتنين ما جابوش صورة البصمة بتتمم من غيرها. */
   btn.textContent='صوّر نفسك';
-  /* لو الصورة اتأخرت، الزرار يقول السبب بدل ما يبان واقف */
-  const waitHint=setTimeout(()=>{try{if(!finished)btn.textContent='مستنيين الصورة… صوّر وارجع للتطبيق'}catch(e){}},20000);
-  const shot=await shotP;
-  clearTimeout(waitHint);
-  if(shot){await finish(shot);return}
-  if(shot===null)toast('رجعت من غير صورة — بنجرب كاميرا التطبيق.');
+  /* ١) كاميرا التطبيق — نفس المسار اللي بيصوّر بيه فيديو الموقع، ومدعوم في الـAPK
+     (onPermissionRequest بيعلن VIDEO_CAPTURE). مفيش متصفح ملفات في المسار الأساسي. */
   const inApp=await selfieCam();
-  if(inApp!==undefined&&inApp!==null){await finish(inApp);return}
-  toast('مش قادر أفتح الكاميرا — البصمة هتتسجل من غير صورة.');
+  if(inApp){const __sf=(typeof File!=='undefined')?new File([inApp],'selfie-'+Date.now()+'.jpg',{type:'image/jpeg'}):inApp;await finish(__sf);return}
+  /* ٢) الإذن مرفوض أو المستخدم قفل الكاميرا: رسالة عربية واضحة، والبصمة بتتمم من غير صورة.
+     مش بنفتح متصفح الملفات هنا عشان ما نرجعش لنفس المشكلة. */
+  if(inApp===null){toast('البصمة هتتسجل من غير صورة — الكاميرا مش مسموحة. فعّل إذن الكاميرا للتطبيق لو عايز الصورة.');await finish(null);return}
+  /* ٣) مفيش أي بديل بمتصفح ملفات هنا عن قصد: في الـAPK الحالي أي file input
+     بيقفل التطبيق (onShowFileChooser بيرمي البروسيس). البصمة بتتمم من غير صورة
+     ورسالة عربية واضحة، أحسن من إن التطبيق يقفل في إيد الفني. */
+  toast(inApp===null?'البصمة هتتسجل من غير صورة — الكاميرا مش مسموحة. فعّل إذن الكاميرا للتطبيق لو عايز الصورة.':'مش قادر أفتح الكاميرا — البصمة هتتسجل من غير صورة.');
   await finish(null);
 }
 /* v2.7.24: كاميرا التليفون عن طريق capture input.
