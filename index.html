@@ -1470,7 +1470,7 @@ async function recVideo(s,done){
     rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
     rec.onstop=async()=>{try{rec.__wl&&rec.__wl.release()}catch(e){}const type=(rec.mimeType||mt||'video/webm').split(';')[0];const f=new File([new Blob(chunks,{type})],`video-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.${type.includes('mp4')?'mp4':'webm'}`,{type});end();
       /* v2.7.21: لو التسجيل طلع مش سليم، بنرجع لكاميرا التليفون الأصلية بدل ما نحفظ ملف مكسور */
-      if(!await playable(f)){toast('التسجيل طلع مش سليم — بنفتح كاميرا التليفون');try{pickInput(s,'video/*',true,done)}catch(e){}return}
+      if(!await playable(f)){toast('التسجيل طلع مش سليم — جرّب تسجّل تاني.');return}
       const secs=Math.max(0.5,(Date.now()-t0)/1000);const vkbps=Math.round(f.size*8/secs/1000);
       try{await addFiles(s,[f],{vw:W,vh:H,vfps:F,vkbps:vkbps});toast(`تم حفظ الفيديو (${fmtSize(f.size)}) · \u2066${W}×${H}\u2069 · ${vkbps} كيلوبت/ث`)}catch(e){toast('تعذر حفظ الفيديو: '+whyMsg(e))}done()};
     S.rec=rec;rec.start(1000);t0=Date.now();try{navigator.wakeLock?.request('screen').then(w=>{rec.__wl=w}).catch(()=>{})}catch(e){};bStart.textContent='إيقاف وحفظ';
@@ -2137,11 +2137,11 @@ async function openCam(audio){
 }
 function camProbe(audio){return openCam(!!audio).then(st=>st||null).catch(()=>null)}
 async function shootPhoto(s,after){
-  /* v2.7.22: كاميرا التليفون نفسها — زرار الغالق والزوم وتبديل الكاميرا بتاعها،
-     وبترجع الصورة كاملة الدقة والتطبيق هو اللي يضغطها. الكاميرا جوه الصفحة اتشالت من هنا. */
-  pickInput(s,'image/*',true,after);return;
+  /* v3.4.22: صورة الموقع بكاميرا التطبيق نفسها (getUserMedia + canvas).
+     قبل كده كانت بتفتح file input، وداخل الـAPK ده بيقفل التطبيق (onShowFileChooser).
+     مفيش أي file input هنا خلاص. */
   const st=await camProbe(false);
-  if(!st){pickInput(s,'image/*',true,after);return}
+  if(!st){toast('الكاميرا مش متاحة أو الإذن مرفوض. فعّل إذن الكاميرا للتطبيق وجرب تاني.');return}
   const vid=h('video',{autoplay:true,playsinline:true,muted:true,style:'width:100%;border-radius:12px;background:#000'});
   vid.srcObject=st;
   const stop=()=>{try{st.getTracks().forEach(t=>t.stop())}catch(e){}};
@@ -2159,11 +2159,11 @@ async function shootPhoto(s,after){
     h('button',{class:'sec',onclick:()=>{stop();cl()}},'إلغاء')],()=>{try{stop()}catch(e){}});
 }
 async function shootVideo(s,after){
-  /* v2.7.22: كاميرا الفيديو بتاعة التليفون — مش تسجيل جوه الصفحة ومش اختيار ملفات */
-  pickInput(s,'video/*',true,after);return;
-  if(!window.MediaRecorder){pickInput(s,'video/*',true,after);return}
+  /* v3.4.22: فيديو الكاميرا بيتسجل جوه التطبيق (MediaRecorder) — مفيش file input.
+     داخل الـAPK أي file input بيقفل التطبيق. */
+  if(!window.MediaRecorder){toast('تسجيل الفيديو جوه التطبيق مش مدعوم على الجهاز ده.');return}
   const st=await camProbe(true);
-  if(!st){pickInput(s,'video/*',true,after);return}
+  if(!st){toast('الكاميرا أو الميكروفون غير متاحين (الإذن؟). فعّل الأذونات وجرب تاني.');return}
   try{st.getTracks().forEach(t=>t.stop())}catch(e){}
   recVideo(s,after||(()=>{}));
 }
